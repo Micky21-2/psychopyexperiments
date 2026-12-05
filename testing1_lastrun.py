@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on November 16, 2026, at 14:09
+    on November 22, 2026, at 14:54
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -64,7 +64,7 @@ or run the experiment with `--pilot` as an argument. To change what pilot
 PILOTING = core.setPilotModeFromArgs()
 # start off with values from experiment settings
 _fullScr = True
-_winSize = [1152, 720]
+_winSize = [1536, 864]
 # if in pilot mode, apply overrides according to preferences
 if PILOTING:
     # force windowed mode
@@ -728,9 +728,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win, name='movie',
         filename=None, movieLib='ffpyplayer',
         loop=False, volume=1.0, noAudio=False,
-        pos=(0, 0), size=(1.5, 1.5), units=win.units,
+        pos=(0, 0), size=(1.95, 1.9), units='norm',
         ori=0.0, anchor='center',opacity=None, contrast=1.0,
-        depth=-2
+        depth=-1
     )
     nextVideo = visual.ButtonStim(win, 
         text='Next >>', font='Arial',
@@ -746,7 +746,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         padding=None,
         anchor='center',
         name='nextVideo',
-        depth=-3
+        depth=-2
     )
     nextVideo.buttonClock = core.Clock()
     rq_text_2 = visual.TextBox2(
@@ -763,7 +763,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='rq_text_2',
-         depth=-4, autoLog=True,
+         depth=-3, autoLog=True,
     )
     
     # --- Initialize components for Routine "QuizA" ---
@@ -1203,7 +1203,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         startValue=4, size=(1.7, 0.1), pos=(0, 0.08), units=win.units,
         labels=('Strongly  disagree', 'Disagree', 'Somewhat  disagree', 'Neither  agree nor disagree', 'Somewhat  agree', 'Agree', 'Strongly  agree'), ticks=(1, 2, 3, 4, 5, 6, 7), granularity=1.0,
         style='rating', styleTweaks=(), opacity=None,
-        labelColor="'#000000'", markerColor=[0.3569, 0.6941, 0.8039], lineColor='White', colorSpace='rgb',
+        labelColor="'#000000'", markerColor=[0.6549, 0.6549, 0.6549], lineColor='White', colorSpace='rgb',
         font='Arial', labelHeight=0.084,
         flip=False, ori=0.0, depth=-2, readOnly=False)
     nextButton = visual.ButtonStim(win, 
@@ -1837,7 +1837,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         sampleBoxC.fillColor = 'white'
         sampleBoxD.fillColor = 'white'
         nextSampleQuestion.fillColor = 'white'
-        nextSampleQuestion.opacity = 0.4
+        nextSampleQuestion.opacity = 0
         # reset nextSampleQuestion to account for continued clicks & clear times on/off
         nextSampleQuestion.reset()
         samplequestionA.reset()
@@ -1926,8 +1926,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
             
             
+            sampleBoxA.fillColor = 'lightblue' if selectedAnswer == 'A' or sampleBoxA.contains(sampleQuestionMouse) else 'white'
+            sampleBoxB.fillColor = 'lightblue' if selectedAnswer == 'B' or sampleBoxB.contains(sampleQuestionMouse) else 'white'
+            sampleBoxC.fillColor = 'lightblue' if selectedAnswer == 'C' or sampleBoxC.contains(sampleQuestionMouse) else 'white'
+            sampleBoxD.fillColor = 'lightblue' if selectedAnswer == 'D' or sampleBoxD.contains(sampleQuestionMouse) else 'white'
             mouseWasPressed = mouseDown
-            nextSampleQuestion.opacity = 0.4 if selectedAnswer is None else 1.0
+            nextSampleQuestion.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq_sampleQuestions
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -1938,7 +1942,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextSampleQuestion* updates
             
             # if nextSampleQuestion is starting this frame...
-            if nextSampleQuestion.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextSampleQuestion.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
                 nextSampleQuestion.frameNStart = frameN  # exact frame index
                 nextSampleQuestion.tStart = t  # local t and not account for scr refresh
@@ -2493,11 +2497,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     video.status = NOT_STARTED
     continueRoutine = True
     # update component parameters for each repeat
-    # Run 'Begin Routine' code from progress_video
-    progressStep = min(progressStep + 1, progressTotal)
-    progressWidth = 1.8 * progressStep / progressTotal
-    progressBar.setSize((progressWidth, 0.025))
-    progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+    # Run 'Begin Routine' code from code_3
+    progressBackground.setAutoDraw(False)
+    progressBar.setAutoDraw(False)
     movie.setMovie(video_to_play)
     # reset nextVideo to account for continued clicks & clear times on/off
     nextVideo.reset()
@@ -2655,6 +2657,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     video.tStop = globalClock.getTime(format='float')
     video.tStopRefresh = tThisFlipGlobal
     thisExp.addData('video.stopped', video.tStop)
+    # Run 'End Routine' code from code_3
+    progressBackground.setAutoDraw(True)
+    progressBar.setAutoDraw(True)
     movie.stop()  # ensure movie has stopped at end of Routine
     thisExp.nextEntry()
     # the Routine "video" was not non-slip safe, so reset the non-slip timer
@@ -2724,7 +2729,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         boxD.fillColor = 'white'
         
         nextQuizA.fillColor = 'white'
-        nextQuizA.opacity = 0.4
+        nextQuizA.opacity = 0
         # reset nextQuizA to account for continued clicks & clear times on/off
         nextQuizA.reset()
         questionAText.reset()
@@ -2813,8 +2818,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
             
             
+            boxA.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA.contains(mouse_2) else 'white'
+            boxB.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB.contains(mouse_2) else 'white'
+            boxC.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC.contains(mouse_2) else 'white'
+            boxD.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD.contains(mouse_2) else 'white'
             mouseWasPressed = mouseDown
-            nextQuizA.opacity = 0.4 if selectedAnswer is None else 1.0
+            nextQuizA.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -2825,7 +2834,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextQuizA* updates
             
             # if nextQuizA is starting this frame...
-            if nextQuizA.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextQuizA.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
                 nextQuizA.frameNStart = frameN  # exact frame index
                 nextQuizA.tStart = t  # local t and not account for scr refresh
@@ -3199,7 +3208,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         boxD_2.fillColor = 'white'
         
         nextQuizB.fillColor = 'white'
-        nextQuizB.opacity = 0.4
+        nextQuizB.opacity = 0
         # reset nextQuizB to account for continued clicks & clear times on/off
         nextQuizB.reset()
         questionBText.reset()
@@ -3287,8 +3296,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     if selectedAnswer is not None:
                         continueRoutine = False
             
+            boxA_2.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA_2.contains(mouse_3) else 'white'
+            boxB_2.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB_2.contains(mouse_3) else 'white'
+            boxC_2.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC_2.contains(mouse_3) else 'white'
+            boxD_2.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD_2.contains(mouse_3) else 'white'
             mouseWasPressed = mouseDown
-            nextQuizB.opacity = 0.4 if selectedAnswer is None else 1.0
+            nextQuizB.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq_2
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -3299,7 +3312,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextQuizB* updates
             
             # if nextQuizB is starting this frame...
-            if nextQuizB.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextQuizB.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
                 nextQuizB.frameNStart = frameN  # exact frame index
                 nextQuizB.tStart = t  # local t and not account for scr refresh
@@ -3671,7 +3684,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         boxD_3.fillColor = 'white'
         
         nextQuizC.fillColor = 'white'
-        nextQuizC.opacity = 0.4
+        nextQuizC.opacity = 0
         # reset nextQuizC to account for continued clicks & clear times on/off
         nextQuizC.reset()
         questionCText.reset()
@@ -3759,8 +3772,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     if selectedAnswer is not None:
                         continueRoutine = False
             
+            boxA_3.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA_3.contains(mouse_4) else 'white'
+            boxB_3.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB_3.contains(mouse_4) else 'white'
+            boxC_3.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC_3.contains(mouse_4) else 'white'
+            boxD_3.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD_3.contains(mouse_4) else 'white'
             mouseWasPressed = mouseDown
-            nextQuizC.opacity = 0.4 if selectedAnswer is None else 1.0
+            nextQuizC.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq_3
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -3771,7 +3788,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextQuizC* updates
             
             # if nextQuizC is starting this frame...
-            if nextQuizC.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextQuizC.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
                 nextQuizC.frameNStart = frameN  # exact frame index
                 nextQuizC.tStart = t  # local t and not account for scr refresh
@@ -4278,7 +4295,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # reset nextButton to account for continued clicks & clear times on/off
         nextButton.reset()
         # Run 'Begin Routine' code from code_7
-        nextButton.opacity = 0.4
+        nextButton.opacity = 0
+        likert_slider.fillColor = [0.6549, 0.6549, 0.6549]
+        instruction_slider.opacity = 1.0
         instruction_slider.reset()
         # store start times for likert
         likert.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
@@ -4351,7 +4370,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextButton* updates
             
             # if nextButton is starting this frame...
-            if nextButton.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextButton.status == NOT_STARTED and likert_slider.getRT() is not None:
                 # keep track of start time/frame for later
                 nextButton.frameNStart = frameN  # exact frame index
                 nextButton.tStart = t  # local t and not account for scr refresh
@@ -4384,7 +4403,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # take note of whether nextButton was clicked, so that next frame we know if clicks are new
             nextButton.wasClicked = nextButton.isClicked and nextButton.status == STARTED
             # Run 'Each Frame' code from code_7
-            nextButton.opacity = 0.4 if likert_slider.getRT() is None else 1.0
+            nextButton.opacity = 0 if likert_slider.getRT() is None else 1.0
+            likert_slider.fillColor = [0.3569, 0.6941, 0.8039] if likert_slider.getRT() is not None else [0.6549, 0.6549, 0.6549]
+            instruction_slider.opacity = 0 if likert_slider.getRT() is not None else 1.0
             if nextButton.isClicked and likert_slider.getRT() is None:
                 continueRoutine = True
             
@@ -4535,7 +4556,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         box4.fillColor = 'white'
         
         nextDemo.fillColor = 'white'
-        nextDemo.opacity = 0.4
+        nextDemo.opacity = 0
         # reset nextDemo to account for continued clicks & clear times on/off
         nextDemo.reset()
         questionDemo.reset()
@@ -4624,8 +4645,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
             
             
+            box1.fillColor = 'lightblue' if selectedAnswer == 'A' or box1.contains(mouse_5) else 'white'
+            box2.fillColor = 'lightblue' if selectedAnswer == 'B' or box2.contains(mouse_5) else 'white'
+            box3.fillColor = 'lightblue' if selectedAnswer == 'C' or box3.contains(mouse_5) else 'white'
+            box4.fillColor = 'lightblue' if selectedAnswer == 'D' or box4.contains(mouse_5) else 'white'
             mouseWasPressed = mouseDown
-            nextDemo.opacity = 0.4 if selectedAnswer is None else 1.0
+            nextDemo.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq5
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -4636,7 +4661,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextDemo* updates
             
             # if nextDemo is starting this frame...
-            if nextDemo.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            if nextDemo.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
                 nextDemo.frameNStart = frameN  # exact frame index
                 nextDemo.tStart = t  # local t and not account for scr refresh
