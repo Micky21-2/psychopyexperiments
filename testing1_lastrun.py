@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on November 22, 2026, at 14:54
+    on December 05, 2026, at 17:00
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -133,7 +133,7 @@ def setupData(expInfo, dataDir=None):
     thisExp = data.ExperimentHandler(
         name=expName, version=expVersion,
         extraInfo=expInfo, runtimeInfo=None,
-        originPath='C:\\Users\\LENOVO\\Documents\\psychopyexperiments\\testing1_lastrun.py',
+        originPath='E:\\psychopyexperiments\\testing1_lastrun.py',
         savePickle=True, saveWideText=True,
         dataFileName=dataDir + os.sep + filename, sortColumns='time'
     )
@@ -1231,7 +1231,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if key.lower() == 'q' and modifiers.get('ctrl', False):
             core.quit()
     instruction_slider = visual.TextBox2(
-         win, text='"PLEASE CLICK ON THE SCALE OR INDICATION ON THE SLIDER"', placeholder='Type here...', font='Arial',
+         win, text='Click on the indicator first.', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.55), draggable=False,      letterHeight=0.05,
          size=(1.2, 0.5), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
@@ -4297,7 +4297,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Begin Routine' code from code_7
         nextButton.opacity = 0
         likert_slider.fillColor = [0.6549, 0.6549, 0.6549]
-        instruction_slider.opacity = 1.0
+        instruction_slider.setAutoDraw(True)
         instruction_slider.reset()
         # store start times for likert
         likert.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
@@ -4405,7 +4405,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from code_7
             nextButton.opacity = 0 if likert_slider.getRT() is None else 1.0
             likert_slider.fillColor = [0.3569, 0.6941, 0.8039] if likert_slider.getRT() is not None else [0.6549, 0.6549, 0.6549]
-            instruction_slider.opacity = 0 if likert_slider.getRT() is not None else 1.0
+            instruction_slider.setAutoDraw(likert_slider.getRT() is None)
             if nextButton.isClicked and likert_slider.getRT() is None:
                 continueRoutine = True
             

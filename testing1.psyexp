@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+﻿<?xml version="1.0" ?>
 <PsychoPy2experiment encoding="utf-8" version="2025.1.1">
   <Settings>
     <Param val="ptb" valType="str" updates="None" name="Audio lib"/>
@@ -647,11 +647,11 @@
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="# Ctrl + Q to quit&amp;#10;keys = event.getKeys(modifiers=True)&amp;#10;&amp;#10;for key, modifiers in keys:&amp;#10;    if key.lower() == 'q' and modifiers.get('ctrl', False):&amp;#10;        core.quit()" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="/* Syntax Error: Fix Python code */" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="likert_slider.fillColor = new util.Color([0.6549, 0.6549, 0.6549]);&amp;#10;instruction_slider.opacity = 1.0;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="nextButton.opacity = 0&amp;#10;likert_slider.fillColor = [0.6549, 0.6549, 0.6549]&amp;#10;instruction_slider.opacity = 1.0" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="likert_slider.fillColor = new util.Color([0.6549, 0.6549, 0.6549]);&amp;#10;instruction_slider.setAutoDraw(true);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="nextButton.opacity = 0&amp;#10;likert_slider.fillColor = [0.6549, 0.6549, 0.6549]&amp;#10;instruction_slider.setAutoDraw(True)" valType="extendedCode" updates="constant" name="Begin Routine"/>
         <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
-        <Param val="nextButton.opacity = 0 if likert_slider.getRT() is None else 1.0&amp;#10;likert_slider.fillColor = [0.3569, 0.6941, 0.8039] if likert_slider.getRT() is not None else [0.6549, 0.6549, 0.6549]&amp;#10;instruction_slider.opacity = 0 if likert_slider.getRT() is not None else 1.0&amp;#10;if nextButton.isClicked and likert_slider.getRT() is None:&amp;#10;    continueRoutine = True" valType="extendedCode" updates="constant" name="Each Frame"/>
-        <Param val="nextButton.opacity = ((likert_slider.getRT() == null) ? 0 : 1.0);&amp;#10;likert_slider.fillColor = new util.Color((likert_slider.getRT() == null) ? [0.6549, 0.6549, 0.6549] : [0.3569, 0.6941, 0.8039]);&amp;#10;instruction_slider.opacity = (likert_slider.getRT() == null) ? 1.0 : 0;&amp;#10;if (nextButton.isClicked &amp;&amp; (likert_slider.getRT() == null)) {&amp;#10;    continueRoutine = true;&amp;#10;}" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="nextButton.opacity = 0 if likert_slider.getRT() is None else 1.0&amp;#10;likert_slider.fillColor = [0.3569, 0.6941, 0.8039] if likert_slider.getRT() is not None else [0.6549, 0.6549, 0.6549]&amp;#10;instruction_slider.setAutoDraw(likert_slider.getRT() is None)&amp;#10;if nextButton.isClicked and likert_slider.getRT() is None:&amp;#10;    continueRoutine = True" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="nextButton.opacity = ((likert_slider.getRT() == null) ? 0 : 1.0);&amp;#10;likert_slider.fillColor = new util.Color((likert_slider.getRT() == null) ? [0.6549, 0.6549, 0.6549] : [0.3569, 0.6941, 0.8039]);&amp;#10;instruction_slider.setAutoDraw(likert_slider.getRT() == null);&amp;#10;if (nextButton.isClicked &amp;&amp; (likert_slider.getRT() == null)) {&amp;#10;    continueRoutine = true;&amp;#10;}" valType="extendedCode" updates="constant" name="Each JS Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
@@ -697,7 +697,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="&quot;PLEASE CLICK ON THE SCALE OR INDICATION ON THE SLIDER&quot;" valType="str" updates="constant" name="text"/>
+        <Param val="Click on the indicator first." valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </TextboxComponent>
@@ -4550,7 +4550,7 @@
     <Routine name="instructionLikert"/>
     <LoopInitiator loopType="TrialHandler" name="likertLoop">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
-      <Param name="conditions" updates="None" val="[{'itemText': 'The video held my attention throughout.'}, {'itemText': 'The speaker was easy to understand.'}, {'itemText': 'The content was interesting.'}, {'itemText': 'The speed of the video felt appropriate.'}, {'itemText': 'I would want to watch more videos like this.'}]" valType="str"/>
+      <Param name="conditions" updates="None" val="[{'itemText': 'The video held my attention.'}, {'itemText': 'The speaker was easy to understand.'}, {'itemText': 'The video content was interesting.'}, {'itemText': 'The video plays at a comfortable speed.'}, {'itemText': 'I would like to watch more videos like this.'}]" valType="str"/>
       <Param name="conditionsFile" updates="None" val="likert_items.xlsx" valType="file"/>
       <Param name="endPoints" updates="None" val="[0, 1]" valType="num"/>
       <Param name="isTrials" updates="None" val="True" valType="bool"/>
