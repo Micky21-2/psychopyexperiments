@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 05, 2026, at 17:00
+    on December 08, 2026, at 10:54
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -619,12 +619,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # SETTINGS
     video_files = [
-        "[Original]MultiExecutable_15min.mp4",
-        "[Animated]MultiExecutable_15min.mp4",
-        "Possessed_cat.mp4",
-        "Jack_jet.mp4",
-        "Creepy and scary cat.mp4",
-        "cattransition.mp4"
+        "[Original]MultiExecutableSoftwareSystem.mp4",
+        "[Animated]MultiExecutableSoftwareSystem.mp4",
+        "[Original]VirtualReality2.mp4",
+        "[Animated]VirtualReality2.mp4",
+        "[Original]BCI.mp4",
+        "[Animated]BCI.mp4"
     ]
     
     MAX_PER_VIDEO = 6
@@ -694,30 +694,30 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     
     # VARIABLE USED BY MOVIE COMPONENT
-    video_to_play = selected_video
-    thisExp.addData("assigned_video", video_to_play)
+    video_to_play = os.path.join(_thisDir, "AllVideos", selected_video)
+    thisExp.addData("assigned_video", selected_video)
     
     # SELECT WHICH QUIZ TO RUN
     
     if selected_video in [
-        "[Original]MultiExecutable_15min.mp4",
-        "[Animated]MultiExecutable_15min.mp4"
+        "[Original]MultiExecutableSoftwareSystem.mp4",
+        "[Animated]MultiExecutableSoftwareSystem.mp4"
     ]:
         quizA_reps = 1
         quizB_reps = 0
         quizC_reps = 0
     
     elif selected_video in [
-        "Possessed_cat.mp4",
-        "Jack_jet.mp4"
+        "[Original]VirtualReality2.mp4",
+        "[Animated]VirtualReality2.mp4"
     ]:
         quizA_reps = 0
         quizB_reps = 1
         quizC_reps = 0
     
     elif selected_video in [
-        "Creepy and scary cat.mp4",
-        "cattransition.mp4"
+        "[Original]BCI.mp4",
+        "[Animated]BCI.mp4"
     ]:
         quizA_reps = 0
         quizB_reps = 0
@@ -769,7 +769,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # --- Initialize components for Routine "QuizA" ---
     nextQuizA = visual.ButtonStim(win, 
         text='Next >>', font='Arial',
-        pos=(0.8, -0.75),
+        pos=(0.8, -0.85),
         letterHeight=0.05,
         size=(0.18, 0.15), 
         ori=0.0
@@ -786,8 +786,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizA.buttonClock = core.Clock()
     questionAText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(0.6, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -802,20 +802,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA = visual.Rect(
         win=win, name='boxA',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, 0.1), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.1), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -825,20 +825,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB = visual.Rect(
         win=win, name='boxB',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.05), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.05), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -848,20 +848,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC = visual.Rect(
         win=win, name='boxC',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.2), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.20), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -871,26 +871,49 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD = visual.Rect(
         win=win, name='boxD',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
         ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='choiceD',
          depth=-12, autoLog=True,
+    )
+    boxE_A = visual.Rect(
+        win=win, name='boxE_A',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        lineWidth=1.0,
+        colorSpace='rgb', lineColor='white', fillColor='white',
+        opacity=None, depth=-13.0, interpolate=True)
+    choiceE_A = visual.TextBox2(
+         win, text='', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='left',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='choiceE_A',
+         depth=-14, autoLog=True,
     )
     mouse_2 = event.Mouse(win=win)
     x, y = [None, None]
@@ -899,7 +922,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # --- Initialize components for Routine "QuizB" ---
     nextQuizB = visual.ButtonStim(win, 
         text='Next >>', font='Arial',
-        pos=(0.8, -0.75),
+        pos=(0.8, -0.85),
         letterHeight=0.05,
         size=(0.18, 0.15), 
         ori=0.0
@@ -916,8 +939,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizB.buttonClock = core.Clock()
     questionBText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(0.6, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -932,20 +955,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_2 = visual.Rect(
         win=win, name='boxA_2',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, 0.1), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.1), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -955,20 +978,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_2 = visual.Rect(
         win=win, name='boxB_2',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.05), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.05), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -978,20 +1001,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_2 = visual.Rect(
         win=win, name='boxC_2',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.2), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.20), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1001,26 +1024,49 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_2 = visual.Rect(
         win=win, name='boxD_2',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
         ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='choiceD_2',
          depth=-12, autoLog=True,
+    )
+    boxE_B = visual.Rect(
+        win=win, name='boxE_B',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        lineWidth=1.0,
+        colorSpace='rgb', lineColor='white', fillColor='white',
+        opacity=None, depth=-13.0, interpolate=True)
+    choiceE_B = visual.TextBox2(
+         win, text='', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='left',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='choiceE_B',
+         depth=-14, autoLog=True,
     )
     mouse_3 = event.Mouse(win=win)
     x, y = [None, None]
@@ -1029,7 +1075,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # --- Initialize components for Routine "QuizC" ---
     nextQuizC = visual.ButtonStim(win, 
         text='Next >>', font='Arial',
-        pos=(0.8, -0.75),
+        pos=(0.8, -0.85),
         letterHeight=0.05,
         size=(0.18, 0.15), 
         ori=0.0
@@ -1046,8 +1092,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizC.buttonClock = core.Clock()
     questionCText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(0.6, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1062,20 +1108,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_3 = visual.Rect(
         win=win, name='boxA_3',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, 0.1), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.1), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1085,20 +1131,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_3 = visual.Rect(
         win=win, name='boxB_3',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.05), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.05), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1108,20 +1154,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_3 = visual.Rect(
         win=win, name='boxC_3',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.2), draggable=False, anchor='center',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.20), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1131,26 +1177,49 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_3 = visual.Rect(
         win=win, name='boxD_3',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
         ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='choiceD_3',
          depth=-12, autoLog=True,
+    )
+    boxE_C = visual.Rect(
+        win=win, name='boxE_C',
+        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
+        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        lineWidth=1.0,
+        colorSpace='rgb', lineColor='white', fillColor='white',
+        opacity=None, depth=-13.0, interpolate=True)
+    choiceE_C = visual.TextBox2(
+         win, text='', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
+         size=(1.7, 0.18), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='left',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='choiceE_C',
+         depth=-14, autoLog=True,
     )
     mouse_4 = event.Mouse(win=win)
     x, y = [None, None]
@@ -2398,1678 +2467,1796 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # the Routine "intstructionforRealVideo" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
     
-    # --- Prepare to start Routine "videoAssignment" ---
-    # create an object to store info about Routine videoAssignment
-    videoAssignment = data.Routine(
-        name='videoAssignment',
-        components=[],
-    )
-    videoAssignment.status = NOT_STARTED
-    continueRoutine = True
-    # update component parameters for each repeat
-    # Run 'Begin Routine' code from progress_videoAssignment
-    progressStep = min(progressStep + 1, progressTotal)
-    progressWidth = 1.8 * progressStep / progressTotal
-    progressBar.setSize((progressWidth, 0.025))
-    progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
-    # store start times for videoAssignment
-    videoAssignment.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-    videoAssignment.tStart = globalClock.getTime(format='float')
-    videoAssignment.status = STARTED
-    thisExp.addData('videoAssignment.started', videoAssignment.tStart)
-    videoAssignment.maxDuration = None
-    # keep track of which components have finished
-    videoAssignmentComponents = videoAssignment.components
-    for thisComponent in videoAssignment.components:
-        thisComponent.tStart = None
-        thisComponent.tStop = None
-        thisComponent.tStartRefresh = None
-        thisComponent.tStopRefresh = None
-        if hasattr(thisComponent, 'status'):
-            thisComponent.status = NOT_STARTED
-    # reset timers
-    t = 0
-    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-    frameN = -1
-    
-    # --- Run Routine "videoAssignment" ---
-    videoAssignment.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine:
-        # get current time
-        t = routineTimer.getTime()
-        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-        # update/draw components on each frame
-        # Run 'Each Frame' code from ctrlQ
-        # Ctrl + Q to quit
-        keys = event.getKeys(modifiers=True)
-        
-        for key, modifiers in keys:
-            if key.lower() == 'q' and modifiers.get('ctrl', False):
-                core.quit()
-        if thisExp.status == FINISHED or endExpNow:
-            endExperiment(thisExp, win=win)
-            return
-        # pause experiment here if requested
-        if thisExp.status == PAUSED:
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
-                currentRoutine=videoAssignment,
-            )
-            # skip the frame we paused on
-            continue
-        
-        # check if all components have finished
-        if not continueRoutine:  # a component has requested a forced-end of Routine
-            videoAssignment.forceEnded = routineForceEnded = True
-            break
-        continueRoutine = False  # will revert to True if at least one component still running
-        for thisComponent in videoAssignment.components:
-            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                continueRoutine = True
-                break  # at least one component has not yet finished
-        
-        # refresh the screen
-        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-            win.flip()
-    
-    # --- Ending Routine "videoAssignment" ---
-    for thisComponent in videoAssignment.components:
-        if hasattr(thisComponent, "setAutoDraw"):
-            thisComponent.setAutoDraw(False)
-    # store stop times for videoAssignment
-    videoAssignment.tStop = globalClock.getTime(format='float')
-    videoAssignment.tStopRefresh = tThisFlipGlobal
-    thisExp.addData('videoAssignment.stopped', videoAssignment.tStop)
-    thisExp.nextEntry()
-    # the Routine "videoAssignment" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset()
-    
-    # --- Prepare to start Routine "video" ---
-    # create an object to store info about Routine video
-    video = data.Routine(
-        name='video',
-        components=[movie, nextVideo, rq_text_2],
-    )
-    video.status = NOT_STARTED
-    continueRoutine = True
-    # update component parameters for each repeat
-    # Run 'Begin Routine' code from code_3
-    progressBackground.setAutoDraw(False)
-    progressBar.setAutoDraw(False)
-    movie.setMovie(video_to_play)
-    # reset nextVideo to account for continued clicks & clear times on/off
-    nextVideo.reset()
-    rq_text_2.reset()
-    # store start times for video
-    video.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-    video.tStart = globalClock.getTime(format='float')
-    video.status = STARTED
-    thisExp.addData('video.started', video.tStart)
-    video.maxDuration = None
-    # keep track of which components have finished
-    videoComponents = video.components
-    for thisComponent in video.components:
-        thisComponent.tStart = None
-        thisComponent.tStop = None
-        thisComponent.tStartRefresh = None
-        thisComponent.tStopRefresh = None
-        if hasattr(thisComponent, 'status'):
-            thisComponent.status = NOT_STARTED
-    # reset timers
-    t = 0
-    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-    frameN = -1
-    
-    # --- Run Routine "video" ---
-    video.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine:
-        # get current time
-        t = routineTimer.getTime()
-        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-        # update/draw components on each frame
-        # Run 'Each Frame' code from code_3
-        # Ctrl + Q to quit
-        keys = event.getKeys(modifiers=True)
-        
-        for key, modifiers in keys:
-            if key.lower() == 'q' and modifiers.get('ctrl', False):
-                core.quit()
-        
-        # *movie* updates
-        
-        # if movie is starting this frame...
-        if movie.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
-            # keep track of start time/frame for later
-            movie.frameNStart = frameN  # exact frame index
-            movie.tStart = t  # local t and not account for scr refresh
-            movie.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(movie, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            movie.status = STARTED
-            movie.setAutoDraw(True)
-            movie.play()
-        
-        # if movie is stopping this frame...
-        if movie.status == STARTED:
-            if bool(False) or movie.isFinished:
-                # keep track of stop time/frame for later
-                movie.tStop = t  # not accounting for scr refresh
-                movie.tStopRefresh = tThisFlipGlobal  # on global time
-                movie.frameNStop = frameN  # exact frame index
-                # update status
-                movie.status = FINISHED
-                movie.setAutoDraw(False)
-                movie.stop()
-        if movie.isFinished:  # force-end the Routine
-            continueRoutine = False
-        # *nextVideo* updates
-        
-        # if nextVideo is starting this frame...
-        if nextVideo.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
-            # keep track of start time/frame for later
-            nextVideo.frameNStart = frameN  # exact frame index
-            nextVideo.tStart = t  # local t and not account for scr refresh
-            nextVideo.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(nextVideo, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            nextVideo.status = STARTED
-            win.callOnFlip(nextVideo.buttonClock.reset)
-            nextVideo.setAutoDraw(True)
-        
-        # if nextVideo is active this frame...
-        if nextVideo.status == STARTED:
-            # update params
-            pass
-            # check whether nextVideo has been pressed
-            if nextVideo.isClicked:
-                if not nextVideo.wasClicked:
-                    # if this is a new click, store time of first click and clicked until
-                    nextVideo.timesOn.append(nextVideo.buttonClock.getTime())
-                    nextVideo.timesOff.append(nextVideo.buttonClock.getTime())
-                elif len(nextVideo.timesOff):
-                    # if click is continuing from last frame, update time of clicked until
-                    nextVideo.timesOff[-1] = nextVideo.buttonClock.getTime()
-                if not nextVideo.wasClicked:
-                    # end routine when nextVideo is clicked
-                    continueRoutine = False
-                if not nextVideo.wasClicked:
-                    # run callback code when nextVideo is clicked
-                    pass
-        # take note of whether nextVideo was clicked, so that next frame we know if clicks are new
-        nextVideo.wasClicked = nextVideo.isClicked and nextVideo.status == STARTED
-        
-        # *rq_text_2* updates
-        
-        # if rq_text_2 is starting this frame...
-        if rq_text_2.status == NOT_STARTED and movie.isFinished:
-            # keep track of start time/frame for later
-            rq_text_2.frameNStart = frameN  # exact frame index
-            rq_text_2.tStart = t  # local t and not account for scr refresh
-            rq_text_2.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(rq_text_2, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            rq_text_2.status = STARTED
-            rq_text_2.setAutoDraw(True)
-        
-        # if rq_text_2 is active this frame...
-        if rq_text_2.status == STARTED:
-            # update params
-            pass
-        if thisExp.status == FINISHED or endExpNow:
-            endExperiment(thisExp, win=win)
-            return
-        # pause experiment here if requested
-        if thisExp.status == PAUSED:
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
-                currentRoutine=video,
-            )
-            # skip the frame we paused on
-            continue
-        
-        # check if all components have finished
-        if not continueRoutine:  # a component has requested a forced-end of Routine
-            video.forceEnded = routineForceEnded = True
-            break
-        continueRoutine = False  # will revert to True if at least one component still running
-        for thisComponent in video.components:
-            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                continueRoutine = True
-                break  # at least one component has not yet finished
-        
-        # refresh the screen
-        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-            win.flip()
-    
-    # --- Ending Routine "video" ---
-    for thisComponent in video.components:
-        if hasattr(thisComponent, "setAutoDraw"):
-            thisComponent.setAutoDraw(False)
-    # store stop times for video
-    video.tStop = globalClock.getTime(format='float')
-    video.tStopRefresh = tThisFlipGlobal
-    thisExp.addData('video.stopped', video.tStop)
-    # Run 'End Routine' code from code_3
-    progressBackground.setAutoDraw(True)
-    progressBar.setAutoDraw(True)
-    movie.stop()  # ensure movie has stopped at end of Routine
-    thisExp.nextEntry()
-    # the Routine "video" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset()
-    
     # set up handler to look after randomisation of conditions etc
-    trials = data.TrialHandler2(
-        name='trials',
-        nReps=quizA_reps, 
+    participantVideoLoop = data.TrialHandler2(
+        name='participantVideoLoop',
+        nReps=1.0, 
         method='sequential', 
         extraInfo=expInfo, 
         originPath=-1, 
-        trialList=data.importConditions('questionA.xlsx'), 
+        trialList=[None], 
         seed=None, 
     )
-    thisExp.addLoop(trials)  # add the loop to the experiment
-    thisTrial = trials.trialList[0]  # so we can initialise stimuli with some values
-    # abbreviate parameter names if possible (e.g. rgb = thisTrial.rgb)
-    if thisTrial != None:
-        for paramName in thisTrial:
-            globals()[paramName] = thisTrial[paramName]
+    thisExp.addLoop(participantVideoLoop)  # add the loop to the experiment
+    thisParticipantVideoLoop = participantVideoLoop.trialList[0]  # so we can initialise stimuli with some values
+    # abbreviate parameter names if possible (e.g. rgb = thisParticipantVideoLoop.rgb)
+    if thisParticipantVideoLoop != None:
+        for paramName in thisParticipantVideoLoop:
+            globals()[paramName] = thisParticipantVideoLoop[paramName]
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
     
-    for thisTrial in trials:
-        trials.status = STARTED
-        if hasattr(thisTrial, 'status'):
-            thisTrial.status = STARTED
-        currentLoop = trials
+    for thisParticipantVideoLoop in participantVideoLoop:
+        participantVideoLoop.status = STARTED
+        if hasattr(thisParticipantVideoLoop, 'status'):
+            thisParticipantVideoLoop.status = STARTED
+        currentLoop = participantVideoLoop
         thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
+        # abbreviate parameter names if possible (e.g. rgb = thisParticipantVideoLoop.rgb)
+        if thisParticipantVideoLoop != None:
+            for paramName in thisParticipantVideoLoop:
+                globals()[paramName] = thisParticipantVideoLoop[paramName]
+        
+        # --- Prepare to start Routine "videoAssignment" ---
+        # create an object to store info about Routine videoAssignment
+        videoAssignment = data.Routine(
+            name='videoAssignment',
+            components=[],
+        )
+        videoAssignment.status = NOT_STARTED
+        continueRoutine = True
+        # update component parameters for each repeat
+        # Run 'Begin Routine' code from progress_videoAssignment
+        progressStep = min(progressStep + 1, progressTotal)
+        progressWidth = 1.8 * progressStep / progressTotal
+        progressBar.setSize((progressWidth, 0.025))
+        progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+        # store start times for videoAssignment
+        videoAssignment.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+        videoAssignment.tStart = globalClock.getTime(format='float')
+        videoAssignment.status = STARTED
+        thisExp.addData('videoAssignment.started', videoAssignment.tStart)
+        videoAssignment.maxDuration = None
+        # keep track of which components have finished
+        videoAssignmentComponents = videoAssignment.components
+        for thisComponent in videoAssignment.components:
+            thisComponent.tStart = None
+            thisComponent.tStop = None
+            thisComponent.tStartRefresh = None
+            thisComponent.tStopRefresh = None
+            if hasattr(thisComponent, 'status'):
+                thisComponent.status = NOT_STARTED
+        # reset timers
+        t = 0
+        _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+        frameN = -1
+        
+        # --- Run Routine "videoAssignment" ---
+        videoAssignment.forceEnded = routineForceEnded = not continueRoutine
+        while continueRoutine:
+            # if trial has changed, end Routine now
+            if hasattr(thisParticipantVideoLoop, 'status') and thisParticipantVideoLoop.status == STOPPING:
+                continueRoutine = False
+            # get current time
+            t = routineTimer.getTime()
+            tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+            tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+            frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+            # update/draw components on each frame
+            # Run 'Each Frame' code from ctrlQ
+            # Ctrl + Q to quit
+            keys = event.getKeys(modifiers=True)
+            
+            for key, modifiers in keys:
+                if key.lower() == 'q' and modifiers.get('ctrl', False):
+                    core.quit()
+            if thisExp.status == FINISHED or endExpNow:
+                endExperiment(thisExp, win=win)
+                return
+            # pause experiment here if requested
+            if thisExp.status == PAUSED:
+                pauseExperiment(
+                    thisExp=thisExp, 
+                    win=win, 
+                    timers=[routineTimer, globalClock], 
+                    currentRoutine=videoAssignment,
+                )
+                # skip the frame we paused on
+                continue
+            
+            # check if all components have finished
+            if not continueRoutine:  # a component has requested a forced-end of Routine
+                videoAssignment.forceEnded = routineForceEnded = True
+                break
+            continueRoutine = False  # will revert to True if at least one component still running
+            for thisComponent in videoAssignment.components:
+                if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                    continueRoutine = True
+                    break  # at least one component has not yet finished
+            
+            # refresh the screen
+            if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+                win.flip()
+        
+        # --- Ending Routine "videoAssignment" ---
+        for thisComponent in videoAssignment.components:
+            if hasattr(thisComponent, "setAutoDraw"):
+                thisComponent.setAutoDraw(False)
+        # store stop times for videoAssignment
+        videoAssignment.tStop = globalClock.getTime(format='float')
+        videoAssignment.tStopRefresh = tThisFlipGlobal
+        thisExp.addData('videoAssignment.stopped', videoAssignment.tStop)
+        # the Routine "videoAssignment" was not non-slip safe, so reset the non-slip timer
+        routineTimer.reset()
+        
+        # --- Prepare to start Routine "video" ---
+        # create an object to store info about Routine video
+        video = data.Routine(
+            name='video',
+            components=[movie, nextVideo, rq_text_2],
+        )
+        video.status = NOT_STARTED
+        continueRoutine = True
+        # update component parameters for each repeat
+        # Run 'Begin Routine' code from code_3
+        progressBackground.setAutoDraw(False)
+        progressBar.setAutoDraw(False)
+        movie.setMovie(video_to_play)
+        # reset nextVideo to account for continued clicks & clear times on/off
+        nextVideo.reset()
+        rq_text_2.reset()
+        # store start times for video
+        video.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+        video.tStart = globalClock.getTime(format='float')
+        video.status = STARTED
+        thisExp.addData('video.started', video.tStart)
+        video.maxDuration = None
+        # keep track of which components have finished
+        videoComponents = video.components
+        for thisComponent in video.components:
+            thisComponent.tStart = None
+            thisComponent.tStop = None
+            thisComponent.tStartRefresh = None
+            thisComponent.tStopRefresh = None
+            if hasattr(thisComponent, 'status'):
+                thisComponent.status = NOT_STARTED
+        # reset timers
+        t = 0
+        _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+        frameN = -1
+        
+        # --- Run Routine "video" ---
+        video.forceEnded = routineForceEnded = not continueRoutine
+        while continueRoutine:
+            # if trial has changed, end Routine now
+            if hasattr(thisParticipantVideoLoop, 'status') and thisParticipantVideoLoop.status == STOPPING:
+                continueRoutine = False
+            # get current time
+            t = routineTimer.getTime()
+            tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+            tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+            frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+            # update/draw components on each frame
+            # Run 'Each Frame' code from code_3
+            # Ctrl + Q to quit
+            keys = event.getKeys(modifiers=True)
+            
+            for key, modifiers in keys:
+                if key.lower() == 'q' and modifiers.get('ctrl', False):
+                    core.quit()
+            
+            # *movie* updates
+            
+            # if movie is starting this frame...
+            if movie.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+                # keep track of start time/frame for later
+                movie.frameNStart = frameN  # exact frame index
+                movie.tStart = t  # local t and not account for scr refresh
+                movie.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(movie, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                movie.status = STARTED
+                movie.setAutoDraw(True)
+                movie.play()
+            
+            # if movie is stopping this frame...
+            if movie.status == STARTED:
+                if bool(False) or movie.isFinished:
+                    # keep track of stop time/frame for later
+                    movie.tStop = t  # not accounting for scr refresh
+                    movie.tStopRefresh = tThisFlipGlobal  # on global time
+                    movie.frameNStop = frameN  # exact frame index
+                    # update status
+                    movie.status = FINISHED
+                    movie.setAutoDraw(False)
+                    movie.stop()
+            if movie.isFinished:  # force-end the Routine
+                continueRoutine = False
+            # *nextVideo* updates
+            
+            # if nextVideo is starting this frame...
+            if nextVideo.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+                # keep track of start time/frame for later
+                nextVideo.frameNStart = frameN  # exact frame index
+                nextVideo.tStart = t  # local t and not account for scr refresh
+                nextVideo.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(nextVideo, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                nextVideo.status = STARTED
+                win.callOnFlip(nextVideo.buttonClock.reset)
+                nextVideo.setAutoDraw(True)
+            
+            # if nextVideo is active this frame...
+            if nextVideo.status == STARTED:
+                # update params
+                pass
+                # check whether nextVideo has been pressed
+                if nextVideo.isClicked:
+                    if not nextVideo.wasClicked:
+                        # if this is a new click, store time of first click and clicked until
+                        nextVideo.timesOn.append(nextVideo.buttonClock.getTime())
+                        nextVideo.timesOff.append(nextVideo.buttonClock.getTime())
+                    elif len(nextVideo.timesOff):
+                        # if click is continuing from last frame, update time of clicked until
+                        nextVideo.timesOff[-1] = nextVideo.buttonClock.getTime()
+                    if not nextVideo.wasClicked:
+                        # end routine when nextVideo is clicked
+                        continueRoutine = False
+                    if not nextVideo.wasClicked:
+                        # run callback code when nextVideo is clicked
+                        pass
+            # take note of whether nextVideo was clicked, so that next frame we know if clicks are new
+            nextVideo.wasClicked = nextVideo.isClicked and nextVideo.status == STARTED
+            
+            # *rq_text_2* updates
+            
+            # if rq_text_2 is starting this frame...
+            if rq_text_2.status == NOT_STARTED and movie.isFinished:
+                # keep track of start time/frame for later
+                rq_text_2.frameNStart = frameN  # exact frame index
+                rq_text_2.tStart = t  # local t and not account for scr refresh
+                rq_text_2.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(rq_text_2, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                rq_text_2.status = STARTED
+                rq_text_2.setAutoDraw(True)
+            
+            # if rq_text_2 is active this frame...
+            if rq_text_2.status == STARTED:
+                # update params
+                pass
+            if thisExp.status == FINISHED or endExpNow:
+                endExperiment(thisExp, win=win)
+                return
+            # pause experiment here if requested
+            if thisExp.status == PAUSED:
+                pauseExperiment(
+                    thisExp=thisExp, 
+                    win=win, 
+                    timers=[routineTimer, globalClock], 
+                    currentRoutine=video,
+                )
+                # skip the frame we paused on
+                continue
+            
+            # check if all components have finished
+            if not continueRoutine:  # a component has requested a forced-end of Routine
+                video.forceEnded = routineForceEnded = True
+                break
+            continueRoutine = False  # will revert to True if at least one component still running
+            for thisComponent in video.components:
+                if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                    continueRoutine = True
+                    break  # at least one component has not yet finished
+            
+            # refresh the screen
+            if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+                win.flip()
+        
+        # --- Ending Routine "video" ---
+        for thisComponent in video.components:
+            if hasattr(thisComponent, "setAutoDraw"):
+                thisComponent.setAutoDraw(False)
+        # store stop times for video
+        video.tStop = globalClock.getTime(format='float')
+        video.tStopRefresh = tThisFlipGlobal
+        thisExp.addData('video.stopped', video.tStop)
+        # Run 'End Routine' code from code_3
+        progressBackground.setAutoDraw(True)
+        progressBar.setAutoDraw(True)
+        movie.stop()  # ensure movie has stopped at end of Routine
+        # the Routine "video" was not non-slip safe, so reset the non-slip timer
+        routineTimer.reset()
+        
+        # set up handler to look after randomisation of conditions etc
+        trials = data.TrialHandler2(
+            name='trials',
+            nReps=quizA_reps, 
+            method='sequential', 
+            extraInfo=expInfo, 
+            originPath=-1, 
+            trialList=data.importConditions('questionA.xlsx'), 
+            seed=None, 
+        )
+        thisExp.addLoop(trials)  # add the loop to the experiment
+        thisTrial = trials.trialList[0]  # so we can initialise stimuli with some values
         # abbreviate parameter names if possible (e.g. rgb = thisTrial.rgb)
         if thisTrial != None:
             for paramName in thisTrial:
                 globals()[paramName] = thisTrial[paramName]
-        
-        # --- Prepare to start Routine "QuizA" ---
-        # create an object to store info about Routine QuizA
-        QuizA = data.Routine(
-            name='QuizA',
-            components=[nextQuizA, questionAText, boxA, choiceA, boxB, choiceB, boxC, choiceC, boxD, choiceD, mouse_2],
-        )
-        QuizA.status = NOT_STARTED
-        continueRoutine = True
-        # update component parameters for each repeat
-        # Run 'Begin Routine' code from progress_QuizA
-        progressStep = min(progressStep + 1, progressTotal)
-        progressWidth = 1.8 * progressStep / progressTotal
-        progressBar.setSize((progressWidth, 0.025))
-        progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
-        # Run 'Begin Routine' code from code_11
-        if video_to_play not in [
-            "[Original]MultiExecutable_15min.mp4",
-            "[Animated]MultiExecutable_15min.mp4"
-        ]:
-            continueRoutine = False
-        
-        selectedAnswer = None
-        mouseWasPressed = False
-        
-        boxA.fillColor = 'white'
-        boxB.fillColor = 'white'
-        boxC.fillColor = 'white'
-        boxD.fillColor = 'white'
-        
-        nextQuizA.fillColor = 'white'
-        nextQuizA.opacity = 0
-        # reset nextQuizA to account for continued clicks & clear times on/off
-        nextQuizA.reset()
-        questionAText.reset()
-        questionAText.setText(question)
-        choiceA.reset()
-        choiceA.setText(A)
-        choiceB.reset()
-        choiceB.setText(B)
-        choiceC.reset()
-        choiceC.setText(C)
-        choiceD.reset()
-        choiceD.setText(D)
-        # setup some python lists for storing info about the mouse_2
-        mouse_2.clicked_name = []
-        gotValidClick = False  # until a click is received
-        # store start times for QuizA
-        QuizA.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-        QuizA.tStart = globalClock.getTime(format='float')
-        QuizA.status = STARTED
-        thisExp.addData('QuizA.started', QuizA.tStart)
-        QuizA.maxDuration = None
-        # keep track of which components have finished
-        QuizAComponents = QuizA.components
-        for thisComponent in QuizA.components:
-            thisComponent.tStart = None
-            thisComponent.tStop = None
-            thisComponent.tStartRefresh = None
-            thisComponent.tStopRefresh = None
-            if hasattr(thisComponent, 'status'):
-                thisComponent.status = NOT_STARTED
-        # reset timers
-        t = 0
-        _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-        frameN = -1
-        
-        # --- Run Routine "QuizA" ---
-        QuizA.forceEnded = routineForceEnded = not continueRoutine
-        while continueRoutine:
-            # if trial has changed, end Routine now
-            if hasattr(thisTrial, 'status') and thisTrial.status == STOPPING:
-                continueRoutine = False
-            # get current time
-            t = routineTimer.getTime()
-            tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-            tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-            frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-            # update/draw components on each frame
-            # Run 'Each Frame' code from code_11
-            buttons = mouse_2.getPressed()
-            mouseDown = buttons[0]
-            
-            # Respond only once per mouse click
-            if mouseDown and not mouseWasPressed:
-            
-                if mouse_2.isPressedIn(boxA):
-                    selectedAnswer = 'A'
-            
-                elif mouse_2.isPressedIn(boxB):
-                    selectedAnswer = 'B'
-            
-                elif mouse_2.isPressedIn(boxC):
-                    selectedAnswer = 'C'
-            
-                elif mouse_2.isPressedIn(boxD):
-                    selectedAnswer = 'D'
-            
-                # Reset all answer colors
-                boxA.fillColor = 'white'
-                boxB.fillColor = 'white'
-                boxC.fillColor = 'white'
-                boxD.fillColor = 'white'
-            
-                # Highlight the selected answer
-                if selectedAnswer == 'A':
-                    boxA.fillColor = 'lightblue'
-                elif selectedAnswer == 'B':
-                    boxB.fillColor = 'lightblue'
-                elif selectedAnswer == 'C':
-                    boxC.fillColor = 'lightblue'
-                elif selectedAnswer == 'D':
-                    boxD.fillColor = 'lightblue'
-                    
-                # Proceed only if an answer has been selected
-                if mouse_2.isPressedIn(nextQuizA):
-                    if selectedAnswer is not None:
-                        continueRoutine = False
-            
-            
-            boxA.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA.contains(mouse_2) else 'white'
-            boxB.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB.contains(mouse_2) else 'white'
-            boxC.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC.contains(mouse_2) else 'white'
-            boxD.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD.contains(mouse_2) else 'white'
-            mouseWasPressed = mouseDown
-            nextQuizA.opacity = 0 if selectedAnswer is None else 1.0
-            # Run 'Each Frame' code from cq
-            # Ctrl + Q to quit
-            keys = event.getKeys(modifiers=True)
-            
-            for key, modifiers in keys:
-                if key.lower() == 'q' and modifiers.get('ctrl', False):
-                    core.quit()
-            # *nextQuizA* updates
-            
-            # if nextQuizA is starting this frame...
-            if nextQuizA.status == NOT_STARTED and selectedAnswer is not None:
-                # keep track of start time/frame for later
-                nextQuizA.frameNStart = frameN  # exact frame index
-                nextQuizA.tStart = t  # local t and not account for scr refresh
-                nextQuizA.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(nextQuizA, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                nextQuizA.status = STARTED
-                win.callOnFlip(nextQuizA.buttonClock.reset)
-                nextQuizA.setAutoDraw(True)
-            
-            # if nextQuizA is active this frame...
-            if nextQuizA.status == STARTED:
-                # update params
-                pass
-                # check whether nextQuizA has been pressed
-                if nextQuizA.isClicked:
-                    if not nextQuizA.wasClicked:
-                        # if this is a new click, store time of first click and clicked until
-                        nextQuizA.timesOn.append(nextQuizA.buttonClock.getTime())
-                        nextQuizA.timesOff.append(nextQuizA.buttonClock.getTime())
-                    elif len(nextQuizA.timesOff):
-                        # if click is continuing from last frame, update time of clicked until
-                        nextQuizA.timesOff[-1] = nextQuizA.buttonClock.getTime()
-                    if not nextQuizA.wasClicked:
-                        # run callback code when nextQuizA is clicked
-                        pass
-            # take note of whether nextQuizA was clicked, so that next frame we know if clicks are new
-            nextQuizA.wasClicked = nextQuizA.isClicked and nextQuizA.status == STARTED
-            
-            # *questionAText* updates
-            
-            # if questionAText is starting this frame...
-            if questionAText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                questionAText.frameNStart = frameN  # exact frame index
-                questionAText.tStart = t  # local t and not account for scr refresh
-                questionAText.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(questionAText, 'tStartRefresh')  # time at next scr refresh
-                # add timestamp to datafile
-                thisExp.timestampOnFlip(win, 'questionAText.started')
-                # update status
-                questionAText.status = STARTED
-                questionAText.setAutoDraw(True)
-            
-            # if questionAText is active this frame...
-            if questionAText.status == STARTED:
-                # update params
-                pass
-            
-            # *boxA* updates
-            
-            # if boxA is starting this frame...
-            if boxA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxA.frameNStart = frameN  # exact frame index
-                boxA.tStart = t  # local t and not account for scr refresh
-                boxA.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxA, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxA.status = STARTED
-                boxA.setAutoDraw(True)
-            
-            # if boxA is active this frame...
-            if boxA.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceA* updates
-            
-            # if choiceA is starting this frame...
-            if choiceA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceA.frameNStart = frameN  # exact frame index
-                choiceA.tStart = t  # local t and not account for scr refresh
-                choiceA.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceA, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceA.status = STARTED
-                choiceA.setAutoDraw(True)
-            
-            # if choiceA is active this frame...
-            if choiceA.status == STARTED:
-                # update params
-                pass
-            
-            # *boxB* updates
-            
-            # if boxB is starting this frame...
-            if boxB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxB.frameNStart = frameN  # exact frame index
-                boxB.tStart = t  # local t and not account for scr refresh
-                boxB.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxB, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxB.status = STARTED
-                boxB.setAutoDraw(True)
-            
-            # if boxB is active this frame...
-            if boxB.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceB* updates
-            
-            # if choiceB is starting this frame...
-            if choiceB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceB.frameNStart = frameN  # exact frame index
-                choiceB.tStart = t  # local t and not account for scr refresh
-                choiceB.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceB, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceB.status = STARTED
-                choiceB.setAutoDraw(True)
-            
-            # if choiceB is active this frame...
-            if choiceB.status == STARTED:
-                # update params
-                pass
-            
-            # *boxC* updates
-            
-            # if boxC is starting this frame...
-            if boxC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxC.frameNStart = frameN  # exact frame index
-                boxC.tStart = t  # local t and not account for scr refresh
-                boxC.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxC, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxC.status = STARTED
-                boxC.setAutoDraw(True)
-            
-            # if boxC is active this frame...
-            if boxC.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceC* updates
-            
-            # if choiceC is starting this frame...
-            if choiceC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceC.frameNStart = frameN  # exact frame index
-                choiceC.tStart = t  # local t and not account for scr refresh
-                choiceC.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceC, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceC.status = STARTED
-                choiceC.setAutoDraw(True)
-            
-            # if choiceC is active this frame...
-            if choiceC.status == STARTED:
-                # update params
-                pass
-            
-            # *boxD* updates
-            
-            # if boxD is starting this frame...
-            if boxD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxD.frameNStart = frameN  # exact frame index
-                boxD.tStart = t  # local t and not account for scr refresh
-                boxD.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxD, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxD.status = STARTED
-                boxD.setAutoDraw(True)
-            
-            # if boxD is active this frame...
-            if boxD.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceD* updates
-            
-            # if choiceD is starting this frame...
-            if choiceD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceD.frameNStart = frameN  # exact frame index
-                choiceD.tStart = t  # local t and not account for scr refresh
-                choiceD.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceD, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceD.status = STARTED
-                choiceD.setAutoDraw(True)
-            
-            # if choiceD is active this frame...
-            if choiceD.status == STARTED:
-                # update params
-                pass
-            # *mouse_2* updates
-            
-            # if mouse_2 is starting this frame...
-            if mouse_2.status == NOT_STARTED and t >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                mouse_2.frameNStart = frameN  # exact frame index
-                mouse_2.tStart = t  # local t and not account for scr refresh
-                mouse_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(mouse_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                mouse_2.status = STARTED
-                mouse_2.mouseClock.reset()
-                prevButtonState = mouse_2.getPressed()  # if button is down already this ISN'T a new click
-            if thisExp.status == FINISHED or endExpNow:
-                endExperiment(thisExp, win=win)
-                return
-            # pause experiment here if requested
-            if thisExp.status == PAUSED:
-                pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
-                    currentRoutine=QuizA,
-                )
-                # skip the frame we paused on
-                continue
-            
-            # check if all components have finished
-            if not continueRoutine:  # a component has requested a forced-end of Routine
-                QuizA.forceEnded = routineForceEnded = True
-                break
-            continueRoutine = False  # will revert to True if at least one component still running
-            for thisComponent in QuizA.components:
-                if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                    continueRoutine = True
-                    break  # at least one component has not yet finished
-            
-            # refresh the screen
-            if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-                win.flip()
-        
-        # --- Ending Routine "QuizA" ---
-        for thisComponent in QuizA.components:
-            if hasattr(thisComponent, "setAutoDraw"):
-                thisComponent.setAutoDraw(False)
-        # store stop times for QuizA
-        QuizA.tStop = globalClock.getTime(format='float')
-        QuizA.tStopRefresh = tThisFlipGlobal
-        thisExp.addData('QuizA.stopped', QuizA.tStop)
-        # store data for trials (TrialHandler)
-        x, y = mouse_2.getPos()
-        buttons = mouse_2.getPressed()
-        if sum(buttons):
-            # check if the mouse was inside our 'clickable' objects
-            gotValidClick = False
-            clickableList = environmenttools.getFromNames([boxA, boxB, boxC, boxD], namespace=locals())
-            for obj in clickableList:
-                # is this object clicked on?
-                if obj.contains(mouse_2):
-                    gotValidClick = True
-                    mouse_2.clicked_name.append(obj.name)
-            if not gotValidClick:
-                mouse_2.clicked_name.append(None)
-        trials.addData('mouse_2.x', x)
-        trials.addData('mouse_2.y', y)
-        trials.addData('mouse_2.leftButton', buttons[0])
-        trials.addData('mouse_2.midButton', buttons[1])
-        trials.addData('mouse_2.rightButton', buttons[2])
-        if len(mouse_2.clicked_name):
-            trials.addData('mouse_2.clicked_name', mouse_2.clicked_name[0])
-        # Run 'End Routine' code from record
-        if selectedAnswer is None:
-            participant_answer = "No answer"
-        else:
-            participant_answer = selectedAnswer
-        
-        thisExp.addData("participant_answer", participant_answer)
-        thisExp.addData("correct_answer", correct)
-        thisExp.addData(
-            "is_correct",
-            int(participant_answer == correct)
-            if participant_answer != "No answer"
-            else 0
-        )
-        # the Routine "QuizA" was not non-slip safe, so reset the non-slip timer
-        routineTimer.reset()
-        # mark thisTrial as finished
-        if hasattr(thisTrial, 'status'):
-            thisTrial.status = FINISHED
-        # if awaiting a pause, pause now
-        if trials.status == PAUSED:
-            thisExp.status = PAUSED
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
-            )
-            # once done pausing, restore running status
-            trials.status = STARTED
-        thisExp.nextEntry()
-        
-    # completed quizA_reps repeats of 'trials'
-    trials.status = FINISHED
-    
-    if thisSession is not None:
-        # if running in a Session with a Liaison client, send data up to now
-        thisSession.sendExperimentData()
-    # get names of stimulus parameters
-    if trials.trialList in ([], [None], None):
-        params = []
-    else:
-        params = trials.trialList[0].keys()
-    # save data for this loop
-    trials.saveAsExcel(filename + '.xlsx', sheetName='trials',
-        stimOut=params,
-        dataOut=['n','all_mean','all_std', 'all_raw'])
-    
-    # set up handler to look after randomisation of conditions etc
-    trials_2 = data.TrialHandler2(
-        name='trials_2',
-        nReps=quizB_reps, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=data.importConditions('questionB.xlsx'), 
-        seed=None, 
-    )
-    thisExp.addLoop(trials_2)  # add the loop to the experiment
-    thisTrial_2 = trials_2.trialList[0]  # so we can initialise stimuli with some values
-    # abbreviate parameter names if possible (e.g. rgb = thisTrial_2.rgb)
-    if thisTrial_2 != None:
-        for paramName in thisTrial_2:
-            globals()[paramName] = thisTrial_2[paramName]
-    if thisSession is not None:
-        # if running in a Session with a Liaison client, send data up to now
-        thisSession.sendExperimentData()
-    
-    for thisTrial_2 in trials_2:
-        trials_2.status = STARTED
-        if hasattr(thisTrial_2, 'status'):
-            thisTrial_2.status = STARTED
-        currentLoop = trials_2
-        thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
+        
+        for thisTrial in trials:
+            trials.status = STARTED
+            if hasattr(thisTrial, 'status'):
+                thisTrial.status = STARTED
+            currentLoop = trials
+            thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
+            if thisSession is not None:
+                # if running in a Session with a Liaison client, send data up to now
+                thisSession.sendExperimentData()
+            # abbreviate parameter names if possible (e.g. rgb = thisTrial.rgb)
+            if thisTrial != None:
+                for paramName in thisTrial:
+                    globals()[paramName] = thisTrial[paramName]
+            
+            # --- Prepare to start Routine "QuizA" ---
+            # create an object to store info about Routine QuizA
+            QuizA = data.Routine(
+                name='QuizA',
+                components=[nextQuizA, questionAText, boxA, choiceA, boxB, choiceB, boxC, choiceC, boxD, choiceD, boxE_A, choiceE_A, mouse_2],
+            )
+            QuizA.status = NOT_STARTED
+            continueRoutine = True
+            # update component parameters for each repeat
+            # Run 'Begin Routine' code from progress_QuizA
+            progressStep = min(progressStep + 1, progressTotal)
+            progressWidth = 1.8 * progressStep / progressTotal
+            progressBar.setSize((progressWidth, 0.025))
+            progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+            # Run 'Begin Routine' code from code_11
+            if selected_video not in [
+                "[Original]MultiExecutableSoftwareSystem.mp4",
+                "[Animated]MultiExecutableSoftwareSystem.mp4"
+            ]:
+                continueRoutine = False
+            
+            selectedAnswers = []
+            mouseWasPressed = False
+            answerBoxes_A = [boxA, boxB, boxC, boxD, boxE_A]
+            for answerBox in answerBoxes_A:
+                answerBox.fillColor = 'white'
+            boxE_A.fillColor = 'white'
+            choiceE_A.setText(E)
+            nextQuizA.fillColor = 'white'
+            nextQuizA.opacity = 0
+            # reset nextQuizA to account for continued clicks & clear times on/off
+            nextQuizA.reset()
+            questionAText.reset()
+            questionAText.setText(question)
+            choiceA.reset()
+            choiceA.setText(A)
+            choiceB.reset()
+            choiceB.setText(B)
+            choiceC.reset()
+            choiceC.setText(C)
+            choiceD.reset()
+            choiceD.setText(D)
+            choiceE_A.reset()
+            choiceE_A.setText(E)
+            # setup some python lists for storing info about the mouse_2
+            mouse_2.clicked_name = []
+            gotValidClick = False  # until a click is received
+            # store start times for QuizA
+            QuizA.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+            QuizA.tStart = globalClock.getTime(format='float')
+            QuizA.status = STARTED
+            thisExp.addData('QuizA.started', QuizA.tStart)
+            QuizA.maxDuration = None
+            # keep track of which components have finished
+            QuizAComponents = QuizA.components
+            for thisComponent in QuizA.components:
+                thisComponent.tStart = None
+                thisComponent.tStop = None
+                thisComponent.tStartRefresh = None
+                thisComponent.tStopRefresh = None
+                if hasattr(thisComponent, 'status'):
+                    thisComponent.status = NOT_STARTED
+            # reset timers
+            t = 0
+            _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+            frameN = -1
+            
+            # --- Run Routine "QuizA" ---
+            QuizA.forceEnded = routineForceEnded = not continueRoutine
+            while continueRoutine:
+                # if trial has changed, end Routine now
+                if hasattr(thisTrial, 'status') and thisTrial.status == STOPPING:
+                    continueRoutine = False
+                # get current time
+                t = routineTimer.getTime()
+                tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+                tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+                frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+                # update/draw components on each frame
+                # Run 'Each Frame' code from code_11
+                buttons = mouse_2.getPressed()
+                mouseDown = buttons[0]
+                
+                if mouseDown and not mouseWasPressed:
+                    for answerNumber, answerBox in enumerate(answerBoxes_A, start=1):
+                        if mouse_2.isPressedIn(answerBox):
+                            if answerMode == 'multiple':
+                                if answerNumber in selectedAnswers:
+                                    selectedAnswers.remove(answerNumber)
+                                else:
+                                    selectedAnswers.append(answerNumber)
+                            else:
+                                selectedAnswers = [answerNumber]
+                            break
+                
+                    if mouse_2.isPressedIn(nextQuizA) and selectedAnswers:
+                        continueRoutine = False
+                
+                for answerNumber, answerBox in enumerate(answerBoxes_A, start=1):
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_2) else 'white'
+                mouseWasPressed = mouseDown
+                nextQuizA.opacity = 0 if not selectedAnswers else 1.0
+                # Run 'Each Frame' code from cq
+                # Ctrl + Q to quit
+                keys = event.getKeys(modifiers=True)
+                
+                for key, modifiers in keys:
+                    if key.lower() == 'q' and modifiers.get('ctrl', False):
+                        core.quit()
+                # *nextQuizA* updates
+                
+                # if nextQuizA is starting this frame...
+                if nextQuizA.status == NOT_STARTED and len(selectedAnswers) > 0:
+                    # keep track of start time/frame for later
+                    nextQuizA.frameNStart = frameN  # exact frame index
+                    nextQuizA.tStart = t  # local t and not account for scr refresh
+                    nextQuizA.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(nextQuizA, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    nextQuizA.status = STARTED
+                    win.callOnFlip(nextQuizA.buttonClock.reset)
+                    nextQuizA.setAutoDraw(True)
+                
+                # if nextQuizA is active this frame...
+                if nextQuizA.status == STARTED:
+                    # update params
+                    pass
+                    # check whether nextQuizA has been pressed
+                    if nextQuizA.isClicked:
+                        if not nextQuizA.wasClicked:
+                            # if this is a new click, store time of first click and clicked until
+                            nextQuizA.timesOn.append(nextQuizA.buttonClock.getTime())
+                            nextQuizA.timesOff.append(nextQuizA.buttonClock.getTime())
+                        elif len(nextQuizA.timesOff):
+                            # if click is continuing from last frame, update time of clicked until
+                            nextQuizA.timesOff[-1] = nextQuizA.buttonClock.getTime()
+                        if not nextQuizA.wasClicked:
+                            # run callback code when nextQuizA is clicked
+                            pass
+                # take note of whether nextQuizA was clicked, so that next frame we know if clicks are new
+                nextQuizA.wasClicked = nextQuizA.isClicked and nextQuizA.status == STARTED
+                
+                # *questionAText* updates
+                
+                # if questionAText is starting this frame...
+                if questionAText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    questionAText.frameNStart = frameN  # exact frame index
+                    questionAText.tStart = t  # local t and not account for scr refresh
+                    questionAText.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(questionAText, 'tStartRefresh')  # time at next scr refresh
+                    # add timestamp to datafile
+                    thisExp.timestampOnFlip(win, 'questionAText.started')
+                    # update status
+                    questionAText.status = STARTED
+                    questionAText.setAutoDraw(True)
+                
+                # if questionAText is active this frame...
+                if questionAText.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxA* updates
+                
+                # if boxA is starting this frame...
+                if boxA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxA.frameNStart = frameN  # exact frame index
+                    boxA.tStart = t  # local t and not account for scr refresh
+                    boxA.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxA, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxA.status = STARTED
+                    boxA.setAutoDraw(True)
+                
+                # if boxA is active this frame...
+                if boxA.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceA* updates
+                
+                # if choiceA is starting this frame...
+                if choiceA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceA.frameNStart = frameN  # exact frame index
+                    choiceA.tStart = t  # local t and not account for scr refresh
+                    choiceA.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceA, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceA.status = STARTED
+                    choiceA.setAutoDraw(True)
+                
+                # if choiceA is active this frame...
+                if choiceA.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxB* updates
+                
+                # if boxB is starting this frame...
+                if boxB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxB.frameNStart = frameN  # exact frame index
+                    boxB.tStart = t  # local t and not account for scr refresh
+                    boxB.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxB, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxB.status = STARTED
+                    boxB.setAutoDraw(True)
+                
+                # if boxB is active this frame...
+                if boxB.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceB* updates
+                
+                # if choiceB is starting this frame...
+                if choiceB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceB.frameNStart = frameN  # exact frame index
+                    choiceB.tStart = t  # local t and not account for scr refresh
+                    choiceB.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceB, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceB.status = STARTED
+                    choiceB.setAutoDraw(True)
+                
+                # if choiceB is active this frame...
+                if choiceB.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxC* updates
+                
+                # if boxC is starting this frame...
+                if boxC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxC.frameNStart = frameN  # exact frame index
+                    boxC.tStart = t  # local t and not account for scr refresh
+                    boxC.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxC, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxC.status = STARTED
+                    boxC.setAutoDraw(True)
+                
+                # if boxC is active this frame...
+                if boxC.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceC* updates
+                
+                # if choiceC is starting this frame...
+                if choiceC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceC.frameNStart = frameN  # exact frame index
+                    choiceC.tStart = t  # local t and not account for scr refresh
+                    choiceC.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceC, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceC.status = STARTED
+                    choiceC.setAutoDraw(True)
+                
+                # if choiceC is active this frame...
+                if choiceC.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxD* updates
+                
+                # if boxD is starting this frame...
+                if boxD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxD.frameNStart = frameN  # exact frame index
+                    boxD.tStart = t  # local t and not account for scr refresh
+                    boxD.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxD, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxD.status = STARTED
+                    boxD.setAutoDraw(True)
+                
+                # if boxD is active this frame...
+                if boxD.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceD* updates
+                
+                # if choiceD is starting this frame...
+                if choiceD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceD.frameNStart = frameN  # exact frame index
+                    choiceD.tStart = t  # local t and not account for scr refresh
+                    choiceD.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceD, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceD.status = STARTED
+                    choiceD.setAutoDraw(True)
+                
+                # if choiceD is active this frame...
+                if choiceD.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxE_A* updates
+                
+                # if boxE_A is starting this frame...
+                if boxE_A.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxE_A.frameNStart = frameN  # exact frame index
+                    boxE_A.tStart = t  # local t and not account for scr refresh
+                    boxE_A.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxE_A, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxE_A.status = STARTED
+                    boxE_A.setAutoDraw(True)
+                
+                # if boxE_A is active this frame...
+                if boxE_A.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceE_A* updates
+                
+                # if choiceE_A is starting this frame...
+                if choiceE_A.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceE_A.frameNStart = frameN  # exact frame index
+                    choiceE_A.tStart = t  # local t and not account for scr refresh
+                    choiceE_A.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceE_A, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceE_A.status = STARTED
+                    choiceE_A.setAutoDraw(True)
+                
+                # if choiceE_A is active this frame...
+                if choiceE_A.status == STARTED:
+                    # update params
+                    pass
+                # *mouse_2* updates
+                
+                # if mouse_2 is starting this frame...
+                if mouse_2.status == NOT_STARTED and t >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    mouse_2.frameNStart = frameN  # exact frame index
+                    mouse_2.tStart = t  # local t and not account for scr refresh
+                    mouse_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(mouse_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    mouse_2.status = STARTED
+                    mouse_2.mouseClock.reset()
+                    prevButtonState = mouse_2.getPressed()  # if button is down already this ISN'T a new click
+                if thisExp.status == FINISHED or endExpNow:
+                    endExperiment(thisExp, win=win)
+                    return
+                # pause experiment here if requested
+                if thisExp.status == PAUSED:
+                    pauseExperiment(
+                        thisExp=thisExp, 
+                        win=win, 
+                        timers=[routineTimer, globalClock], 
+                        currentRoutine=QuizA,
+                    )
+                    # skip the frame we paused on
+                    continue
+                
+                # check if all components have finished
+                if not continueRoutine:  # a component has requested a forced-end of Routine
+                    QuizA.forceEnded = routineForceEnded = True
+                    break
+                continueRoutine = False  # will revert to True if at least one component still running
+                for thisComponent in QuizA.components:
+                    if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                        continueRoutine = True
+                        break  # at least one component has not yet finished
+                
+                # refresh the screen
+                if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+                    win.flip()
+            
+            # --- Ending Routine "QuizA" ---
+            for thisComponent in QuizA.components:
+                if hasattr(thisComponent, "setAutoDraw"):
+                    thisComponent.setAutoDraw(False)
+            # store stop times for QuizA
+            QuizA.tStop = globalClock.getTime(format='float')
+            QuizA.tStopRefresh = tThisFlipGlobal
+            thisExp.addData('QuizA.stopped', QuizA.tStop)
+            # store data for trials (TrialHandler)
+            x, y = mouse_2.getPos()
+            buttons = mouse_2.getPressed()
+            if sum(buttons):
+                # check if the mouse was inside our 'clickable' objects
+                gotValidClick = False
+                clickableList = environmenttools.getFromNames([boxA, boxB, boxC, boxD], namespace=locals())
+                for obj in clickableList:
+                    # is this object clicked on?
+                    if obj.contains(mouse_2):
+                        gotValidClick = True
+                        mouse_2.clicked_name.append(obj.name)
+                if not gotValidClick:
+                    mouse_2.clicked_name.append(None)
+            trials.addData('mouse_2.x', x)
+            trials.addData('mouse_2.y', y)
+            trials.addData('mouse_2.leftButton', buttons[0])
+            trials.addData('mouse_2.midButton', buttons[1])
+            trials.addData('mouse_2.rightButton', buttons[2])
+            if len(mouse_2.clicked_name):
+                trials.addData('mouse_2.clicked_name', mouse_2.clicked_name[0])
+            # Run 'End Routine' code from record
+            correctAnswers = {int(float(option.strip())) for option in str(correct).split(',') if option.strip()}
+            participant_answer = ','.join(str(option) for option in sorted(selectedAnswers)) if selectedAnswers else 'No answer'
+            if answerMode == 'multiple':
+                itemScores = [int((option in selectedAnswers) == (option in correctAnswers)) for option in range(1, 6)]
+            else:
+                itemScores = [int(option in selectedAnswers and option in correctAnswers) for option in range(1, 6)]
+            question_score = sum(itemScores)
+            fraction_score = question_score / (5 if answerMode == 'multiple' else 1)
+            thisExp.addData('participant_answer', participant_answer)
+            thisExp.addData('correct_answer', correct)
+            thisExp.addData('answer_mode', answerMode)
+            thisExp.addData('question_score', question_score)
+            thisExp.addData('fraction_score', fraction_score)
+            thisExp.addData('is_correct', int(question_score == (5 if answerMode == 'multiple' else 1)))
+            for option_number, item_score in enumerate(itemScores, start=1):
+                thisExp.addData(f'option_{option_number}_score', item_score)
+            # the Routine "QuizA" was not non-slip safe, so reset the non-slip timer
+            routineTimer.reset()
+            # mark thisTrial as finished
+            if hasattr(thisTrial, 'status'):
+                thisTrial.status = FINISHED
+            # if awaiting a pause, pause now
+            if trials.status == PAUSED:
+                thisExp.status = PAUSED
+                pauseExperiment(
+                    thisExp=thisExp, 
+                    win=win, 
+                    timers=[globalClock], 
+                )
+                # once done pausing, restore running status
+                trials.status = STARTED
+            thisExp.nextEntry()
+            
+        # completed quizA_reps repeats of 'trials'
+        trials.status = FINISHED
+        
+        if thisSession is not None:
+            # if running in a Session with a Liaison client, send data up to now
+            thisSession.sendExperimentData()
+        # get names of stimulus parameters
+        if trials.trialList in ([], [None], None):
+            params = []
+        else:
+            params = trials.trialList[0].keys()
+        # save data for this loop
+        trials.saveAsExcel(filename + '.xlsx', sheetName='trials',
+            stimOut=params,
+            dataOut=['n','all_mean','all_std', 'all_raw'])
+        
+        # set up handler to look after randomisation of conditions etc
+        trials_2 = data.TrialHandler2(
+            name='trials_2',
+            nReps=quizB_reps, 
+            method='sequential', 
+            extraInfo=expInfo, 
+            originPath=-1, 
+            trialList=data.importConditions('questionB.xlsx'), 
+            seed=None, 
+        )
+        thisExp.addLoop(trials_2)  # add the loop to the experiment
+        thisTrial_2 = trials_2.trialList[0]  # so we can initialise stimuli with some values
         # abbreviate parameter names if possible (e.g. rgb = thisTrial_2.rgb)
         if thisTrial_2 != None:
             for paramName in thisTrial_2:
                 globals()[paramName] = thisTrial_2[paramName]
-        
-        # --- Prepare to start Routine "QuizB" ---
-        # create an object to store info about Routine QuizB
-        QuizB = data.Routine(
-            name='QuizB',
-            components=[nextQuizB, questionBText, boxA_2, choiceA_2, boxB_2, choiceB_2, boxC_2, choiceC_2, boxD_2, choiceD_2, mouse_3],
-        )
-        QuizB.status = NOT_STARTED
-        continueRoutine = True
-        # update component parameters for each repeat
-        # Run 'Begin Routine' code from progress_QuizB
-        progressStep = min(progressStep + 1, progressTotal)
-        progressWidth = 1.8 * progressStep / progressTotal
-        progressBar.setSize((progressWidth, 0.025))
-        progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
-        # Run 'Begin Routine' code from code_12
-        if video_to_play not in [
-            "Possessed_cat.mp4",
-            "Jack_jet.mp4"
-        ]:
-            continueRoutine = False
-            
-        selectedAnswer = None
-        mouseWasPressed = False
-        
-        boxA_2.fillColor = 'white'
-        boxB_2.fillColor = 'white'
-        boxC_2.fillColor = 'white'
-        boxD_2.fillColor = 'white'
-        
-        nextQuizB.fillColor = 'white'
-        nextQuizB.opacity = 0
-        # reset nextQuizB to account for continued clicks & clear times on/off
-        nextQuizB.reset()
-        questionBText.reset()
-        questionBText.setText(question)
-        choiceA_2.reset()
-        choiceA_2.setText(A)
-        choiceB_2.reset()
-        choiceB_2.setText(B)
-        choiceC_2.reset()
-        choiceC_2.setText(C)
-        choiceD_2.reset()
-        choiceD_2.setText(D)
-        # setup some python lists for storing info about the mouse_3
-        mouse_3.clicked_name = []
-        gotValidClick = False  # until a click is received
-        # store start times for QuizB
-        QuizB.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-        QuizB.tStart = globalClock.getTime(format='float')
-        QuizB.status = STARTED
-        thisExp.addData('QuizB.started', QuizB.tStart)
-        QuizB.maxDuration = None
-        # keep track of which components have finished
-        QuizBComponents = QuizB.components
-        for thisComponent in QuizB.components:
-            thisComponent.tStart = None
-            thisComponent.tStop = None
-            thisComponent.tStartRefresh = None
-            thisComponent.tStopRefresh = None
-            if hasattr(thisComponent, 'status'):
-                thisComponent.status = NOT_STARTED
-        # reset timers
-        t = 0
-        _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-        frameN = -1
-        
-        # --- Run Routine "QuizB" ---
-        QuizB.forceEnded = routineForceEnded = not continueRoutine
-        while continueRoutine:
-            # if trial has changed, end Routine now
-            if hasattr(thisTrial_2, 'status') and thisTrial_2.status == STOPPING:
-                continueRoutine = False
-            # get current time
-            t = routineTimer.getTime()
-            tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-            tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-            frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-            # update/draw components on each frame
-            # Run 'Each Frame' code from code_12
-            buttons = mouse_3.getPressed()
-            mouseDown = buttons[0]
-            
-            # Respond only once per mouse click
-            if mouseDown and not mouseWasPressed:
-            
-                if mouse_3.isPressedIn(boxA_2):
-                    selectedAnswer = 'A'
-            
-                elif mouse_3.isPressedIn(boxB_2):
-                    selectedAnswer = 'B'
-            
-                elif mouse_3.isPressedIn(boxC_2):
-                    selectedAnswer = 'C'
-            
-                elif mouse_3.isPressedIn(boxD_2):
-                    selectedAnswer = 'D'
-            
-                # Reset all answer colors
-                boxA_2.fillColor = 'white'
-                boxB_2.fillColor = 'white'
-                boxC_2.fillColor = 'white'
-                boxD_2.fillColor = 'white'
-            
-                # Highlight the selected answer
-                if selectedAnswer == 'A':
-                    boxA_2.fillColor = 'lightblue'
-                elif selectedAnswer == 'B':
-                    boxB_2.fillColor = 'lightblue'
-                elif selectedAnswer == 'C':
-                    boxC_2.fillColor = 'lightblue'
-                elif selectedAnswer == 'D':
-                    boxD_2.fillColor = 'lightblue'
-            
-                # Proceed only if an answer has been selected
-                if mouse_3.isPressedIn(nextQuizB):
-                    if selectedAnswer is not None:
-                        continueRoutine = False
-            
-            boxA_2.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA_2.contains(mouse_3) else 'white'
-            boxB_2.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB_2.contains(mouse_3) else 'white'
-            boxC_2.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC_2.contains(mouse_3) else 'white'
-            boxD_2.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD_2.contains(mouse_3) else 'white'
-            mouseWasPressed = mouseDown
-            nextQuizB.opacity = 0 if selectedAnswer is None else 1.0
-            # Run 'Each Frame' code from cq_2
-            # Ctrl + Q to quit
-            keys = event.getKeys(modifiers=True)
-            
-            for key, modifiers in keys:
-                if key.lower() == 'q' and modifiers.get('ctrl', False):
-                    core.quit()
-            # *nextQuizB* updates
-            
-            # if nextQuizB is starting this frame...
-            if nextQuizB.status == NOT_STARTED and selectedAnswer is not None:
-                # keep track of start time/frame for later
-                nextQuizB.frameNStart = frameN  # exact frame index
-                nextQuizB.tStart = t  # local t and not account for scr refresh
-                nextQuizB.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(nextQuizB, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                nextQuizB.status = STARTED
-                win.callOnFlip(nextQuizB.buttonClock.reset)
-                nextQuizB.setAutoDraw(True)
-            
-            # if nextQuizB is active this frame...
-            if nextQuizB.status == STARTED:
-                # update params
-                pass
-                # check whether nextQuizB has been pressed
-                if nextQuizB.isClicked:
-                    if not nextQuizB.wasClicked:
-                        # if this is a new click, store time of first click and clicked until
-                        nextQuizB.timesOn.append(nextQuizB.buttonClock.getTime())
-                        nextQuizB.timesOff.append(nextQuizB.buttonClock.getTime())
-                    elif len(nextQuizB.timesOff):
-                        # if click is continuing from last frame, update time of clicked until
-                        nextQuizB.timesOff[-1] = nextQuizB.buttonClock.getTime()
-                    if not nextQuizB.wasClicked:
-                        # run callback code when nextQuizB is clicked
-                        pass
-            # take note of whether nextQuizB was clicked, so that next frame we know if clicks are new
-            nextQuizB.wasClicked = nextQuizB.isClicked and nextQuizB.status == STARTED
-            
-            # *questionBText* updates
-            
-            # if questionBText is starting this frame...
-            if questionBText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                questionBText.frameNStart = frameN  # exact frame index
-                questionBText.tStart = t  # local t and not account for scr refresh
-                questionBText.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(questionBText, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                questionBText.status = STARTED
-                questionBText.setAutoDraw(True)
-            
-            # if questionBText is active this frame...
-            if questionBText.status == STARTED:
-                # update params
-                pass
-            
-            # *boxA_2* updates
-            
-            # if boxA_2 is starting this frame...
-            if boxA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxA_2.frameNStart = frameN  # exact frame index
-                boxA_2.tStart = t  # local t and not account for scr refresh
-                boxA_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxA_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxA_2.status = STARTED
-                boxA_2.setAutoDraw(True)
-            
-            # if boxA_2 is active this frame...
-            if boxA_2.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceA_2* updates
-            
-            # if choiceA_2 is starting this frame...
-            if choiceA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceA_2.frameNStart = frameN  # exact frame index
-                choiceA_2.tStart = t  # local t and not account for scr refresh
-                choiceA_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceA_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceA_2.status = STARTED
-                choiceA_2.setAutoDraw(True)
-            
-            # if choiceA_2 is active this frame...
-            if choiceA_2.status == STARTED:
-                # update params
-                pass
-            
-            # *boxB_2* updates
-            
-            # if boxB_2 is starting this frame...
-            if boxB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxB_2.frameNStart = frameN  # exact frame index
-                boxB_2.tStart = t  # local t and not account for scr refresh
-                boxB_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxB_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxB_2.status = STARTED
-                boxB_2.setAutoDraw(True)
-            
-            # if boxB_2 is active this frame...
-            if boxB_2.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceB_2* updates
-            
-            # if choiceB_2 is starting this frame...
-            if choiceB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceB_2.frameNStart = frameN  # exact frame index
-                choiceB_2.tStart = t  # local t and not account for scr refresh
-                choiceB_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceB_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceB_2.status = STARTED
-                choiceB_2.setAutoDraw(True)
-            
-            # if choiceB_2 is active this frame...
-            if choiceB_2.status == STARTED:
-                # update params
-                pass
-            
-            # *boxC_2* updates
-            
-            # if boxC_2 is starting this frame...
-            if boxC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxC_2.frameNStart = frameN  # exact frame index
-                boxC_2.tStart = t  # local t and not account for scr refresh
-                boxC_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxC_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxC_2.status = STARTED
-                boxC_2.setAutoDraw(True)
-            
-            # if boxC_2 is active this frame...
-            if boxC_2.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceC_2* updates
-            
-            # if choiceC_2 is starting this frame...
-            if choiceC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceC_2.frameNStart = frameN  # exact frame index
-                choiceC_2.tStart = t  # local t and not account for scr refresh
-                choiceC_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceC_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceC_2.status = STARTED
-                choiceC_2.setAutoDraw(True)
-            
-            # if choiceC_2 is active this frame...
-            if choiceC_2.status == STARTED:
-                # update params
-                pass
-            
-            # *boxD_2* updates
-            
-            # if boxD_2 is starting this frame...
-            if boxD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxD_2.frameNStart = frameN  # exact frame index
-                boxD_2.tStart = t  # local t and not account for scr refresh
-                boxD_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxD_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxD_2.status = STARTED
-                boxD_2.setAutoDraw(True)
-            
-            # if boxD_2 is active this frame...
-            if boxD_2.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceD_2* updates
-            
-            # if choiceD_2 is starting this frame...
-            if choiceD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceD_2.frameNStart = frameN  # exact frame index
-                choiceD_2.tStart = t  # local t and not account for scr refresh
-                choiceD_2.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceD_2, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceD_2.status = STARTED
-                choiceD_2.setAutoDraw(True)
-            
-            # if choiceD_2 is active this frame...
-            if choiceD_2.status == STARTED:
-                # update params
-                pass
-            # *mouse_3* updates
-            
-            # if mouse_3 is starting this frame...
-            if mouse_3.status == NOT_STARTED and t >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                mouse_3.frameNStart = frameN  # exact frame index
-                mouse_3.tStart = t  # local t and not account for scr refresh
-                mouse_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(mouse_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                mouse_3.status = STARTED
-                mouse_3.mouseClock.reset()
-                prevButtonState = mouse_3.getPressed()  # if button is down already this ISN'T a new click
-            if thisExp.status == FINISHED or endExpNow:
-                endExperiment(thisExp, win=win)
-                return
-            # pause experiment here if requested
-            if thisExp.status == PAUSED:
-                pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
-                    currentRoutine=QuizB,
-                )
-                # skip the frame we paused on
-                continue
-            
-            # check if all components have finished
-            if not continueRoutine:  # a component has requested a forced-end of Routine
-                QuizB.forceEnded = routineForceEnded = True
-                break
-            continueRoutine = False  # will revert to True if at least one component still running
-            for thisComponent in QuizB.components:
-                if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                    continueRoutine = True
-                    break  # at least one component has not yet finished
-            
-            # refresh the screen
-            if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-                win.flip()
-        
-        # --- Ending Routine "QuizB" ---
-        for thisComponent in QuizB.components:
-            if hasattr(thisComponent, "setAutoDraw"):
-                thisComponent.setAutoDraw(False)
-        # store stop times for QuizB
-        QuizB.tStop = globalClock.getTime(format='float')
-        QuizB.tStopRefresh = tThisFlipGlobal
-        thisExp.addData('QuizB.stopped', QuizB.tStop)
-        # store data for trials_2 (TrialHandler)
-        x, y = mouse_3.getPos()
-        buttons = mouse_3.getPressed()
-        if sum(buttons):
-            # check if the mouse was inside our 'clickable' objects
-            gotValidClick = False
-            clickableList = environmenttools.getFromNames([boxA_2,boxB_2, boxC_2, boxD_2], namespace=locals())
-            for obj in clickableList:
-                # is this object clicked on?
-                if obj.contains(mouse_3):
-                    gotValidClick = True
-                    mouse_3.clicked_name.append(obj.name)
-            if not gotValidClick:
-                mouse_3.clicked_name.append(None)
-        trials_2.addData('mouse_3.x', x)
-        trials_2.addData('mouse_3.y', y)
-        trials_2.addData('mouse_3.leftButton', buttons[0])
-        trials_2.addData('mouse_3.midButton', buttons[1])
-        trials_2.addData('mouse_3.rightButton', buttons[2])
-        if len(mouse_3.clicked_name):
-            trials_2.addData('mouse_3.clicked_name', mouse_3.clicked_name[0])
-        # Run 'End Routine' code from recordB
-        if selectedAnswer is None:
-            participant_answer = "No answer"
-        else:
-            participant_answer = selectedAnswer
-        
-        thisExp.addData("participant_answer", participant_answer)
-        thisExp.addData("correct_answer", correct)
-        thisExp.addData(
-            "is_correct",
-            int(participant_answer == correct)
-            if participant_answer != "No answer"
-            else 0
-        )
-        # the Routine "QuizB" was not non-slip safe, so reset the non-slip timer
-        routineTimer.reset()
-        # mark thisTrial_2 as finished
-        if hasattr(thisTrial_2, 'status'):
-            thisTrial_2.status = FINISHED
-        # if awaiting a pause, pause now
-        if trials_2.status == PAUSED:
-            thisExp.status = PAUSED
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
-            )
-            # once done pausing, restore running status
-            trials_2.status = STARTED
-        thisExp.nextEntry()
-        
-    # completed quizB_reps repeats of 'trials_2'
-    trials_2.status = FINISHED
-    
-    if thisSession is not None:
-        # if running in a Session with a Liaison client, send data up to now
-        thisSession.sendExperimentData()
-    # get names of stimulus parameters
-    if trials_2.trialList in ([], [None], None):
-        params = []
-    else:
-        params = trials_2.trialList[0].keys()
-    # save data for this loop
-    trials_2.saveAsExcel(filename + '.xlsx', sheetName='trials_2',
-        stimOut=params,
-        dataOut=['n','all_mean','all_std', 'all_raw'])
-    
-    # set up handler to look after randomisation of conditions etc
-    trials_3 = data.TrialHandler2(
-        name='trials_3',
-        nReps=quizC_reps, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=data.importConditions('questionC.xlsx'), 
-        seed=None, 
-    )
-    thisExp.addLoop(trials_3)  # add the loop to the experiment
-    thisTrial_3 = trials_3.trialList[0]  # so we can initialise stimuli with some values
-    # abbreviate parameter names if possible (e.g. rgb = thisTrial_3.rgb)
-    if thisTrial_3 != None:
-        for paramName in thisTrial_3:
-            globals()[paramName] = thisTrial_3[paramName]
-    if thisSession is not None:
-        # if running in a Session with a Liaison client, send data up to now
-        thisSession.sendExperimentData()
-    
-    for thisTrial_3 in trials_3:
-        trials_3.status = STARTED
-        if hasattr(thisTrial_3, 'status'):
-            thisTrial_3.status = STARTED
-        currentLoop = trials_3
-        thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
+        
+        for thisTrial_2 in trials_2:
+            trials_2.status = STARTED
+            if hasattr(thisTrial_2, 'status'):
+                thisTrial_2.status = STARTED
+            currentLoop = trials_2
+            thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
+            if thisSession is not None:
+                # if running in a Session with a Liaison client, send data up to now
+                thisSession.sendExperimentData()
+            # abbreviate parameter names if possible (e.g. rgb = thisTrial_2.rgb)
+            if thisTrial_2 != None:
+                for paramName in thisTrial_2:
+                    globals()[paramName] = thisTrial_2[paramName]
+            
+            # --- Prepare to start Routine "QuizB" ---
+            # create an object to store info about Routine QuizB
+            QuizB = data.Routine(
+                name='QuizB',
+                components=[nextQuizB, questionBText, boxA_2, choiceA_2, boxB_2, choiceB_2, boxC_2, choiceC_2, boxD_2, choiceD_2, boxE_B, choiceE_B, mouse_3],
+            )
+            QuizB.status = NOT_STARTED
+            continueRoutine = True
+            # update component parameters for each repeat
+            # Run 'Begin Routine' code from progress_QuizB
+            progressStep = min(progressStep + 1, progressTotal)
+            progressWidth = 1.8 * progressStep / progressTotal
+            progressBar.setSize((progressWidth, 0.025))
+            progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+            # Run 'Begin Routine' code from code_12
+            if selected_video not in [
+                "[Original]VirtualReality2.mp4",
+                "[Animated]VirtualReality2.mp4"
+            ]:
+                continueRoutine = False
+            
+            selectedAnswers = []
+            mouseWasPressed = False
+            answerBoxes_B = [boxA_2, boxB_2, boxC_2, boxD_2, boxE_B]
+            for answerBox in answerBoxes_B:
+                answerBox.fillColor = 'white'
+            boxE_B.fillColor = 'white'
+            choiceE_B.setText(E)
+            nextQuizB.fillColor = 'white'
+            nextQuizB.opacity = 0
+            # reset nextQuizB to account for continued clicks & clear times on/off
+            nextQuizB.reset()
+            questionBText.reset()
+            questionBText.setText(question)
+            choiceA_2.reset()
+            choiceA_2.setText(A)
+            choiceB_2.reset()
+            choiceB_2.setText(B)
+            choiceC_2.reset()
+            choiceC_2.setText(C)
+            choiceD_2.reset()
+            choiceD_2.setText(D)
+            choiceE_B.reset()
+            choiceE_B.setText(E)
+            # setup some python lists for storing info about the mouse_3
+            mouse_3.clicked_name = []
+            gotValidClick = False  # until a click is received
+            # store start times for QuizB
+            QuizB.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+            QuizB.tStart = globalClock.getTime(format='float')
+            QuizB.status = STARTED
+            thisExp.addData('QuizB.started', QuizB.tStart)
+            QuizB.maxDuration = None
+            # keep track of which components have finished
+            QuizBComponents = QuizB.components
+            for thisComponent in QuizB.components:
+                thisComponent.tStart = None
+                thisComponent.tStop = None
+                thisComponent.tStartRefresh = None
+                thisComponent.tStopRefresh = None
+                if hasattr(thisComponent, 'status'):
+                    thisComponent.status = NOT_STARTED
+            # reset timers
+            t = 0
+            _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+            frameN = -1
+            
+            # --- Run Routine "QuizB" ---
+            QuizB.forceEnded = routineForceEnded = not continueRoutine
+            while continueRoutine:
+                # if trial has changed, end Routine now
+                if hasattr(thisTrial_2, 'status') and thisTrial_2.status == STOPPING:
+                    continueRoutine = False
+                # get current time
+                t = routineTimer.getTime()
+                tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+                tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+                frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+                # update/draw components on each frame
+                # Run 'Each Frame' code from code_12
+                buttons = mouse_3.getPressed()
+                mouseDown = buttons[0]
+                
+                if mouseDown and not mouseWasPressed:
+                    for answerNumber, answerBox in enumerate(answerBoxes_B, start=1):
+                        if mouse_3.isPressedIn(answerBox):
+                            if answerMode == 'multiple':
+                                if answerNumber in selectedAnswers:
+                                    selectedAnswers.remove(answerNumber)
+                                else:
+                                    selectedAnswers.append(answerNumber)
+                            else:
+                                selectedAnswers = [answerNumber]
+                            break
+                
+                    if mouse_3.isPressedIn(nextQuizB) and selectedAnswers:
+                        continueRoutine = False
+                
+                for answerNumber, answerBox in enumerate(answerBoxes_B, start=1):
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_3) else 'white'
+                mouseWasPressed = mouseDown
+                nextQuizB.opacity = 0 if not selectedAnswers else 1.0
+                # Run 'Each Frame' code from cq_2
+                # Ctrl + Q to quit
+                keys = event.getKeys(modifiers=True)
+                
+                for key, modifiers in keys:
+                    if key.lower() == 'q' and modifiers.get('ctrl', False):
+                        core.quit()
+                # *nextQuizB* updates
+                
+                # if nextQuizB is starting this frame...
+                if nextQuizB.status == NOT_STARTED and len(selectedAnswers) > 0:
+                    # keep track of start time/frame for later
+                    nextQuizB.frameNStart = frameN  # exact frame index
+                    nextQuizB.tStart = t  # local t and not account for scr refresh
+                    nextQuizB.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(nextQuizB, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    nextQuizB.status = STARTED
+                    win.callOnFlip(nextQuizB.buttonClock.reset)
+                    nextQuizB.setAutoDraw(True)
+                
+                # if nextQuizB is active this frame...
+                if nextQuizB.status == STARTED:
+                    # update params
+                    pass
+                    # check whether nextQuizB has been pressed
+                    if nextQuizB.isClicked:
+                        if not nextQuizB.wasClicked:
+                            # if this is a new click, store time of first click and clicked until
+                            nextQuizB.timesOn.append(nextQuizB.buttonClock.getTime())
+                            nextQuizB.timesOff.append(nextQuizB.buttonClock.getTime())
+                        elif len(nextQuizB.timesOff):
+                            # if click is continuing from last frame, update time of clicked until
+                            nextQuizB.timesOff[-1] = nextQuizB.buttonClock.getTime()
+                        if not nextQuizB.wasClicked:
+                            # run callback code when nextQuizB is clicked
+                            pass
+                # take note of whether nextQuizB was clicked, so that next frame we know if clicks are new
+                nextQuizB.wasClicked = nextQuizB.isClicked and nextQuizB.status == STARTED
+                
+                # *questionBText* updates
+                
+                # if questionBText is starting this frame...
+                if questionBText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    questionBText.frameNStart = frameN  # exact frame index
+                    questionBText.tStart = t  # local t and not account for scr refresh
+                    questionBText.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(questionBText, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    questionBText.status = STARTED
+                    questionBText.setAutoDraw(True)
+                
+                # if questionBText is active this frame...
+                if questionBText.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxA_2* updates
+                
+                # if boxA_2 is starting this frame...
+                if boxA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxA_2.frameNStart = frameN  # exact frame index
+                    boxA_2.tStart = t  # local t and not account for scr refresh
+                    boxA_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxA_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxA_2.status = STARTED
+                    boxA_2.setAutoDraw(True)
+                
+                # if boxA_2 is active this frame...
+                if boxA_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceA_2* updates
+                
+                # if choiceA_2 is starting this frame...
+                if choiceA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceA_2.frameNStart = frameN  # exact frame index
+                    choiceA_2.tStart = t  # local t and not account for scr refresh
+                    choiceA_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceA_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceA_2.status = STARTED
+                    choiceA_2.setAutoDraw(True)
+                
+                # if choiceA_2 is active this frame...
+                if choiceA_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxB_2* updates
+                
+                # if boxB_2 is starting this frame...
+                if boxB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxB_2.frameNStart = frameN  # exact frame index
+                    boxB_2.tStart = t  # local t and not account for scr refresh
+                    boxB_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxB_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxB_2.status = STARTED
+                    boxB_2.setAutoDraw(True)
+                
+                # if boxB_2 is active this frame...
+                if boxB_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceB_2* updates
+                
+                # if choiceB_2 is starting this frame...
+                if choiceB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceB_2.frameNStart = frameN  # exact frame index
+                    choiceB_2.tStart = t  # local t and not account for scr refresh
+                    choiceB_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceB_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceB_2.status = STARTED
+                    choiceB_2.setAutoDraw(True)
+                
+                # if choiceB_2 is active this frame...
+                if choiceB_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxC_2* updates
+                
+                # if boxC_2 is starting this frame...
+                if boxC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxC_2.frameNStart = frameN  # exact frame index
+                    boxC_2.tStart = t  # local t and not account for scr refresh
+                    boxC_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxC_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxC_2.status = STARTED
+                    boxC_2.setAutoDraw(True)
+                
+                # if boxC_2 is active this frame...
+                if boxC_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceC_2* updates
+                
+                # if choiceC_2 is starting this frame...
+                if choiceC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceC_2.frameNStart = frameN  # exact frame index
+                    choiceC_2.tStart = t  # local t and not account for scr refresh
+                    choiceC_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceC_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceC_2.status = STARTED
+                    choiceC_2.setAutoDraw(True)
+                
+                # if choiceC_2 is active this frame...
+                if choiceC_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxD_2* updates
+                
+                # if boxD_2 is starting this frame...
+                if boxD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxD_2.frameNStart = frameN  # exact frame index
+                    boxD_2.tStart = t  # local t and not account for scr refresh
+                    boxD_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxD_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxD_2.status = STARTED
+                    boxD_2.setAutoDraw(True)
+                
+                # if boxD_2 is active this frame...
+                if boxD_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceD_2* updates
+                
+                # if choiceD_2 is starting this frame...
+                if choiceD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceD_2.frameNStart = frameN  # exact frame index
+                    choiceD_2.tStart = t  # local t and not account for scr refresh
+                    choiceD_2.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceD_2, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceD_2.status = STARTED
+                    choiceD_2.setAutoDraw(True)
+                
+                # if choiceD_2 is active this frame...
+                if choiceD_2.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxE_B* updates
+                
+                # if boxE_B is starting this frame...
+                if boxE_B.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxE_B.frameNStart = frameN  # exact frame index
+                    boxE_B.tStart = t  # local t and not account for scr refresh
+                    boxE_B.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxE_B, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxE_B.status = STARTED
+                    boxE_B.setAutoDraw(True)
+                
+                # if boxE_B is active this frame...
+                if boxE_B.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceE_B* updates
+                
+                # if choiceE_B is starting this frame...
+                if choiceE_B.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceE_B.frameNStart = frameN  # exact frame index
+                    choiceE_B.tStart = t  # local t and not account for scr refresh
+                    choiceE_B.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceE_B, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceE_B.status = STARTED
+                    choiceE_B.setAutoDraw(True)
+                
+                # if choiceE_B is active this frame...
+                if choiceE_B.status == STARTED:
+                    # update params
+                    pass
+                # *mouse_3* updates
+                
+                # if mouse_3 is starting this frame...
+                if mouse_3.status == NOT_STARTED and t >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    mouse_3.frameNStart = frameN  # exact frame index
+                    mouse_3.tStart = t  # local t and not account for scr refresh
+                    mouse_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(mouse_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    mouse_3.status = STARTED
+                    mouse_3.mouseClock.reset()
+                    prevButtonState = mouse_3.getPressed()  # if button is down already this ISN'T a new click
+                if thisExp.status == FINISHED or endExpNow:
+                    endExperiment(thisExp, win=win)
+                    return
+                # pause experiment here if requested
+                if thisExp.status == PAUSED:
+                    pauseExperiment(
+                        thisExp=thisExp, 
+                        win=win, 
+                        timers=[routineTimer, globalClock], 
+                        currentRoutine=QuizB,
+                    )
+                    # skip the frame we paused on
+                    continue
+                
+                # check if all components have finished
+                if not continueRoutine:  # a component has requested a forced-end of Routine
+                    QuizB.forceEnded = routineForceEnded = True
+                    break
+                continueRoutine = False  # will revert to True if at least one component still running
+                for thisComponent in QuizB.components:
+                    if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                        continueRoutine = True
+                        break  # at least one component has not yet finished
+                
+                # refresh the screen
+                if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+                    win.flip()
+            
+            # --- Ending Routine "QuizB" ---
+            for thisComponent in QuizB.components:
+                if hasattr(thisComponent, "setAutoDraw"):
+                    thisComponent.setAutoDraw(False)
+            # store stop times for QuizB
+            QuizB.tStop = globalClock.getTime(format='float')
+            QuizB.tStopRefresh = tThisFlipGlobal
+            thisExp.addData('QuizB.stopped', QuizB.tStop)
+            # store data for trials_2 (TrialHandler)
+            x, y = mouse_3.getPos()
+            buttons = mouse_3.getPressed()
+            if sum(buttons):
+                # check if the mouse was inside our 'clickable' objects
+                gotValidClick = False
+                clickableList = environmenttools.getFromNames([boxA_2,boxB_2, boxC_2, boxD_2], namespace=locals())
+                for obj in clickableList:
+                    # is this object clicked on?
+                    if obj.contains(mouse_3):
+                        gotValidClick = True
+                        mouse_3.clicked_name.append(obj.name)
+                if not gotValidClick:
+                    mouse_3.clicked_name.append(None)
+            trials_2.addData('mouse_3.x', x)
+            trials_2.addData('mouse_3.y', y)
+            trials_2.addData('mouse_3.leftButton', buttons[0])
+            trials_2.addData('mouse_3.midButton', buttons[1])
+            trials_2.addData('mouse_3.rightButton', buttons[2])
+            if len(mouse_3.clicked_name):
+                trials_2.addData('mouse_3.clicked_name', mouse_3.clicked_name[0])
+            # Run 'End Routine' code from recordB
+            correctAnswers = {int(float(option.strip())) for option in str(correct).split(',') if option.strip()}
+            participant_answer = ','.join(str(option) for option in sorted(selectedAnswers)) if selectedAnswers else 'No answer'
+            if answerMode == 'multiple':
+                itemScores = [int((option in selectedAnswers) == (option in correctAnswers)) for option in range(1, 6)]
+            else:
+                itemScores = [int(option in selectedAnswers and option in correctAnswers) for option in range(1, 6)]
+            question_score = sum(itemScores)
+            fraction_score = question_score / (5 if answerMode == 'multiple' else 1)
+            thisExp.addData('participant_answer', participant_answer)
+            thisExp.addData('correct_answer', correct)
+            thisExp.addData('answer_mode', answerMode)
+            thisExp.addData('question_score', question_score)
+            thisExp.addData('fraction_score', fraction_score)
+            thisExp.addData('is_correct', int(question_score == (5 if answerMode == 'multiple' else 1)))
+            for option_number, item_score in enumerate(itemScores, start=1):
+                thisExp.addData(f'option_{option_number}_score', item_score)
+            # the Routine "QuizB" was not non-slip safe, so reset the non-slip timer
+            routineTimer.reset()
+            # mark thisTrial_2 as finished
+            if hasattr(thisTrial_2, 'status'):
+                thisTrial_2.status = FINISHED
+            # if awaiting a pause, pause now
+            if trials_2.status == PAUSED:
+                thisExp.status = PAUSED
+                pauseExperiment(
+                    thisExp=thisExp, 
+                    win=win, 
+                    timers=[globalClock], 
+                )
+                # once done pausing, restore running status
+                trials_2.status = STARTED
+            thisExp.nextEntry()
+            
+        # completed quizB_reps repeats of 'trials_2'
+        trials_2.status = FINISHED
+        
+        if thisSession is not None:
+            # if running in a Session with a Liaison client, send data up to now
+            thisSession.sendExperimentData()
+        # get names of stimulus parameters
+        if trials_2.trialList in ([], [None], None):
+            params = []
+        else:
+            params = trials_2.trialList[0].keys()
+        # save data for this loop
+        trials_2.saveAsExcel(filename + '.xlsx', sheetName='trials_2',
+            stimOut=params,
+            dataOut=['n','all_mean','all_std', 'all_raw'])
+        
+        # set up handler to look after randomisation of conditions etc
+        trials_3 = data.TrialHandler2(
+            name='trials_3',
+            nReps=quizC_reps, 
+            method='sequential', 
+            extraInfo=expInfo, 
+            originPath=-1, 
+            trialList=data.importConditions('questionC.xlsx'), 
+            seed=None, 
+        )
+        thisExp.addLoop(trials_3)  # add the loop to the experiment
+        thisTrial_3 = trials_3.trialList[0]  # so we can initialise stimuli with some values
         # abbreviate parameter names if possible (e.g. rgb = thisTrial_3.rgb)
         if thisTrial_3 != None:
             for paramName in thisTrial_3:
                 globals()[paramName] = thisTrial_3[paramName]
+        if thisSession is not None:
+            # if running in a Session with a Liaison client, send data up to now
+            thisSession.sendExperimentData()
         
-        # --- Prepare to start Routine "QuizC" ---
-        # create an object to store info about Routine QuizC
-        QuizC = data.Routine(
-            name='QuizC',
-            components=[nextQuizC, questionCText, boxA_3, choiceA_3, boxB_3, choiceB_3, boxC_3, choiceC_3, boxD_3, choiceD_3, mouse_4],
-        )
-        QuizC.status = NOT_STARTED
-        continueRoutine = True
-        # update component parameters for each repeat
-        # Run 'Begin Routine' code from progress_QuizC
-        progressStep = min(progressStep + 1, progressTotal)
-        progressWidth = 1.8 * progressStep / progressTotal
-        progressBar.setSize((progressWidth, 0.025))
-        progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
-        # Run 'Begin Routine' code from code_13
-        if video_to_play not in [
-            "Creepy and scary cat.mp4",
-            "cattransition.mp4"
-        ]:
-            continueRoutine = False
+        for thisTrial_3 in trials_3:
+            trials_3.status = STARTED
+            if hasattr(thisTrial_3, 'status'):
+                thisTrial_3.status = STARTED
+            currentLoop = trials_3
+            thisExp.timestampOnFlip(win, 'thisRow.t', format=globalClock.format)
+            if thisSession is not None:
+                # if running in a Session with a Liaison client, send data up to now
+                thisSession.sendExperimentData()
+            # abbreviate parameter names if possible (e.g. rgb = thisTrial_3.rgb)
+            if thisTrial_3 != None:
+                for paramName in thisTrial_3:
+                    globals()[paramName] = thisTrial_3[paramName]
             
-        selectedAnswer = None
-        mouseWasPressed = False
-        
-        boxA_3.fillColor = 'white'
-        boxB_3.fillColor = 'white'
-        boxC_3.fillColor = 'white'
-        boxD_3.fillColor = 'white'
-        
-        nextQuizC.fillColor = 'white'
-        nextQuizC.opacity = 0
-        # reset nextQuizC to account for continued clicks & clear times on/off
-        nextQuizC.reset()
-        questionCText.reset()
-        questionCText.setText(question)
-        choiceA_3.reset()
-        choiceA_3.setText(A)
-        choiceB_3.reset()
-        choiceB_3.setText(B)
-        choiceC_3.reset()
-        choiceC_3.setText(C)
-        choiceD_3.reset()
-        choiceD_3.setText(D)
-        # setup some python lists for storing info about the mouse_4
-        mouse_4.clicked_name = []
-        gotValidClick = False  # until a click is received
-        # store start times for QuizC
-        QuizC.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-        QuizC.tStart = globalClock.getTime(format='float')
-        QuizC.status = STARTED
-        thisExp.addData('QuizC.started', QuizC.tStart)
-        QuizC.maxDuration = None
-        # keep track of which components have finished
-        QuizCComponents = QuizC.components
-        for thisComponent in QuizC.components:
-            thisComponent.tStart = None
-            thisComponent.tStop = None
-            thisComponent.tStartRefresh = None
-            thisComponent.tStopRefresh = None
-            if hasattr(thisComponent, 'status'):
-                thisComponent.status = NOT_STARTED
-        # reset timers
-        t = 0
-        _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-        frameN = -1
-        
-        # --- Run Routine "QuizC" ---
-        QuizC.forceEnded = routineForceEnded = not continueRoutine
-        while continueRoutine:
-            # if trial has changed, end Routine now
-            if hasattr(thisTrial_3, 'status') and thisTrial_3.status == STOPPING:
+            # --- Prepare to start Routine "QuizC" ---
+            # create an object to store info about Routine QuizC
+            QuizC = data.Routine(
+                name='QuizC',
+                components=[nextQuizC, questionCText, boxA_3, choiceA_3, boxB_3, choiceB_3, boxC_3, choiceC_3, boxD_3, choiceD_3, boxE_C, choiceE_C, mouse_4],
+            )
+            QuizC.status = NOT_STARTED
+            continueRoutine = True
+            # update component parameters for each repeat
+            # Run 'Begin Routine' code from progress_QuizC
+            progressStep = min(progressStep + 1, progressTotal)
+            progressWidth = 1.8 * progressStep / progressTotal
+            progressBar.setSize((progressWidth, 0.025))
+            progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+            # Run 'Begin Routine' code from code_13
+            if selected_video not in [
+                "[Original]BCI.mp4",
+                "[Animated]BCI.mp4"
+            ]:
                 continueRoutine = False
-            # get current time
-            t = routineTimer.getTime()
-            tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-            tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-            frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-            # update/draw components on each frame
-            # Run 'Each Frame' code from code_13
-            buttons = mouse_4.getPressed()
-            mouseDown = buttons[0]
             
-            # Respond only once per mouse click
-            if mouseDown and not mouseWasPressed:
+            selectedAnswers = []
+            mouseWasPressed = False
+            answerBoxes_C = [boxA_3, boxB_3, boxC_3, boxD_3, boxE_C]
+            for answerBox in answerBoxes_C:
+                answerBox.fillColor = 'white'
+            boxE_C.fillColor = 'white'
+            choiceE_C.setText(E)
+            nextQuizC.fillColor = 'white'
+            nextQuizC.opacity = 0
+            # reset nextQuizC to account for continued clicks & clear times on/off
+            nextQuizC.reset()
+            questionCText.reset()
+            questionCText.setText(question)
+            choiceA_3.reset()
+            choiceA_3.setText(A)
+            choiceB_3.reset()
+            choiceB_3.setText(B)
+            choiceC_3.reset()
+            choiceC_3.setText(C)
+            choiceD_3.reset()
+            choiceD_3.setText(D)
+            choiceE_C.reset()
+            choiceE_C.setText(E)
+            # setup some python lists for storing info about the mouse_4
+            mouse_4.clicked_name = []
+            gotValidClick = False  # until a click is received
+            # store start times for QuizC
+            QuizC.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+            QuizC.tStart = globalClock.getTime(format='float')
+            QuizC.status = STARTED
+            thisExp.addData('QuizC.started', QuizC.tStart)
+            QuizC.maxDuration = None
+            # keep track of which components have finished
+            QuizCComponents = QuizC.components
+            for thisComponent in QuizC.components:
+                thisComponent.tStart = None
+                thisComponent.tStop = None
+                thisComponent.tStartRefresh = None
+                thisComponent.tStopRefresh = None
+                if hasattr(thisComponent, 'status'):
+                    thisComponent.status = NOT_STARTED
+            # reset timers
+            t = 0
+            _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+            frameN = -1
             
-                if mouse_4.isPressedIn(boxA_3):
-                    selectedAnswer = 'A'
-            
-                elif mouse_4.isPressedIn(boxB_3):
-                    selectedAnswer = 'B'
-            
-                elif mouse_4.isPressedIn(boxC_3):
-                    selectedAnswer = 'C'
-            
-                elif mouse_4.isPressedIn(boxD_3):
-                    selectedAnswer = 'D'
-            
-                # Reset all answer colors
-                boxA_3.fillColor = 'white'
-                boxB_3.fillColor = 'white'
-                boxC_3.fillColor = 'white'
-                boxD_3.fillColor = 'white'
-            
-                # Highlight the selected answer
-                if selectedAnswer == 'A':
-                    boxA_3.fillColor = 'lightblue'
-                elif selectedAnswer == 'B':
-                    boxB_3.fillColor = 'lightblue'
-                elif selectedAnswer == 'C':
-                    boxC_3.fillColor = 'lightblue'
-                elif selectedAnswer == 'D':
-                    boxD_3.fillColor = 'lightblue'
-            
-                # Proceed only if an answer has been selected
-                if mouse_4.isPressedIn(nextQuizC):
-                    if selectedAnswer is not None:
+            # --- Run Routine "QuizC" ---
+            QuizC.forceEnded = routineForceEnded = not continueRoutine
+            while continueRoutine:
+                # if trial has changed, end Routine now
+                if hasattr(thisTrial_3, 'status') and thisTrial_3.status == STOPPING:
+                    continueRoutine = False
+                # get current time
+                t = routineTimer.getTime()
+                tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+                tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+                frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+                # update/draw components on each frame
+                # Run 'Each Frame' code from code_13
+                buttons = mouse_4.getPressed()
+                mouseDown = buttons[0]
+                
+                if mouseDown and not mouseWasPressed:
+                    for answerNumber, answerBox in enumerate(answerBoxes_C, start=1):
+                        if mouse_4.isPressedIn(answerBox):
+                            if answerMode == 'multiple':
+                                if answerNumber in selectedAnswers:
+                                    selectedAnswers.remove(answerNumber)
+                                else:
+                                    selectedAnswers.append(answerNumber)
+                            else:
+                                selectedAnswers = [answerNumber]
+                            break
+                
+                    if mouse_4.isPressedIn(nextQuizC) and selectedAnswers:
                         continueRoutine = False
+                
+                for answerNumber, answerBox in enumerate(answerBoxes_C, start=1):
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_4) else 'white'
+                mouseWasPressed = mouseDown
+                nextQuizC.opacity = 0 if not selectedAnswers else 1.0
+                # Run 'Each Frame' code from cq_3
+                # Ctrl + Q to quit
+                keys = event.getKeys(modifiers=True)
+                
+                for key, modifiers in keys:
+                    if key.lower() == 'q' and modifiers.get('ctrl', False):
+                        core.quit()
+                # *nextQuizC* updates
+                
+                # if nextQuizC is starting this frame...
+                if nextQuizC.status == NOT_STARTED and len(selectedAnswers) > 0:
+                    # keep track of start time/frame for later
+                    nextQuizC.frameNStart = frameN  # exact frame index
+                    nextQuizC.tStart = t  # local t and not account for scr refresh
+                    nextQuizC.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(nextQuizC, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    nextQuizC.status = STARTED
+                    win.callOnFlip(nextQuizC.buttonClock.reset)
+                    nextQuizC.setAutoDraw(True)
+                
+                # if nextQuizC is active this frame...
+                if nextQuizC.status == STARTED:
+                    # update params
+                    pass
+                    # check whether nextQuizC has been pressed
+                    if nextQuizC.isClicked:
+                        if not nextQuizC.wasClicked:
+                            # if this is a new click, store time of first click and clicked until
+                            nextQuizC.timesOn.append(nextQuizC.buttonClock.getTime())
+                            nextQuizC.timesOff.append(nextQuizC.buttonClock.getTime())
+                        elif len(nextQuizC.timesOff):
+                            # if click is continuing from last frame, update time of clicked until
+                            nextQuizC.timesOff[-1] = nextQuizC.buttonClock.getTime()
+                        if not nextQuizC.wasClicked:
+                            # run callback code when nextQuizC is clicked
+                            pass
+                # take note of whether nextQuizC was clicked, so that next frame we know if clicks are new
+                nextQuizC.wasClicked = nextQuizC.isClicked and nextQuizC.status == STARTED
+                
+                # *questionCText* updates
+                
+                # if questionCText is starting this frame...
+                if questionCText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    questionCText.frameNStart = frameN  # exact frame index
+                    questionCText.tStart = t  # local t and not account for scr refresh
+                    questionCText.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(questionCText, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    questionCText.status = STARTED
+                    questionCText.setAutoDraw(True)
+                
+                # if questionCText is active this frame...
+                if questionCText.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxA_3* updates
+                
+                # if boxA_3 is starting this frame...
+                if boxA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxA_3.frameNStart = frameN  # exact frame index
+                    boxA_3.tStart = t  # local t and not account for scr refresh
+                    boxA_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxA_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxA_3.status = STARTED
+                    boxA_3.setAutoDraw(True)
+                
+                # if boxA_3 is active this frame...
+                if boxA_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceA_3* updates
+                
+                # if choiceA_3 is starting this frame...
+                if choiceA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceA_3.frameNStart = frameN  # exact frame index
+                    choiceA_3.tStart = t  # local t and not account for scr refresh
+                    choiceA_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceA_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceA_3.status = STARTED
+                    choiceA_3.setAutoDraw(True)
+                
+                # if choiceA_3 is active this frame...
+                if choiceA_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxB_3* updates
+                
+                # if boxB_3 is starting this frame...
+                if boxB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxB_3.frameNStart = frameN  # exact frame index
+                    boxB_3.tStart = t  # local t and not account for scr refresh
+                    boxB_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxB_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxB_3.status = STARTED
+                    boxB_3.setAutoDraw(True)
+                
+                # if boxB_3 is active this frame...
+                if boxB_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceB_3* updates
+                
+                # if choiceB_3 is starting this frame...
+                if choiceB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceB_3.frameNStart = frameN  # exact frame index
+                    choiceB_3.tStart = t  # local t and not account for scr refresh
+                    choiceB_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceB_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceB_3.status = STARTED
+                    choiceB_3.setAutoDraw(True)
+                
+                # if choiceB_3 is active this frame...
+                if choiceB_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxC_3* updates
+                
+                # if boxC_3 is starting this frame...
+                if boxC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxC_3.frameNStart = frameN  # exact frame index
+                    boxC_3.tStart = t  # local t and not account for scr refresh
+                    boxC_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxC_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxC_3.status = STARTED
+                    boxC_3.setAutoDraw(True)
+                
+                # if boxC_3 is active this frame...
+                if boxC_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceC_3* updates
+                
+                # if choiceC_3 is starting this frame...
+                if choiceC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceC_3.frameNStart = frameN  # exact frame index
+                    choiceC_3.tStart = t  # local t and not account for scr refresh
+                    choiceC_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceC_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceC_3.status = STARTED
+                    choiceC_3.setAutoDraw(True)
+                
+                # if choiceC_3 is active this frame...
+                if choiceC_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxD_3* updates
+                
+                # if boxD_3 is starting this frame...
+                if boxD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxD_3.frameNStart = frameN  # exact frame index
+                    boxD_3.tStart = t  # local t and not account for scr refresh
+                    boxD_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxD_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxD_3.status = STARTED
+                    boxD_3.setAutoDraw(True)
+                
+                # if boxD_3 is active this frame...
+                if boxD_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceD_3* updates
+                
+                # if choiceD_3 is starting this frame...
+                if choiceD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceD_3.frameNStart = frameN  # exact frame index
+                    choiceD_3.tStart = t  # local t and not account for scr refresh
+                    choiceD_3.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceD_3, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceD_3.status = STARTED
+                    choiceD_3.setAutoDraw(True)
+                
+                # if choiceD_3 is active this frame...
+                if choiceD_3.status == STARTED:
+                    # update params
+                    pass
+                
+                # *boxE_C* updates
+                
+                # if boxE_C is starting this frame...
+                if boxE_C.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    boxE_C.frameNStart = frameN  # exact frame index
+                    boxE_C.tStart = t  # local t and not account for scr refresh
+                    boxE_C.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(boxE_C, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    boxE_C.status = STARTED
+                    boxE_C.setAutoDraw(True)
+                
+                # if boxE_C is active this frame...
+                if boxE_C.status == STARTED:
+                    # update params
+                    pass
+                
+                # *choiceE_C* updates
+                
+                # if choiceE_C is starting this frame...
+                if choiceE_C.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    choiceE_C.frameNStart = frameN  # exact frame index
+                    choiceE_C.tStart = t  # local t and not account for scr refresh
+                    choiceE_C.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(choiceE_C, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    choiceE_C.status = STARTED
+                    choiceE_C.setAutoDraw(True)
+                
+                # if choiceE_C is active this frame...
+                if choiceE_C.status == STARTED:
+                    # update params
+                    pass
+                # *mouse_4* updates
+                
+                # if mouse_4 is starting this frame...
+                if mouse_4.status == NOT_STARTED and t >= 0.0-frameTolerance:
+                    # keep track of start time/frame for later
+                    mouse_4.frameNStart = frameN  # exact frame index
+                    mouse_4.tStart = t  # local t and not account for scr refresh
+                    mouse_4.tStartRefresh = tThisFlipGlobal  # on global time
+                    win.timeOnFlip(mouse_4, 'tStartRefresh')  # time at next scr refresh
+                    # update status
+                    mouse_4.status = STARTED
+                    mouse_4.mouseClock.reset()
+                    prevButtonState = mouse_4.getPressed()  # if button is down already this ISN'T a new click
+                if thisExp.status == FINISHED or endExpNow:
+                    endExperiment(thisExp, win=win)
+                    return
+                # pause experiment here if requested
+                if thisExp.status == PAUSED:
+                    pauseExperiment(
+                        thisExp=thisExp, 
+                        win=win, 
+                        timers=[routineTimer, globalClock], 
+                        currentRoutine=QuizC,
+                    )
+                    # skip the frame we paused on
+                    continue
+                
+                # check if all components have finished
+                if not continueRoutine:  # a component has requested a forced-end of Routine
+                    QuizC.forceEnded = routineForceEnded = True
+                    break
+                continueRoutine = False  # will revert to True if at least one component still running
+                for thisComponent in QuizC.components:
+                    if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                        continueRoutine = True
+                        break  # at least one component has not yet finished
+                
+                # refresh the screen
+                if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+                    win.flip()
             
-            boxA_3.fillColor = 'lightblue' if selectedAnswer == 'A' or boxA_3.contains(mouse_4) else 'white'
-            boxB_3.fillColor = 'lightblue' if selectedAnswer == 'B' or boxB_3.contains(mouse_4) else 'white'
-            boxC_3.fillColor = 'lightblue' if selectedAnswer == 'C' or boxC_3.contains(mouse_4) else 'white'
-            boxD_3.fillColor = 'lightblue' if selectedAnswer == 'D' or boxD_3.contains(mouse_4) else 'white'
-            mouseWasPressed = mouseDown
-            nextQuizC.opacity = 0 if selectedAnswer is None else 1.0
-            # Run 'Each Frame' code from cq_3
-            # Ctrl + Q to quit
-            keys = event.getKeys(modifiers=True)
-            
-            for key, modifiers in keys:
-                if key.lower() == 'q' and modifiers.get('ctrl', False):
-                    core.quit()
-            # *nextQuizC* updates
-            
-            # if nextQuizC is starting this frame...
-            if nextQuizC.status == NOT_STARTED and selectedAnswer is not None:
-                # keep track of start time/frame for later
-                nextQuizC.frameNStart = frameN  # exact frame index
-                nextQuizC.tStart = t  # local t and not account for scr refresh
-                nextQuizC.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(nextQuizC, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                nextQuizC.status = STARTED
-                win.callOnFlip(nextQuizC.buttonClock.reset)
-                nextQuizC.setAutoDraw(True)
-            
-            # if nextQuizC is active this frame...
-            if nextQuizC.status == STARTED:
-                # update params
-                pass
-                # check whether nextQuizC has been pressed
-                if nextQuizC.isClicked:
-                    if not nextQuizC.wasClicked:
-                        # if this is a new click, store time of first click and clicked until
-                        nextQuizC.timesOn.append(nextQuizC.buttonClock.getTime())
-                        nextQuizC.timesOff.append(nextQuizC.buttonClock.getTime())
-                    elif len(nextQuizC.timesOff):
-                        # if click is continuing from last frame, update time of clicked until
-                        nextQuizC.timesOff[-1] = nextQuizC.buttonClock.getTime()
-                    if not nextQuizC.wasClicked:
-                        # run callback code when nextQuizC is clicked
-                        pass
-            # take note of whether nextQuizC was clicked, so that next frame we know if clicks are new
-            nextQuizC.wasClicked = nextQuizC.isClicked and nextQuizC.status == STARTED
-            
-            # *questionCText* updates
-            
-            # if questionCText is starting this frame...
-            if questionCText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                questionCText.frameNStart = frameN  # exact frame index
-                questionCText.tStart = t  # local t and not account for scr refresh
-                questionCText.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(questionCText, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                questionCText.status = STARTED
-                questionCText.setAutoDraw(True)
-            
-            # if questionCText is active this frame...
-            if questionCText.status == STARTED:
-                # update params
-                pass
-            
-            # *boxA_3* updates
-            
-            # if boxA_3 is starting this frame...
-            if boxA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxA_3.frameNStart = frameN  # exact frame index
-                boxA_3.tStart = t  # local t and not account for scr refresh
-                boxA_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxA_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxA_3.status = STARTED
-                boxA_3.setAutoDraw(True)
-            
-            # if boxA_3 is active this frame...
-            if boxA_3.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceA_3* updates
-            
-            # if choiceA_3 is starting this frame...
-            if choiceA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceA_3.frameNStart = frameN  # exact frame index
-                choiceA_3.tStart = t  # local t and not account for scr refresh
-                choiceA_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceA_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceA_3.status = STARTED
-                choiceA_3.setAutoDraw(True)
-            
-            # if choiceA_3 is active this frame...
-            if choiceA_3.status == STARTED:
-                # update params
-                pass
-            
-            # *boxB_3* updates
-            
-            # if boxB_3 is starting this frame...
-            if boxB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxB_3.frameNStart = frameN  # exact frame index
-                boxB_3.tStart = t  # local t and not account for scr refresh
-                boxB_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxB_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxB_3.status = STARTED
-                boxB_3.setAutoDraw(True)
-            
-            # if boxB_3 is active this frame...
-            if boxB_3.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceB_3* updates
-            
-            # if choiceB_3 is starting this frame...
-            if choiceB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceB_3.frameNStart = frameN  # exact frame index
-                choiceB_3.tStart = t  # local t and not account for scr refresh
-                choiceB_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceB_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceB_3.status = STARTED
-                choiceB_3.setAutoDraw(True)
-            
-            # if choiceB_3 is active this frame...
-            if choiceB_3.status == STARTED:
-                # update params
-                pass
-            
-            # *boxC_3* updates
-            
-            # if boxC_3 is starting this frame...
-            if boxC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxC_3.frameNStart = frameN  # exact frame index
-                boxC_3.tStart = t  # local t and not account for scr refresh
-                boxC_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxC_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxC_3.status = STARTED
-                boxC_3.setAutoDraw(True)
-            
-            # if boxC_3 is active this frame...
-            if boxC_3.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceC_3* updates
-            
-            # if choiceC_3 is starting this frame...
-            if choiceC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceC_3.frameNStart = frameN  # exact frame index
-                choiceC_3.tStart = t  # local t and not account for scr refresh
-                choiceC_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceC_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceC_3.status = STARTED
-                choiceC_3.setAutoDraw(True)
-            
-            # if choiceC_3 is active this frame...
-            if choiceC_3.status == STARTED:
-                # update params
-                pass
-            
-            # *boxD_3* updates
-            
-            # if boxD_3 is starting this frame...
-            if boxD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                boxD_3.frameNStart = frameN  # exact frame index
-                boxD_3.tStart = t  # local t and not account for scr refresh
-                boxD_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(boxD_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                boxD_3.status = STARTED
-                boxD_3.setAutoDraw(True)
-            
-            # if boxD_3 is active this frame...
-            if boxD_3.status == STARTED:
-                # update params
-                pass
-            
-            # *choiceD_3* updates
-            
-            # if choiceD_3 is starting this frame...
-            if choiceD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                choiceD_3.frameNStart = frameN  # exact frame index
-                choiceD_3.tStart = t  # local t and not account for scr refresh
-                choiceD_3.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(choiceD_3, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                choiceD_3.status = STARTED
-                choiceD_3.setAutoDraw(True)
-            
-            # if choiceD_3 is active this frame...
-            if choiceD_3.status == STARTED:
-                # update params
-                pass
-            # *mouse_4* updates
-            
-            # if mouse_4 is starting this frame...
-            if mouse_4.status == NOT_STARTED and t >= 0.0-frameTolerance:
-                # keep track of start time/frame for later
-                mouse_4.frameNStart = frameN  # exact frame index
-                mouse_4.tStart = t  # local t and not account for scr refresh
-                mouse_4.tStartRefresh = tThisFlipGlobal  # on global time
-                win.timeOnFlip(mouse_4, 'tStartRefresh')  # time at next scr refresh
-                # update status
-                mouse_4.status = STARTED
-                mouse_4.mouseClock.reset()
-                prevButtonState = mouse_4.getPressed()  # if button is down already this ISN'T a new click
-            if thisExp.status == FINISHED or endExpNow:
-                endExperiment(thisExp, win=win)
-                return
-            # pause experiment here if requested
-            if thisExp.status == PAUSED:
+            # --- Ending Routine "QuizC" ---
+            for thisComponent in QuizC.components:
+                if hasattr(thisComponent, "setAutoDraw"):
+                    thisComponent.setAutoDraw(False)
+            # store stop times for QuizC
+            QuizC.tStop = globalClock.getTime(format='float')
+            QuizC.tStopRefresh = tThisFlipGlobal
+            thisExp.addData('QuizC.stopped', QuizC.tStop)
+            # store data for trials_3 (TrialHandler)
+            x, y = mouse_4.getPos()
+            buttons = mouse_4.getPressed()
+            if sum(buttons):
+                # check if the mouse was inside our 'clickable' objects
+                gotValidClick = False
+                clickableList = environmenttools.getFromNames([boxA_3, boxB_3, boxC_3, boxD_3], namespace=locals())
+                for obj in clickableList:
+                    # is this object clicked on?
+                    if obj.contains(mouse_4):
+                        gotValidClick = True
+                        mouse_4.clicked_name.append(obj.name)
+                if not gotValidClick:
+                    mouse_4.clicked_name.append(None)
+            trials_3.addData('mouse_4.x', x)
+            trials_3.addData('mouse_4.y', y)
+            trials_3.addData('mouse_4.leftButton', buttons[0])
+            trials_3.addData('mouse_4.midButton', buttons[1])
+            trials_3.addData('mouse_4.rightButton', buttons[2])
+            if len(mouse_4.clicked_name):
+                trials_3.addData('mouse_4.clicked_name', mouse_4.clicked_name[0])
+            # Run 'End Routine' code from recordC
+            correctAnswers = {int(float(option.strip())) for option in str(correct).split(',') if option.strip()}
+            participant_answer = ','.join(str(option) for option in sorted(selectedAnswers)) if selectedAnswers else 'No answer'
+            if answerMode == 'multiple':
+                itemScores = [int((option in selectedAnswers) == (option in correctAnswers)) for option in range(1, 6)]
+            else:
+                itemScores = [int(option in selectedAnswers and option in correctAnswers) for option in range(1, 6)]
+            question_score = sum(itemScores)
+            fraction_score = question_score / (5 if answerMode == 'multiple' else 1)
+            thisExp.addData('participant_answer', participant_answer)
+            thisExp.addData('correct_answer', correct)
+            thisExp.addData('answer_mode', answerMode)
+            thisExp.addData('question_score', question_score)
+            thisExp.addData('fraction_score', fraction_score)
+            thisExp.addData('is_correct', int(question_score == (5 if answerMode == 'multiple' else 1)))
+            for option_number, item_score in enumerate(itemScores, start=1):
+                thisExp.addData(f'option_{option_number}_score', item_score)
+            # the Routine "QuizC" was not non-slip safe, so reset the non-slip timer
+            routineTimer.reset()
+            # mark thisTrial_3 as finished
+            if hasattr(thisTrial_3, 'status'):
+                thisTrial_3.status = FINISHED
+            # if awaiting a pause, pause now
+            if trials_3.status == PAUSED:
+                thisExp.status = PAUSED
                 pauseExperiment(
                     thisExp=thisExp, 
                     win=win, 
-                    timers=[routineTimer, globalClock], 
-                    currentRoutine=QuizC,
+                    timers=[globalClock], 
                 )
-                # skip the frame we paused on
-                continue
+                # once done pausing, restore running status
+                trials_3.status = STARTED
+            thisExp.nextEntry()
             
-            # check if all components have finished
-            if not continueRoutine:  # a component has requested a forced-end of Routine
-                QuizC.forceEnded = routineForceEnded = True
-                break
-            continueRoutine = False  # will revert to True if at least one component still running
-            for thisComponent in QuizC.components:
-                if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                    continueRoutine = True
-                    break  # at least one component has not yet finished
-            
-            # refresh the screen
-            if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-                win.flip()
+        # completed quizC_reps repeats of 'trials_3'
+        trials_3.status = FINISHED
         
-        # --- Ending Routine "QuizC" ---
-        for thisComponent in QuizC.components:
-            if hasattr(thisComponent, "setAutoDraw"):
-                thisComponent.setAutoDraw(False)
-        # store stop times for QuizC
-        QuizC.tStop = globalClock.getTime(format='float')
-        QuizC.tStopRefresh = tThisFlipGlobal
-        thisExp.addData('QuizC.stopped', QuizC.tStop)
-        # store data for trials_3 (TrialHandler)
-        x, y = mouse_4.getPos()
-        buttons = mouse_4.getPressed()
-        if sum(buttons):
-            # check if the mouse was inside our 'clickable' objects
-            gotValidClick = False
-            clickableList = environmenttools.getFromNames([boxA_3, boxB_3, boxC_3, boxD_3], namespace=locals())
-            for obj in clickableList:
-                # is this object clicked on?
-                if obj.contains(mouse_4):
-                    gotValidClick = True
-                    mouse_4.clicked_name.append(obj.name)
-            if not gotValidClick:
-                mouse_4.clicked_name.append(None)
-        trials_3.addData('mouse_4.x', x)
-        trials_3.addData('mouse_4.y', y)
-        trials_3.addData('mouse_4.leftButton', buttons[0])
-        trials_3.addData('mouse_4.midButton', buttons[1])
-        trials_3.addData('mouse_4.rightButton', buttons[2])
-        if len(mouse_4.clicked_name):
-            trials_3.addData('mouse_4.clicked_name', mouse_4.clicked_name[0])
-        # Run 'End Routine' code from recordC
-        if selectedAnswer is None:
-            participant_answer = "No answer"
+        if thisSession is not None:
+            # if running in a Session with a Liaison client, send data up to now
+            thisSession.sendExperimentData()
+        # get names of stimulus parameters
+        if trials_3.trialList in ([], [None], None):
+            params = []
         else:
-            participant_answer = selectedAnswer
-        
-        thisExp.addData("participant_answer", participant_answer)
-        thisExp.addData("correct_answer", correct)
-        thisExp.addData(
-            "is_correct",
-            int(participant_answer == correct)
-            if participant_answer != "No answer"
-            else 0
-        )
-        # the Routine "QuizC" was not non-slip safe, so reset the non-slip timer
-        routineTimer.reset()
-        # mark thisTrial_3 as finished
-        if hasattr(thisTrial_3, 'status'):
-            thisTrial_3.status = FINISHED
+            params = trials_3.trialList[0].keys()
+        # save data for this loop
+        trials_3.saveAsExcel(filename + '.xlsx', sheetName='trials_3',
+            stimOut=params,
+            dataOut=['n','all_mean','all_std', 'all_raw'])
+        # mark thisParticipantVideoLoop as finished
+        if hasattr(thisParticipantVideoLoop, 'status'):
+            thisParticipantVideoLoop.status = FINISHED
         # if awaiting a pause, pause now
-        if trials_3.status == PAUSED:
+        if participantVideoLoop.status == PAUSED:
             thisExp.status = PAUSED
             pauseExperiment(
                 thisExp=thisExp, 
@@ -4077,22 +4264,22 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 timers=[globalClock], 
             )
             # once done pausing, restore running status
-            trials_3.status = STARTED
+            participantVideoLoop.status = STARTED
         thisExp.nextEntry()
         
-    # completed quizC_reps repeats of 'trials_3'
-    trials_3.status = FINISHED
+    # completed 1.0 repeats of 'participantVideoLoop'
+    participantVideoLoop.status = FINISHED
     
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
     # get names of stimulus parameters
-    if trials_3.trialList in ([], [None], None):
+    if participantVideoLoop.trialList in ([], [None], None):
         params = []
     else:
-        params = trials_3.trialList[0].keys()
+        params = participantVideoLoop.trialList[0].keys()
     # save data for this loop
-    trials_3.saveAsExcel(filename + '.xlsx', sheetName='trials_3',
+    participantVideoLoop.saveAsExcel(filename + '.xlsx', sheetName='participantVideoLoop',
         stimOut=params,
         dataOut=['n','all_mean','all_std', 'all_raw'])
     
