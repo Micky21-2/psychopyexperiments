@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 06, 2026, at 17:29
+    on December 08, 2026, at 14:51
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -786,7 +786,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizA.buttonClock = core.Clock()
     questionAText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.355), draggable=False,      letterHeight=0.05,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -802,20 +802,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA = visual.Rect(
         win=win, name='boxA',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, 0.105), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.105), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -825,20 +825,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB = visual.Rect(
         win=win, name='boxB',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.045), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.045), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -848,20 +848,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC = visual.Rect(
         win=win, name='boxC',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.195), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.195), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -871,20 +871,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD = visual.Rect(
         win=win, name='boxD',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.345), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.345), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -894,20 +894,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_A = visual.Rect(
         win=win, name='boxE_A',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.495), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_A = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.495), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -939,7 +939,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizB.buttonClock = core.Clock()
     questionBText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.355), draggable=False,      letterHeight=0.05,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -955,20 +955,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_2 = visual.Rect(
         win=win, name='boxA_2',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, 0.105), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.105), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -978,20 +978,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_2 = visual.Rect(
         win=win, name='boxB_2',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.045), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.045), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1001,20 +1001,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_2 = visual.Rect(
         win=win, name='boxC_2',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.195), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.195), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1024,20 +1024,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_2 = visual.Rect(
         win=win, name='boxD_2',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.345), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.345), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1047,20 +1047,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_B = visual.Rect(
         win=win, name='boxE_B',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.495), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_B = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.495), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1092,7 +1092,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizC.buttonClock = core.Clock()
     questionCText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.72), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.355), draggable=False,      letterHeight=0.05,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -1108,20 +1108,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_3 = visual.Rect(
         win=win, name='boxA_3',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.28), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, 0.105), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.28), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.105), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1131,20 +1131,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_3 = visual.Rect(
         win=win, name='boxB_3',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, 0.07), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.045), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     choiceB_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.07), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.045), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1154,20 +1154,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_3 = visual.Rect(
         win=win, name='boxC_3',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.14), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.195), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.14), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.195), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1177,20 +1177,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_3 = visual.Rect(
         win=win, name='boxD_3',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.345), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.345), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -1200,20 +1200,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_C = visual.Rect(
         win=win, name='boxE_C',
-        width=(1.8, 0.18)[0], height=(1.8, 0.18)[1],
-        ori=0.0, pos=(0, -0.56), draggable=False, anchor='center',
+        width=(1, 0.12)[0], height=(1, 0.12)[1],
+        ori=0.0, pos=(0, -0.495), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_C = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.56), draggable=False,      letterHeight=0.035,
-         size=(1.7, 0.18), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.495), draggable=False,      letterHeight=0.035,
+         size=(0.9, 0.12), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='left',
+         padding=0.0, alignment='center',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
