@@ -556,7 +556,7 @@
         <Param val="likertText" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, 0.34)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.5)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -583,7 +583,7 @@
         <Param val="1" valType="num" updates="constant" name="granularity"/>
         <Param val="4" valType="code" updates="None" name="initVal"/>
         <Param val="('Strongly  disagree', 'Disagree', 'Somewhat  disagree', 'Neither  agree nor disagree', 'Somewhat  agree', 'Agree', 'Strongly  agree')" valType="list" updates="constant" name="labels"/>
-        <Param val="0.084" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.065" valType="num" updates="constant" name="letterHeight"/>
         <Param val="likert_slider" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -679,7 +679,7 @@
         <Param val="Arial" valType="str" updates="constant" name="font"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.045" valType="num" updates="constant" name="letterHeight"/>
         <Param val="1.0" valType="num" updates="constant" name="lineSpacing"/>
         <Param val="instruction_slider" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
@@ -687,7 +687,7 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.55)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.65)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="(1.2, 0.5)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
@@ -1767,7 +1767,7 @@
         <Param val="Arial" valType="str" updates="constant" name="font"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.06" valType="num" updates="constant" name="letterHeight"/>
         <Param val="1.0" valType="num" updates="constant" name="lineSpacing"/>
         <Param val="questionAText" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
@@ -1775,7 +1775,7 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.355)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.415)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="(1.8, 0.4)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
@@ -1804,10 +1804,10 @@
         <Param val="boxA" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -1819,7 +1819,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceA" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -1846,9 +1846,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -1875,10 +1875,10 @@
         <Param val="boxB" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -1890,7 +1890,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceB" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -1917,9 +1917,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -1946,10 +1946,10 @@
         <Param val="boxC" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -1961,7 +1961,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceC" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -1988,9 +1988,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2017,10 +2017,10 @@
         <Param val="boxD" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2032,7 +2032,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceD" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2059,9 +2059,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2088,10 +2088,10 @@
         <Param val="boxE_A" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2103,7 +2103,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceE_A" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2130,9 +2130,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2306,7 +2306,7 @@
         <Param val="Arial" valType="str" updates="constant" name="font"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.06" valType="num" updates="constant" name="letterHeight"/>
         <Param val="1.0" valType="num" updates="constant" name="lineSpacing"/>
         <Param val="questionBText" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
@@ -2314,7 +2314,7 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.355)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.415)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="(1.8, 0.4)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
@@ -2343,10 +2343,10 @@
         <Param val="boxA_2" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2358,7 +2358,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceA_2" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2385,9 +2385,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2414,10 +2414,10 @@
         <Param val="boxB_2" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2429,7 +2429,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceB_2" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2456,9 +2456,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2485,10 +2485,10 @@
         <Param val="boxC_2" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2500,7 +2500,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceC_2" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2527,9 +2527,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2556,10 +2556,10 @@
         <Param val="boxD_2" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2571,7 +2571,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceD_2" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2598,9 +2598,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2627,10 +2627,10 @@
         <Param val="boxE_B" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2642,7 +2642,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceE_B" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2669,9 +2669,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2845,7 +2845,7 @@
         <Param val="Arial" valType="str" updates="constant" name="font"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.06" valType="num" updates="constant" name="letterHeight"/>
         <Param val="1.0" valType="num" updates="constant" name="lineSpacing"/>
         <Param val="questionCText" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
@@ -2853,7 +2853,7 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.355)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.415)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="(1.8, 0.4)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
@@ -2882,10 +2882,10 @@
         <Param val="boxA_3" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2897,7 +2897,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceA_3" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2924,9 +2924,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, 0.105)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, 0.135)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -2953,10 +2953,10 @@
         <Param val="boxB_3" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -2968,7 +2968,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceB_3" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -2995,9 +2995,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.045)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.035)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -3024,10 +3024,10 @@
         <Param val="boxC_3" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -3039,7 +3039,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceC_3" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -3066,9 +3066,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.195)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.205)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -3095,10 +3095,10 @@
         <Param val="boxD_3" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -3110,7 +3110,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceD_3" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -3137,9 +3137,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.345)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.375)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -3166,10 +3166,10 @@
         <Param val="boxE_C" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="rectangle" valType="str" updates="None" name="shape"/>
-        <Param val="(1, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.1, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0.0" valType="code" updates="None" name="startVal"/>
@@ -3181,7 +3181,7 @@
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
       <TextboxComponent name="choiceE_C" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="alignment"/>
+        <Param val="left" valType="str" updates="constant" name="alignment"/>
         <Param val="center" valType="str" updates="constant" name="anchor"/>
         <Param val="True" valType="bool" updates="constant" name="autoLog"/>
         <Param val="False" valType="bool" updates="constant" name="bold"/>
@@ -3208,9 +3208,9 @@
         <Param val="visible" valType="str" updates="constant" name="overflow"/>
         <Param val="0" valType="num" updates="constant" name="padding"/>
         <Param val="Type here..." valType="str" updates="constant" name="placeholder"/>
-        <Param val="(0, -0.495)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0, -0.545)" valType="list" updates="constant" name="pos"/>
         <Param val="False" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.9, 0.12)" valType="list" updates="constant" name="size"/>
+        <Param val="(1.04, 0.14)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="list" updates="constant" name="speechPoint"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -4747,7 +4747,7 @@
     <LoopTerminator name="trials"/>
     <LoopInitiator loopType="TrialHandler" name="trials_2">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
-      <Param name="conditions" updates="None" val="[{'questionID': 'Q1', 'question': 'Three-dimensional perception in the real world is based a number of different cues. \nSome of these cues are monocular, that is, they can convey depth information even if the user is viewing a scene with a single eye. \nWhich of the following cues are monocular? \n(Select all that apply)', 'A': '1. Relative size of viewed objects', 'B': '2. Motion parallax', 'C': '3. Color saturation', 'D': '4. Occlusion', 'E': '5. Vergence', 'correct': '1,3,4', 'answerMode': 'multiple'}, {'questionID': 'Q2', 'question': 'What is motion parallax?', 'A': '1. A conflict between your visual system and the balance mechanism in your inner ear.', 'B': '2. Objects closer to you appear to move faster than more distant objects when you turn your head.', 'C': '3. Objects closer to you tend to be seen as clearer and more detailed than those further away.', 'D': '4. Objects appear to “jump” from one position to another when you rapidly close then open your eyes.', 'E': '5. The principle behind stereo viewers which show a different image to the right and left eyes.', 'correct': 2.0, 'answerMode': 'single'}, {'questionID': 'Q3', 'question': 'What is inter-pupillary distance?', 'A': '1. The distance between a viewer’s eyes and an object in focus.', 'B': '2. The distance from a viewer to an object calculated using perspective cues and trigonometry.', 'C': '3. A measure used to determine how far from the viewer a designer should place a virtual object.', 'D': '4. The distance between the two eyes of a viewer.', 'E': '5. A correction provided by the lenses of a VR headset to provide a better user experience.', 'correct': 4.0, 'answerMode': 'single'}, {'questionID': 'Q4', 'question': 'What is vergence-accommodation conflict?', 'A': '1. A situation where monocular and stereo depth cues conflict with each other', 'B': '2. A situation where the viewer’s eye movement and ocular lens adjustment suggest different depth estimates.', 'C': '3. A situation where a VR headset presents 3D information in a way that conflicts with normal vision.', 'D': '4. A situation where the image received by the right eye is different from what is received by the left eye.', 'E': '5. A situation where a VR visual display moves too quickly for the viewer’s eyes to adapt.', 'correct': 2.0, 'answerMode': 'single'}, {'questionID': 'Q5', 'question': 'The lecture discusses a variety of factors that can cause a viewer of VR to experience discomfort. Which of the following statements best summarizes this information?', 'A': '1. VR discomfort arises when the information presented by the headset is inconsistent with perceptual expectations based on the real world.', 'B': '2. VR discomfort arises when the headset presents visual scenes that would be impossible in the real world.', 'C': '3. VR discomfort is due to inaccurate or imperfect models of three-dimensional objects.', 'D': '4. VR discomfort is associated with visual motion that does not match the viewer’s physical changes of position.', 'E': '5. VR discomfort is due to poor design and technological limits and is now mostly a solved problem.', 'correct': 1.0, 'answerMode': 'single'}]" valType="str"/>
+      <Param name="conditions" updates="None" val="[{'questionID': 'Q1', 'question': 'Three-dimensional perception in the real world is based a number of different cues.  Some of these cues are monocular, that is, they can convey depth information even if the user is viewing a scene with a single eye. \nWhich of the following cues are monocular? \n(Select all that apply)', 'A': '1. Relative size of viewed objects', 'B': '2. Motion parallax', 'C': '3. Color saturation', 'D': '4. Occlusion', 'E': '5. Vergence', 'correct': '1,3,4', 'answerMode': 'multiple'}, {'questionID': 'Q2', 'question': 'What is motion parallax?', 'A': '1. A conflict between your visual system and the balance mechanism in your inner ear.', 'B': '2. Objects closer to you appear to move faster than more distant objects when you turn your head.', 'C': '3. Objects closer to you tend to be seen as clearer and more detailed than those further away.', 'D': '4. Objects appear to “jump” from one position to another when you rapidly close then open your eyes.', 'E': '5. The principle behind stereo viewers which show a different image to the right and left eyes.', 'correct': 2.0, 'answerMode': 'single'}, {'questionID': 'Q3', 'question': 'What is inter-pupillary distance?', 'A': '1. The distance between a viewer’s eyes and an object in focus.', 'B': '2. The distance from a viewer to an object calculated using perspective cues and trigonometry.', 'C': '3. A measure used to determine how far from the viewer a designer should place a virtual object.', 'D': '4. The distance between the two eyes of a viewer.', 'E': '5. A correction provided by the lenses of a VR headset to provide a better user experience.', 'correct': 4.0, 'answerMode': 'single'}, {'questionID': 'Q4', 'question': 'What is vergence-accommodation conflict?', 'A': '1. A situation where monocular and stereo depth cues conflict with each other', 'B': '2. A situation where the viewer’s eye movement and ocular lens adjustment suggest different depth estimates.', 'C': '3. A situation where a VR headset presents 3D information in a way that conflicts with normal vision.', 'D': '4. A situation where the image received by the right eye is different from what is received by the left eye.', 'E': '5. A situation where a VR visual display moves too quickly for the viewer’s eyes to adapt.', 'correct': 2.0, 'answerMode': 'single'}, {'questionID': 'Q5', 'question': 'The lecture discusses a variety of factors that can cause a viewer of VR to experience discomfort. Which of the following statements best summarizes this information?', 'A': '1. VR discomfort arises when the information presented by the headset is inconsistent with perceptual expectations based on the real world.', 'B': '2. VR discomfort arises when the headset presents visual scenes that would be impossible in the real world.', 'C': '3. VR discomfort is due to inaccurate or imperfect models of three-dimensional objects.', 'D': '4. VR discomfort is associated with visual motion that does not match the viewer’s physical changes of position.', 'E': '5. VR discomfort is due to poor design and technological limits and is now mostly a solved problem.', 'correct': 1.0, 'answerMode': 'single'}]" valType="str"/>
       <Param name="conditionsFile" updates="None" val="questionB.xlsx" valType="file"/>
       <Param name="endPoints" updates="None" val="[0, 1]" valType="num"/>
       <Param name="isTrials" updates="None" val="True" valType="bool"/>
