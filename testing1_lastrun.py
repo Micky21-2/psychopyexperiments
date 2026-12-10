@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 10, 2026, at 15:21
+    on December 10, 2026, at 15:47
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -460,7 +460,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextSampleQuestion.buttonClock = core.Clock()
     samplequestionA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.06,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -474,13 +474,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='samplequestionA',
          depth=-4, autoLog=True,
     )
+    sampleLikertQuestion = visual.TextStim(win=win, name='sampleLikertQuestion',
+        text='',
+        font='Arial',
+        pos=(0, 0.415), draggable=False, height=0.1, wrapWidth=1.5, ori=0.0, 
+        color="'#000000'", colorSpace='rgb', opacity=None, 
+        languageStyle='LTR',
+        depth=-5.0);
     sampleBoxA = visual.Rect(
         win=win, name='sampleBoxA',
         width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
         ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
-        opacity=None, depth=-5.0, interpolate=True)
+        opacity=None, depth=-6.0, interpolate=True)
     samplequestionchoiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
@@ -495,7 +502,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceA',
-         depth=-6, autoLog=True,
+         depth=-7, autoLog=True,
     )
     sampleBoxB = visual.Rect(
         win=win, name='sampleBoxB',
@@ -503,7 +510,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
-        opacity=None, depth=-7.0, interpolate=True)
+        opacity=None, depth=-8.0, interpolate=True)
     samplequestionchoiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
@@ -518,7 +525,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceB',
-         depth=-8, autoLog=True,
+         depth=-9, autoLog=True,
     )
     sampleBoxC = visual.Rect(
         win=win, name='sampleBoxC',
@@ -526,7 +533,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
-        opacity=None, depth=-9.0, interpolate=True)
+        opacity=None, depth=-10.0, interpolate=True)
     samplequestionchoiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
@@ -541,7 +548,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceC',
-         depth=-10, autoLog=True,
+         depth=-11, autoLog=True,
     )
     sampleBoxD = visual.Rect(
         win=win, name='sampleBoxD',
@@ -549,7 +556,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
-        opacity=None, depth=-11.0, interpolate=True)
+        opacity=None, depth=-12.0, interpolate=True)
     samplequestionchoiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
@@ -564,7 +571,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceD',
-         depth=-12, autoLog=True,
+         depth=-13, autoLog=True,
     )
     sampleBoxE = visual.Rect(
         win=win, name='sampleBoxE',
@@ -572,7 +579,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
-        opacity=None, depth=-13.0, interpolate=True)
+        opacity=None, depth=-14.0, interpolate=True)
     samplequestionchoiceE = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
@@ -587,7 +594,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceE',
-         depth=-14, autoLog=True,
+         depth=-15, autoLog=True,
     )
     sampleLikert = visual.Slider(win=win, name='sampleLikert',
         startValue=4, size=(1.7, 0.1), pos=(0, 0.08), units=win.units,
@@ -595,7 +602,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         style='rating', styleTweaks=(), opacity=None,
         labelColor="'#000000'", markerColor=[0.6549, 0.6549, 0.6549], lineColor='White', colorSpace='rgb',
         font='Arial', labelHeight=0.065,
-        flip=False, ori=0.0, depth=-15, readOnly=False)
+        flip=False, ori=0.0, depth=-16, readOnly=False)
     sampleLikertInstruction = visual.TextBox2(
          win, text='Click on the indicator first.', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.65), draggable=False,      letterHeight=0.045,
@@ -610,7 +617,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='sampleLikertInstruction',
-         depth=-16, autoLog=True,
+         depth=-17, autoLog=True,
     )
     sampleQuestionMouse = event.Mouse(win=win)
     x, y = [None, None]
@@ -1934,7 +1941,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # create an object to store info about Routine SampleQuestions
         SampleQuestions = data.Routine(
             name='SampleQuestions',
-            components=[nextSampleQuestion, samplequestionA, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleBoxE, samplequestionchoiceE, sampleLikert, sampleLikertInstruction, sampleQuestionMouse],
+            components=[nextSampleQuestion, samplequestionA, sampleLikertQuestion, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleBoxE, samplequestionchoiceE, sampleLikert, sampleLikertInstruction, sampleQuestionMouse],
         )
         SampleQuestions.status = NOT_STARTED
         continueRoutine = True
@@ -1958,6 +1965,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         nextSampleQuestion.reset()
         samplequestionA.reset()
         samplequestionA.setText(question)
+        sampleLikertQuestion.setText(question)
         samplequestionchoiceA.reset()
         samplequestionchoiceA.setText(A)
         samplequestionchoiceB.reset()
@@ -2088,7 +2096,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *samplequestionA* updates
             
             # if samplequestionA is starting this frame...
-            if samplequestionA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionA.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionA.frameNStart = frameN  # exact frame index
                 samplequestionA.tStart = t  # local t and not account for scr refresh
@@ -2102,6 +2110,24 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             
             # if samplequestionA is active this frame...
             if samplequestionA.status == STARTED:
+                # update params
+                pass
+            
+            # *sampleLikertQuestion* updates
+            
+            # if sampleLikertQuestion is starting this frame...
+            if sampleLikertQuestion.status == NOT_STARTED and answerMode == "likert":
+                # keep track of start time/frame for later
+                sampleLikertQuestion.frameNStart = frameN  # exact frame index
+                sampleLikertQuestion.tStart = t  # local t and not account for scr refresh
+                sampleLikertQuestion.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleLikertQuestion, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                sampleLikertQuestion.status = STARTED
+                sampleLikertQuestion.setAutoDraw(True)
+            
+            # if sampleLikertQuestion is active this frame...
+            if sampleLikertQuestion.status == STARTED:
                 # update params
                 pass
             
