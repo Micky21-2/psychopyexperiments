@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 10, 2026, at 13:53
+    on December 10, 2026, at 15:21
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -460,8 +460,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextSampleQuestion.buttonClock = core.Clock()
     samplequestionA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(0.6, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.05,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -476,20 +476,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxA = visual.Rect(
         win=win, name='sampleBoxA',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, 0.1), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     samplequestionchoiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.1), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -499,20 +499,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxB = visual.Rect(
         win=win, name='sampleBoxB',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.05), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     samplequestionchoiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.05), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -522,20 +522,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxC = visual.Rect(
         win=win, name='sampleBoxC',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.2), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     samplequestionchoiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.20), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -545,26 +545,72 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxD = visual.Rect(
         win=win, name='sampleBoxD',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     samplequestionchoiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
          editable=False,
          name='samplequestionchoiceD',
          depth=-12, autoLog=True,
+    )
+    sampleBoxE = visual.Rect(
+        win=win, name='sampleBoxE',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
+        lineWidth=1.0,
+        colorSpace='rgb', lineColor='white', fillColor='white',
+        opacity=None, depth=-13.0, interpolate=True)
+    samplequestionchoiceE = visual.TextBox2(
+         win, text='', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='left',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='samplequestionchoiceE',
+         depth=-14, autoLog=True,
+    )
+    sampleLikert = visual.Slider(win=win, name='sampleLikert',
+        startValue=4, size=(1.7, 0.1), pos=(0, 0.08), units=win.units,
+        labels=('Strongly  disagree', 'Disagree', 'Somewhat  disagree', 'Neither  agree nor disagree', 'Somewhat  agree', 'Agree', 'Strongly  agree'), ticks=(1, 2, 3, 4, 5, 6, 7), granularity=1.0,
+        style='rating', styleTweaks=(), opacity=None,
+        labelColor="'#000000'", markerColor=[0.6549, 0.6549, 0.6549], lineColor='White', colorSpace='rgb',
+        font='Arial', labelHeight=0.065,
+        flip=False, ori=0.0, depth=-15, readOnly=False)
+    sampleLikertInstruction = visual.TextBox2(
+         win, text='Click on the indicator first.', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.65), draggable=False,      letterHeight=0.045,
+         size=(1.2, 0.5), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=True, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='center',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='sampleLikertInstruction',
+         depth=-16, autoLog=True,
     )
     sampleQuestionMouse = event.Mouse(win=win)
     x, y = [None, None]
@@ -1888,7 +1934,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # create an object to store info about Routine SampleQuestions
         SampleQuestions = data.Routine(
             name='SampleQuestions',
-            components=[nextSampleQuestion, samplequestionA, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleQuestionMouse],
+            components=[nextSampleQuestion, samplequestionA, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleBoxE, samplequestionchoiceE, sampleLikert, sampleLikertInstruction, sampleQuestionMouse],
         )
         SampleQuestions.status = NOT_STARTED
         continueRoutine = True
@@ -1899,14 +1945,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         progressBar.setSize((progressWidth, 0.025))
         progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
         # Run 'Begin Routine' code from code_sampleQuestions
-        selectedAnswer = None
+        selectedAnswers = []
         mouseWasPressed = False
-        sampleBoxA.fillColor = 'white'
-        sampleBoxB.fillColor = 'white'
-        sampleBoxC.fillColor = 'white'
-        sampleBoxD.fillColor = 'white'
+        for sampleBox in (sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE):
+            sampleBox.fillColor = 'white'
         nextSampleQuestion.fillColor = 'white'
         nextSampleQuestion.opacity = 0
+        nextLabelVisible = None
+        sampleLikertInstruction.setAutoDraw(answerMode == 'likert')
+        sampleLikert.fillColor = [0.6549, 0.6549, 0.6549]
         # reset nextSampleQuestion to account for continued clicks & clear times on/off
         nextSampleQuestion.reset()
         samplequestionA.reset()
@@ -1919,6 +1966,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         samplequestionchoiceC.setText(C)
         samplequestionchoiceD.reset()
         samplequestionchoiceD.setText(D)
+        samplequestionchoiceE.reset()
+        samplequestionchoiceE.setText(E)
+        sampleLikert.reset()
+        sampleLikertInstruction.reset()
         # setup some python lists for storing info about the sampleQuestionMouse
         sampleQuestionMouse.clicked_name = []
         gotValidClick = False  # until a click is received
@@ -1957,50 +2008,43 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from code_sampleQuestions
             buttons = sampleQuestionMouse.getPressed()
             mouseDown = buttons[0]
-            
-            # Respond only once per mouse click
+            optionLabels = ('A', 'B', 'C', 'D', 'E')
+            sampleAnswerBoxes = (sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE)
             if mouseDown and not mouseWasPressed:
-            
-                if sampleQuestionMouse.isPressedIn(sampleBoxA):
-                    selectedAnswer = 'A'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxB):
-                    selectedAnswer = 'B'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxC):
-                    selectedAnswer = 'C'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxD):
-                    selectedAnswer = 'D'
-            
-                # Reset all answer colors
-                sampleBoxA.fillColor = 'white'
-                sampleBoxB.fillColor = 'white'
-                sampleBoxC.fillColor = 'white'
-                sampleBoxD.fillColor = 'white'
-            
-                # Highlight the selected answer
-                if selectedAnswer == 'A':
-                    sampleBoxA.fillColor = 'lightblue'
-                elif selectedAnswer == 'B':
-                    sampleBoxB.fillColor = 'lightblue'
-                elif selectedAnswer == 'C':
-                    sampleBoxC.fillColor = 'lightblue'
-                elif selectedAnswer == 'D':
-                    sampleBoxD.fillColor = 'lightblue'
-                    
-                # Proceed only if an answer has been selected
-                if sampleQuestionMouse.isPressedIn(nextSampleQuestion):
-                    if selectedAnswer is not None:
-                        continueRoutine = False
-            
-            
-            sampleBoxA.fillColor = 'lightblue' if selectedAnswer == 'A' or sampleBoxA.contains(sampleQuestionMouse) else 'white'
-            sampleBoxB.fillColor = 'lightblue' if selectedAnswer == 'B' or sampleBoxB.contains(sampleQuestionMouse) else 'white'
-            sampleBoxC.fillColor = 'lightblue' if selectedAnswer == 'C' or sampleBoxC.contains(sampleQuestionMouse) else 'white'
-            sampleBoxD.fillColor = 'lightblue' if selectedAnswer == 'D' or sampleBoxD.contains(sampleQuestionMouse) else 'white'
+                clickedOption = None
+                if answerMode != 'likert':
+                    for optionLabel, sampleBox in zip(optionLabels, sampleAnswerBoxes):
+                        if sampleQuestionMouse.isPressedIn(sampleBox):
+                            clickedOption = optionLabel
+                            break
+                if clickedOption is not None:
+                    if answerMode == 'multiple':
+                        if clickedOption in selectedAnswers:
+                            selectedAnswers.remove(clickedOption)
+                        else:
+                            selectedAnswers.append(clickedOption)
+                    else:
+                        selectedAnswers = [clickedOption]
+                responseReady = (sampleLikert.getRT() is not None) if answerMode == 'likert' else bool(selectedAnswers)
+                if sampleQuestionMouse.isPressedIn(nextSampleQuestion) and responseReady:
+                    continueRoutine = False
+            for optionLabel, sampleBox in zip(optionLabels, sampleAnswerBoxes):
+                if answerMode != 'likert':
+                    sampleBox.fillColor = 'lightblue' if optionLabel in selectedAnswers or sampleBox.contains(sampleQuestionMouse) else 'white'
+                else:
+                    sampleBox.fillColor = 'white'
+            if answerMode == 'likert':
+                ratingGiven = sampleLikert.getRT() is not None
+                sampleLikert.fillColor = [0.3569, 0.6941, 0.8039] if ratingGiven else [0.6549, 0.6549, 0.6549]
+                sampleLikertInstruction.setAutoDraw(not ratingGiven)
+                responseReady = ratingGiven
+            else:
+                responseReady = bool(selectedAnswers)
+            nextSampleQuestion.opacity = 1.0 if responseReady else 0.0
+            if nextLabelVisible != responseReady:
+                nextSampleQuestion.setText('Next >>' if responseReady else '')
+                nextLabelVisible = responseReady
             mouseWasPressed = mouseDown
-            nextSampleQuestion.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq_sampleQuestions
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
@@ -2011,7 +2055,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *nextSampleQuestion* updates
             
             # if nextSampleQuestion is starting this frame...
-            if nextSampleQuestion.status == NOT_STARTED and selectedAnswer is not None:
+            if nextSampleQuestion.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
                 nextSampleQuestion.frameNStart = frameN  # exact frame index
                 nextSampleQuestion.tStart = t  # local t and not account for scr refresh
@@ -2064,7 +2108,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *sampleBoxA* updates
             
             # if sampleBoxA is starting this frame...
-            if sampleBoxA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxA.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxA.frameNStart = frameN  # exact frame index
                 sampleBoxA.tStart = t  # local t and not account for scr refresh
@@ -2082,7 +2126,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *samplequestionchoiceA* updates
             
             # if samplequestionchoiceA is starting this frame...
-            if samplequestionchoiceA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceA.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceA.frameNStart = frameN  # exact frame index
                 samplequestionchoiceA.tStart = t  # local t and not account for scr refresh
@@ -2100,7 +2144,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *sampleBoxB* updates
             
             # if sampleBoxB is starting this frame...
-            if sampleBoxB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxB.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxB.frameNStart = frameN  # exact frame index
                 sampleBoxB.tStart = t  # local t and not account for scr refresh
@@ -2118,7 +2162,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *samplequestionchoiceB* updates
             
             # if samplequestionchoiceB is starting this frame...
-            if samplequestionchoiceB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceB.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceB.frameNStart = frameN  # exact frame index
                 samplequestionchoiceB.tStart = t  # local t and not account for scr refresh
@@ -2136,7 +2180,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *sampleBoxC* updates
             
             # if sampleBoxC is starting this frame...
-            if sampleBoxC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxC.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxC.frameNStart = frameN  # exact frame index
                 sampleBoxC.tStart = t  # local t and not account for scr refresh
@@ -2154,7 +2198,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *samplequestionchoiceC* updates
             
             # if samplequestionchoiceC is starting this frame...
-            if samplequestionchoiceC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceC.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceC.frameNStart = frameN  # exact frame index
                 samplequestionchoiceC.tStart = t  # local t and not account for scr refresh
@@ -2172,7 +2216,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *sampleBoxD* updates
             
             # if sampleBoxD is starting this frame...
-            if sampleBoxD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxD.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxD.frameNStart = frameN  # exact frame index
                 sampleBoxD.tStart = t  # local t and not account for scr refresh
@@ -2190,7 +2234,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # *samplequestionchoiceD* updates
             
             # if samplequestionchoiceD is starting this frame...
-            if samplequestionchoiceD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceD.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceD.frameNStart = frameN  # exact frame index
                 samplequestionchoiceD.tStart = t  # local t and not account for scr refresh
@@ -2202,6 +2246,80 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             
             # if samplequestionchoiceD is active this frame...
             if samplequestionchoiceD.status == STARTED:
+                # update params
+                pass
+            
+            # *sampleBoxE* updates
+            
+            # if sampleBoxE is starting this frame...
+            if sampleBoxE.status == NOT_STARTED and answerMode != "likert":
+                # keep track of start time/frame for later
+                sampleBoxE.frameNStart = frameN  # exact frame index
+                sampleBoxE.tStart = t  # local t and not account for scr refresh
+                sampleBoxE.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleBoxE, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                sampleBoxE.status = STARTED
+                sampleBoxE.setAutoDraw(True)
+            
+            # if sampleBoxE is active this frame...
+            if sampleBoxE.status == STARTED:
+                # update params
+                pass
+            
+            # *samplequestionchoiceE* updates
+            
+            # if samplequestionchoiceE is starting this frame...
+            if samplequestionchoiceE.status == NOT_STARTED and answerMode != "likert":
+                # keep track of start time/frame for later
+                samplequestionchoiceE.frameNStart = frameN  # exact frame index
+                samplequestionchoiceE.tStart = t  # local t and not account for scr refresh
+                samplequestionchoiceE.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(samplequestionchoiceE, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                samplequestionchoiceE.status = STARTED
+                samplequestionchoiceE.setAutoDraw(True)
+            
+            # if samplequestionchoiceE is active this frame...
+            if samplequestionchoiceE.status == STARTED:
+                # update params
+                pass
+            
+            # *sampleLikert* updates
+            
+            # if sampleLikert is starting this frame...
+            if sampleLikert.status == NOT_STARTED and answerMode == "likert":
+                # keep track of start time/frame for later
+                sampleLikert.frameNStart = frameN  # exact frame index
+                sampleLikert.tStart = t  # local t and not account for scr refresh
+                sampleLikert.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleLikert, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                sampleLikert.status = STARTED
+                sampleLikert.setAutoDraw(True)
+            
+            # if sampleLikert is active this frame...
+            if sampleLikert.status == STARTED:
+                # update params
+                pass
+            
+            # *sampleLikertInstruction* updates
+            
+            # if sampleLikertInstruction is starting this frame...
+            if sampleLikertInstruction.status == NOT_STARTED and answerMode == "likert":
+                # keep track of start time/frame for later
+                sampleLikertInstruction.frameNStart = frameN  # exact frame index
+                sampleLikertInstruction.tStart = t  # local t and not account for scr refresh
+                sampleLikertInstruction.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleLikertInstruction, 'tStartRefresh')  # time at next scr refresh
+                # add timestamp to datafile
+                thisExp.timestampOnFlip(win, 'sampleLikertInstruction.started')
+                # update status
+                sampleLikertInstruction.status = STARTED
+                sampleLikertInstruction.setAutoDraw(True)
+            
+            # if sampleLikertInstruction is active this frame...
+            if sampleLikertInstruction.status == STARTED:
                 # update params
                 pass
             # *sampleQuestionMouse* updates
@@ -2253,13 +2371,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         SampleQuestions.tStop = globalClock.getTime(format='float')
         SampleQuestions.tStopRefresh = tThisFlipGlobal
         thisExp.addData('SampleQuestions.stopped', SampleQuestions.tStop)
+        sampleQuestionsTrials.addData('sampleLikert.response', sampleLikert.getRating())
         # store data for sampleQuestionsTrials (TrialHandler)
         x, y = sampleQuestionMouse.getPos()
         buttons = sampleQuestionMouse.getPressed()
         if sum(buttons):
             # check if the mouse was inside our 'clickable' objects
             gotValidClick = False
-            clickableList = environmenttools.getFromNames([sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD], namespace=locals())
+            clickableList = environmenttools.getFromNames([sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE], namespace=locals())
             for obj in clickableList:
                 # is this object clicked on?
                 if obj.contains(sampleQuestionMouse):
@@ -2275,19 +2394,18 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if len(sampleQuestionMouse.clicked_name):
             sampleQuestionsTrials.addData('sampleQuestionMouse.clicked_name', sampleQuestionMouse.clicked_name[0])
         # Run 'End Routine' code from recordSampleQuestion
-        if selectedAnswer is None:
-            participant_answer = "No answer"
+        if answerMode == 'likert':
+            participant_answer = sampleLikert.getRating()
+            correct_answer = ''
+            is_correct = ''
         else:
-            participant_answer = selectedAnswer
-        
-        thisExp.addData("participant_answer", participant_answer)
-        thisExp.addData("correct_answer", correct)
-        thisExp.addData(
-            "is_correct",
-            int(participant_answer == correct)
-            if participant_answer != "No answer"
-            else 0
-        )
+            participant_answer = ','.join(sorted(selectedAnswers)) if selectedAnswers else 'No answer'
+            correct_answer = str(correct)
+            is_correct = int(set(selectedAnswers) == set(correct_answer.split(','))) if selectedAnswers else 0
+        thisExp.addData('sample_answer_mode', answerMode)
+        thisExp.addData('participant_answer', participant_answer)
+        thisExp.addData('correct_answer', correct_answer)
+        thisExp.addData('is_correct', is_correct)
         # the Routine "SampleQuestions" was not non-slip safe, so reset the non-slip timer
         routineTimer.reset()
         # mark thisSampleQuestionsTrial as finished

@@ -1,12 +1,12 @@
-﻿#!/usr/bin/env python
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 08, 2026, at 16:46
+    on December 10, 2026, at 15:19
 If you publish work using this script the most relevant publication is:
 
-    Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
-        PsychoPy2: Experiments in behavior made easy Behav Res 51: 195. 
+    Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019)
+        PsychoPy2: Experiments in behavior made easy Behav Res 51: 195.
         https://doi.org/10.3758/s13428-018-01193-y
 
 """
@@ -20,7 +20,7 @@ prefs.hardware['audioLib'] = 'ptb'
 from psychopy import sound, gui, visual, core, data, event, logging, clock, colors, layout, hardware
 from psychopy.tools import environmenttools
 from psychopy.constants import (
-    NOT_STARTED, STARTED, PLAYING, PAUSED, STOPPED, STOPPING, FINISHED, PRESSED, 
+    NOT_STARTED, STARTED, PLAYING, PAUSED, STOPPED, STOPPING, FINISHED, PRESSED,
     RELEASED, FOREVER, priority
 )
 
@@ -56,8 +56,8 @@ expInfo = {
 
 # --- Define some variables which will change depending on pilot mode ---
 '''
-To run in pilot mode, either use the run/pilot toggle in Builder, Coder and Runner, 
-or run the experiment with `--pilot` as an argument. To change what pilot 
+To run in pilot mode, either use the run/pilot toggle in Builder, Coder and Runner,
+or run the experiment with `--pilot` as an argument. To change what pilot
 #mode does, check out the 'Pilot mode' tab in preferences.
 '''
 # work out from system args whether we are running in pilot mode
@@ -83,7 +83,7 @@ def showExpInfoDlg(expInfo):
     ==========
     expInfo : dict
         Information about this experiment.
-    
+
     Returns
     ==========
     dict
@@ -102,24 +102,24 @@ def showExpInfoDlg(expInfo):
 def setupData(expInfo, dataDir=None):
     """
     Make an ExperimentHandler to handle trials and saving.
-    
+
     Parameters
     ==========
     expInfo : dict
         Information about this experiment, created by the `setupExpInfo` function.
     dataDir : Path, str or None
-        Folder to save the data to, leave as None to create a folder in the current directory.    
+        Folder to save the data to, leave as None to create a folder in the current directory.
     Returns
     ==========
     psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     """
     # remove dialog-specific syntax from expInfo
     for key, val in expInfo.copy().items():
         newKey, _ = data.utils.parsePipeSyntax(key)
         expInfo[newKey] = expInfo.pop(key)
-    
+
     # data file name stem = absolute path + name; later add .psyexp, .csv, .log, etc
     if dataDir is None:
         dataDir = _thisDir
@@ -128,7 +128,7 @@ def setupData(expInfo, dataDir=None):
     if os.path.isabs(filename):
         dataDir = os.path.commonprefix([dataDir, filename])
         filename = os.path.relpath(filename, dataDir)
-    
+
     # an ExperimentHandler isn't essential but helps with data saving
     thisExp = data.ExperimentHandler(
         name=expName, version=expVersion,
@@ -146,12 +146,12 @@ def setupData(expInfo, dataDir=None):
 def setupLogging(filename):
     """
     Setup a log file and tell it what level to log at.
-    
+
     Parameters
     ==========
     filename : str or pathlib.Path
         Filename to save log file and data files as, doesn't need an extension.
-    
+
     Returns
     ==========
     psychopy.logging.LogFile
@@ -169,14 +169,14 @@ def setupLogging(filename):
 def setupWindow(expInfo=None, win=None):
     """
     Setup the Window
-    
+
     Parameters
     ==========
     expInfo : dict
         Information about this experiment, created by the `setupExpInfo` function.
     win : psychopy.visual.Window
         Window to setup - leave as None to create a new window.
-    
+
     Returns
     ==========
     psychopy.visual.Window
@@ -184,7 +184,7 @@ def setupWindow(expInfo=None, win=None):
     """
     if PILOTING:
         logging.debug('Fullscreen settings ignored as running in pilot mode.')
-    
+
     if win is None:
         # if not given a window to setup, make one
         win = visual.Window(
@@ -216,21 +216,21 @@ def setupWindow(expInfo=None, win=None):
         # always show the mouse in piloting mode
         if prefs.piloting['forceMouseVisible']:
             win.mouseVisible = True
-    
+
     return win
 
 
 def setupDevices(expInfo, thisExp, win):
     """
-    Setup whatever devices are available (mouse, keyboard, speaker, eyetracker, etc.) and add them to 
+    Setup whatever devices are available (mouse, keyboard, speaker, eyetracker, etc.) and add them to
     the device manager (deviceManager)
-    
+
     Parameters
     ==========
     expInfo : dict
         Information about this experiment, created by the `setupExpInfo` function.
     thisExp : psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     win : psychopy.visual.Window
         Window in which to run this experiment.
@@ -242,10 +242,10 @@ def setupDevices(expInfo, thisExp, win):
     # --- Setup input devices ---
     ioConfig = {}
     ioSession = ioServer = eyetracker = None
-    
+
     # store ioServer object in the device manager
     deviceManager.ioServer = ioServer
-    
+
     # create a default keyboard (e.g. to check for escape)
     if deviceManager.getDevice('defaultKeyboard') is None:
         deviceManager.addDevice(
@@ -263,11 +263,11 @@ def setupDevices(expInfo, thisExp, win):
 def pauseExperiment(thisExp, win=None, timers=[], currentRoutine=None):
     """
     Pause this experiment, preventing the flow from advancing to the next routine until resumed.
-    
+
     Parameters
     ==========
     thisExp : psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     win : psychopy.visual.Window
         Window for this experiment.
@@ -279,7 +279,7 @@ def pauseExperiment(thisExp, win=None, timers=[], currentRoutine=None):
     # if we are not paused, do nothing
     if thisExp.status != PAUSED:
         return
-    
+
     # start a timer to figure out how long we're paused for
     pauseTimer = core.Clock()
     # pause any playback components
@@ -317,13 +317,13 @@ def pauseExperiment(thisExp, win=None, timers=[], currentRoutine=None):
 def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     """
     Run the experiment flow.
-    
+
     Parameters
     ==========
     expInfo : dict
         Information about this experiment, created by the `setupExpInfo` function.
     thisExp : psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     psychopy.visual.Window
         Window in which to run this experiment.
@@ -358,9 +358,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         frameDur = 1.0 / round(expInfo['frameRate'])
     else:
         frameDur = 1.0 / 60.0  # could not measure, so guess
-    
+
     # Start Code - component code to be run after the window creation
-    
+
     # --- Initialize components for Routine "instructions" ---
     instruction_header = visual.TextBox2(
          win, text='INSTRUCTIONS', placeholder='Type here...', font='Arial',
@@ -395,11 +395,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          depth=-2, autoLog=True,
     )
     instruct_resp = keyboard.Keyboard(deviceName='instruct_resp')
-    nextButton_instructions = visual.ButtonStim(win, 
+    nextButton_instructions = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -412,7 +412,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         depth=-4
     )
     nextButton_instructions.buttonClock = core.Clock()
-    
+
     # --- Initialize components for Routine "sampleVideo" ---
     samplevideo = visual.MovieStim(
         win, name='samplevideo',
@@ -422,11 +422,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, anchor='center',opacity=None, contrast=1.0,
         depth=0
     )
-    nextbuttonSample = visual.ButtonStim(win, 
+    nextbuttonSample = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -439,13 +439,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         depth=-1
     )
     nextbuttonSample.buttonClock = core.Clock()
-    
+
     # --- Initialize components for Routine "SampleQuestions" ---
-    nextSampleQuestion = visual.ButtonStim(win, 
+    nextSampleQuestion = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -460,8 +460,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextSampleQuestion.buttonClock = core.Clock()
     samplequestionA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(0.6, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.05,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -476,20 +476,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxA = visual.Rect(
         win=win, name='sampleBoxA',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, 0.1), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     samplequestionchoiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.1), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -499,20 +499,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxB = visual.Rect(
         win=win, name='sampleBoxB',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.05), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-7.0, interpolate=True)
     samplequestionchoiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.05), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -522,20 +522,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxC = visual.Rect(
         win=win, name='sampleBoxC',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.2), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     samplequestionchoiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.20), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -545,20 +545,20 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     sampleBoxD = visual.Rect(
         win=win, name='sampleBoxD',
-        width=(1, 0.12)[0], height=(1, 0.12)[1],
-        ori=0.0, pos=(0, -0.35), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     samplequestionchoiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.35), draggable=False,      letterHeight=0.05,
-         size=(0.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
          lineSpacing=1.0, speechPoint=None,
-         padding=0.0, alignment='center',
+         padding=0.0, alignment='left',
          anchor='center', overflow='visible',
          fillColor=None, borderColor=None,
          flipHoriz=False, flipVert=False, languageStyle='LTR',
@@ -566,10 +566,56 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='samplequestionchoiceD',
          depth=-12, autoLog=True,
     )
+    sampleBoxE = visual.Rect(
+        win=win, name='sampleBoxE',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
+        lineWidth=1.0,
+        colorSpace='rgb', lineColor='white', fillColor='white',
+        opacity=None, depth=-13.0, interpolate=True)
+    samplequestionchoiceE = visual.TextBox2(
+         win, text='', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='left',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='samplequestionchoiceE',
+         depth=-14, autoLog=True,
+    )
+    sampleLikert = visual.Slider(win=win, name='sampleLikert',
+        startValue=4, size=(1.7, 0.1), pos=(0, 0.08), units=win.units,
+        labels=('Strongly  disagree', 'Disagree', 'Somewhat  disagree', 'Neither  agree nor disagree', 'Somewhat  agree', 'Agree', 'Strongly  agree'), ticks=(1, 2, 3, 4, 5, 6, 7), granularity=1.0,
+        style='rating', styleTweaks=(), opacity=None,
+        labelColor="'#000000'", markerColor=[0.6549, 0.6549, 0.6549], lineColor='White', colorSpace='rgb',
+        font='Arial', labelHeight=0.065,
+        flip=False, ori=0.0, depth=-15, readOnly=False)
+    sampleLikertInstruction = visual.TextBox2(
+         win, text='Click on the indicator first.', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.65), draggable=False,      letterHeight=0.045,
+         size=(1.2, 0.5), borderWidth=2.0,
+         color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+         opacity=None,
+         bold=True, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='center',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='sampleLikertInstruction',
+         depth=-16, autoLog=True,
+    )
     sampleQuestionMouse = event.Mouse(win=win)
     x, y = [None, None]
     sampleQuestionMouse.mouseClock = core.Clock()
-    
+
     # --- Initialize components for Routine "intstructionforRealVideo" ---
     rv_text = visual.TextBox2(
          win, text='You will now watch a 15 minutes educational video.\n\nPlease click on "Next>>" button to start.', placeholder='Type here...', font='Arial',
@@ -587,11 +633,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='rv_text',
          depth=0, autoLog=True,
     )
-    next_rv = visual.ButtonStim(win, 
+    next_rv = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -604,7 +650,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         depth=-1
     )
     next_rv.buttonClock = core.Clock()
-    
+
     # --- Initialize components for Routine "videoAssignment" ---
     # Run 'Begin Experiment' code from progress_videoAssignment
     progressStep = 0
@@ -616,7 +662,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # Run 'Begin Experiment' code from code_10
     import csv
     import random
-    
+
     # SETTINGS
     video_files = [
         "[Original]MultiExecutableSoftwareSystem.mp4",
@@ -626,79 +672,79 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         "[Original]BCI.mp4",
         "[Animated]BCI.mp4"
     ]
-    
+
     MAX_PER_VIDEO = 6
-    
+
     # File used to keep track of assignments
     assignment_file = os.path.join(
         _thisDir,
         "video_assignment.csv"
     )
-    
+
     # CREATE ASSIGNMENT FILE IF IT DOES NOT EXIST
-    
+
     if not os.path.exists(assignment_file):
-    
+
         with open(assignment_file, "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerow(["participant", "video"])
-    
-    
+
+
     # READ PREVIOUS ASSIGNMENTS
-    
+
     video_counts = {video: 0 for video in video_files}
-    
+
     with open(assignment_file, "r", newline="") as f:
-    
+
         reader = csv.DictReader(f)
-    
+
         for row in reader:
-    
+
             video = row["video"]
-    
+
             if video in video_counts:
                 video_counts[video] += 1
-    
-    
+
+
     # FIND VIDEOS THAT STILL HAVE SPACE
     available_videos = [
         video
         for video in video_files
         if video_counts[video] < MAX_PER_VIDEO
     ]
-    
-    
+
+
     # RANDOMLY SELECT ONE AVAILABLE VIDEO
     if len(available_videos) == 0:
-    
+
         raise Exception(
             "All videos have already been assigned "
             "to 6 participants each."
         )
-    
+
     selected_video = random.choice(available_videos)
-    
-    
+
+
     # SAVE THE ASSIGNMENT
     participant_id = expInfo["participant"]
-    
+
     with open(assignment_file, "a", newline="") as f:
-    
+
         writer = csv.writer(f)
-    
+
         writer.writerow([
             participant_id,
             selected_video
         ])
-    
-    
-    
+
+
+
     # VARIABLE USED BY MOVIE COMPONENT
     video_to_play = os.path.join(_thisDir, "AllVideos", selected_video)
     thisExp.addData("assigned_video", selected_video)
-    
+
     # SELECT WHICH QUIZ TO RUN
-    
+
     if selected_video in [
         "[Original]MultiExecutableSoftwareSystem.mp4",
         "[Animated]MultiExecutableSoftwareSystem.mp4"
@@ -706,7 +752,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         quizA_reps = 1
         quizB_reps = 0
         quizC_reps = 0
-    
+
     elif selected_video in [
         "[Original]VirtualReality2.mp4",
         "[Animated]VirtualReality2.mp4"
@@ -714,7 +760,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         quizA_reps = 0
         quizB_reps = 1
         quizC_reps = 0
-    
+
     elif selected_video in [
         "[Original]BCI.mp4",
         "[Animated]BCI.mp4"
@@ -722,7 +768,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         quizA_reps = 0
         quizB_reps = 0
         quizC_reps = 1
-    
+
     # --- Initialize components for Routine "video" ---
     movie = visual.MovieStim(
         win, name='movie',
@@ -732,11 +778,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         ori=0.0, anchor='center',opacity=None, contrast=1.0,
         depth=-1
     )
-    nextVideo = visual.ButtonStim(win, 
+    nextVideo = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -765,13 +811,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='rq_text_2',
          depth=-3, autoLog=True,
     )
-    
+
     # --- Initialize components for Routine "QuizA" ---
-    nextQuizA = visual.ButtonStim(win, 
+    nextQuizA = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.85),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -786,7 +832,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizA.buttonClock = core.Clock()
     questionAText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.45), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.06,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -802,15 +848,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA = visual.Rect(
         win=win, name='boxA',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, 0.145), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.145), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -825,7 +871,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB = visual.Rect(
         win=win, name='boxB',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
         ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
@@ -833,7 +879,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     choiceB = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -848,15 +894,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC = visual.Rect(
         win=win, name='boxC',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.215), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.215), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -871,15 +917,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD = visual.Rect(
         win=win, name='boxD',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.395), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.395), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -894,15 +940,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_A = visual.Rect(
         win=win, name='boxE_A',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.575), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_A = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.575), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -918,13 +964,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     mouse_2 = event.Mouse(win=win)
     x, y = [None, None]
     mouse_2.mouseClock = core.Clock()
-    
+
     # --- Initialize components for Routine "QuizB" ---
-    nextQuizB = visual.ButtonStim(win, 
+    nextQuizB = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.85),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -939,7 +985,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizB.buttonClock = core.Clock()
     questionBText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.45), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.06,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -955,15 +1001,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_2 = visual.Rect(
         win=win, name='boxA_2',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, 0.145), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.145), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -978,7 +1024,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_2 = visual.Rect(
         win=win, name='boxB_2',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
         ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
@@ -986,7 +1032,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     choiceB_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1001,15 +1047,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_2 = visual.Rect(
         win=win, name='boxC_2',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.215), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.215), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1024,15 +1070,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_2 = visual.Rect(
         win=win, name='boxD_2',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.395), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_2 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.395), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1047,15 +1093,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_B = visual.Rect(
         win=win, name='boxE_B',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.575), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_B = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.575), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1071,13 +1117,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     mouse_3 = event.Mouse(win=win)
     x, y = [None, None]
     mouse_3.mouseClock = core.Clock()
-    
+
     # --- Initialize components for Routine "QuizC" ---
-    nextQuizC = visual.ButtonStim(win, 
+    nextQuizC = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.85),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -1092,7 +1138,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextQuizC.buttonClock = core.Clock()
     questionCText = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.45), draggable=False,      letterHeight=0.05,
+         ori=0.0, pos=(0, 0.415), draggable=False,      letterHeight=0.06,
          size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
@@ -1108,15 +1154,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxA_3 = visual.Rect(
         win=win, name='boxA_3',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, 0.145), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, 0.135), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-5.0, interpolate=True)
     choiceA_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.145), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.135), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1131,7 +1177,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxB_3 = visual.Rect(
         win=win, name='boxB_3',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
         ori=0.0, pos=(0, -0.035), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
@@ -1139,7 +1185,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     choiceB_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
          ori=0.0, pos=(0, -0.035), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1154,15 +1200,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxC_3 = visual.Rect(
         win=win, name='boxC_3',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.215), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.205), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-9.0, interpolate=True)
     choiceC_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.215), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.205), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1177,15 +1223,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxD_3 = visual.Rect(
         win=win, name='boxD_3',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.395), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.375), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-11.0, interpolate=True)
     choiceD_3 = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.395), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.375), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1200,15 +1246,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     )
     boxE_C = visual.Rect(
         win=win, name='boxE_C',
-        width=(1.1, 0.15)[0], height=(1.1, 0.15)[1],
-        ori=0.0, pos=(0, -0.575), draggable=False, anchor='center',
+        width=(1.1, 0.14)[0], height=(1.1, 0.14)[1],
+        ori=0.0, pos=(0, -0.545), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
         opacity=None, depth=-13.0, interpolate=True)
     choiceE_C = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, -0.575), draggable=False,      letterHeight=0.05,
-         size=(1.04, 0.15), borderWidth=2.0,
+         ori=0.0, pos=(0, -0.545), draggable=False,      letterHeight=0.05,
+         size=(1.04, 0.14), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -1224,7 +1270,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     mouse_4 = event.Mouse(win=win)
     x, y = [None, None]
     mouse_4.mouseClock = core.Clock()
-    
+
     # --- Initialize components for Routine "instructionLikert" ---
     lr_text = visual.TextBox2(
          win, text='You will now answer a few questions about your experience.\n\nPlease click on "Next>>" button to start.', placeholder='Type here...', font='Arial',
@@ -1242,11 +1288,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='lr_text',
          depth=0, autoLog=True,
     )
-    next_lr = visual.ButtonStim(win, 
+    next_lr = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -1259,13 +1305,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         depth=-1
     )
     next_lr.buttonClock = core.Clock()
-    
+
     # --- Initialize components for Routine "likert" ---
     likertText = visual.TextStim(win=win, name='likertText',
         text='',
         font='Arial',
-        pos=(0, 0.5), draggable=False, height=0.1, wrapWidth=1.5, ori=0.0, 
-        color="'#000000'", colorSpace='rgb', opacity=None, 
+        pos=(0, 0.5), draggable=False, height=0.1, wrapWidth=1.5, ori=0.0,
+        color="'#000000'", colorSpace='rgb', opacity=None,
         languageStyle='LTR',
         depth=-1.0);
     likert_slider = visual.Slider(win=win, name='likert_slider',
@@ -1275,11 +1321,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         labelColor="'#000000'", markerColor=[0.6549, 0.6549, 0.6549], lineColor='White', colorSpace='rgb',
         font='Arial', labelHeight=0.065,
         flip=False, ori=0.0, depth=-2, readOnly=False)
-    nextButton = visual.ButtonStim(win, 
+    nextButton = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -1295,7 +1341,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # Run 'Begin Experiment' code from code_7
     # Ctrl + Q to quit
     keys = event.getKeys(modifiers=True)
-    
+
     for key, modifiers in keys:
         if key.lower() == 'q' and modifiers.get('ctrl', False):
             core.quit()
@@ -1315,13 +1361,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='instruction_slider',
          depth=-5, autoLog=True,
     )
-    
+
     # --- Initialize components for Routine "demographicQuiz" ---
-    nextDemo = visual.ButtonStim(win, 
+    nextDemo = visual.ButtonStim(win,
         text='Next >>', font='Arial',
         pos=(0.8, -0.75),
         letterHeight=0.05,
-        size=(0.18, 0.15), 
+        size=(0.18, 0.15),
         ori=0.0
         ,borderWidth=0.0,
         fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
@@ -1445,7 +1491,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     mouse_5 = event.Mouse(win=win)
     x, y = [None, None]
     mouse_5.mouseClock = core.Clock()
-    
+
     # --- Initialize components for Routine "end" ---
     ending_text = visual.TextBox2(
          win, text='Thank you for participating in this study!\n\nYour responses have been recorded successfully.', placeholder='Type here...', font='Arial',
@@ -1463,9 +1509,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
          name='ending_text',
          depth=-1, autoLog=True,
     )
-    
+
     # create some handy timers
-    
+
     # global clock to track the time since experiment started
     if globalClock is None:
         # create a clock if not given one
@@ -1491,7 +1537,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     expInfo['expStart'] = data.getDateStr(
         format='%Y-%m-%d %Hh%M.%S.%f %z', fractionalSecondDigits=6
     )
-    
+
     # --- Prepare to start Routine "instructions" ---
     # create an object to store info about Routine instructions
     instructions = data.Routine(
@@ -1533,7 +1579,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t = 0
     _timeToFirstFrame = win.getFutureFlipTime(clock="now")
     frameN = -1
-    
+
     # --- Run Routine "instructions" ---
     instructions.forceEnded = routineForceEnded = not continueRoutine
     while continueRoutine:
@@ -1543,9 +1589,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
+
         # *instruction_header* updates
-        
+
         # if instruction_header is starting this frame...
         if instruction_header.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -1556,14 +1602,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # update status
             instruction_header.status = STARTED
             instruction_header.setAutoDraw(True)
-        
+
         # if instruction_header is active this frame...
         if instruction_header.status == STARTED:
             # update params
             pass
-        
+
         # *instruction_text* updates
-        
+
         # if instruction_text is starting this frame...
         if instruction_text.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -1574,14 +1620,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # update status
             instruction_text.status = STARTED
             instruction_text.setAutoDraw(True)
-        
+
         # if instruction_text is active this frame...
         if instruction_text.status == STARTED:
             # update params
             pass
-        
+
         # *instruct_resp* updates
-        
+
         # if instruct_resp is starting this frame...
         if instruct_resp.status == NOT_STARTED and t >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -1604,7 +1650,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # a response ends the routine
                 continueRoutine = False
         # *nextButton_instructions* updates
-        
+
         # if nextButton_instructions is starting this frame...
         if nextButton_instructions.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
             # keep track of start time/frame for later
@@ -1616,7 +1662,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             nextButton_instructions.status = STARTED
             win.callOnFlip(nextButton_instructions.buttonClock.reset)
             nextButton_instructions.setAutoDraw(True)
-        
+
         # if nextButton_instructions is active this frame...
         if nextButton_instructions.status == STARTED:
             # update params
@@ -1641,7 +1687,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from code
         # Ctrl + Q to quit
         keys = event.getKeys(modifiers=True)
-        
+
         for key, modifiers in keys:
             if key.lower() == 'q' and modifiers.get('ctrl', False):
                 core.quit()
@@ -1651,14 +1697,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # pause experiment here if requested
         if thisExp.status == PAUSED:
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[routineTimer, globalClock],
                 currentRoutine=instructions,
             )
             # skip the frame we paused on
             continue
-        
+
         # check if all components have finished
         if not continueRoutine:  # a component has requested a forced-end of Routine
             instructions.forceEnded = routineForceEnded = True
@@ -1668,11 +1714,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                 continueRoutine = True
                 break  # at least one component has not yet finished
-        
+
         # refresh the screen
         if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
             win.flip()
-    
+
     # --- Ending Routine "instructions" ---
     for thisComponent in instructions.components:
         if hasattr(thisComponent, "setAutoDraw"):
@@ -1691,7 +1737,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     thisExp.nextEntry()
     # the Routine "instructions" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
-    
+
     # --- Prepare to start Routine "sampleVideo" ---
     # create an object to store info about Routine sampleVideo
     sampleVideo = data.Routine(
@@ -1727,7 +1773,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t = 0
     _timeToFirstFrame = win.getFutureFlipTime(clock="now")
     frameN = -1
-    
+
     # --- Run Routine "sampleVideo" ---
     sampleVideo.forceEnded = routineForceEnded = not continueRoutine
     while continueRoutine:
@@ -1737,9 +1783,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
+
         # *samplevideo* updates
-        
+
         # if samplevideo is starting this frame...
         if samplevideo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -1753,7 +1799,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             samplevideo.status = STARTED
             samplevideo.setAutoDraw(True)
             samplevideo.play()
-        
+
         # if samplevideo is stopping this frame...
         if samplevideo.status == STARTED:
             if bool(False) or samplevideo.isFinished:
@@ -1768,7 +1814,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 samplevideo.setAutoDraw(False)
                 samplevideo.stop()
         # *nextbuttonSample* updates
-        
+
         # if nextbuttonSample is starting this frame...
         if nextbuttonSample.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
             # keep track of start time/frame for later
@@ -1780,7 +1826,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             nextbuttonSample.status = STARTED
             win.callOnFlip(nextbuttonSample.buttonClock.reset)
             nextbuttonSample.setAutoDraw(True)
-        
+
         # if nextbuttonSample is active this frame...
         if nextbuttonSample.status == STARTED:
             # update params
@@ -1805,7 +1851,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from ctlQ
         # Ctrl + Q to quit
         keys = event.getKeys(modifiers=True)
-        
+
         for key, modifiers in keys:
             if key.lower() == 'q' and modifiers.get('ctrl', False):
                 core.quit()
@@ -1815,14 +1861,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # pause experiment here if requested
         if thisExp.status == PAUSED:
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[routineTimer, globalClock],
                 currentRoutine=sampleVideo,
             )
             # skip the frame we paused on
             continue
-        
+
         # check if all components have finished
         if not continueRoutine:  # a component has requested a forced-end of Routine
             sampleVideo.forceEnded = routineForceEnded = True
@@ -1832,11 +1878,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                 continueRoutine = True
                 break  # at least one component has not yet finished
-        
+
         # refresh the screen
         if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
             win.flip()
-    
+
     # --- Ending Routine "sampleVideo" ---
     for thisComponent in sampleVideo.components:
         if hasattr(thisComponent, "setAutoDraw"):
@@ -1849,16 +1895,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     thisExp.nextEntry()
     # the Routine "sampleVideo" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
-    
+
     # set up handler to look after randomisation of conditions etc
     sampleQuestionsTrials = data.TrialHandler2(
         name='sampleQuestionsTrials',
-        nReps=1.0, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=data.importConditions('samplequestions.xlsx'), 
-        seed=None, 
+        nReps=1.0,
+        method='sequential',
+        extraInfo=expInfo,
+        originPath=-1,
+        trialList=data.importConditions('samplequestions.xlsx'),
+        seed=None,
     )
     thisExp.addLoop(sampleQuestionsTrials)  # add the loop to the experiment
     thisSampleQuestionsTrial = sampleQuestionsTrials.trialList[0]  # so we can initialise stimuli with some values
@@ -1869,7 +1915,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
-    
+
     for thisSampleQuestionsTrial in sampleQuestionsTrials:
         sampleQuestionsTrials.status = STARTED
         if hasattr(thisSampleQuestionsTrial, 'status'):
@@ -1883,12 +1929,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisSampleQuestionsTrial != None:
             for paramName in thisSampleQuestionsTrial:
                 globals()[paramName] = thisSampleQuestionsTrial[paramName]
-        
+
         # --- Prepare to start Routine "SampleQuestions" ---
         # create an object to store info about Routine SampleQuestions
         SampleQuestions = data.Routine(
             name='SampleQuestions',
-            components=[nextSampleQuestion, samplequestionA, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleQuestionMouse],
+            components=[nextSampleQuestion, samplequestionA, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleBoxE, samplequestionchoiceE, sampleLikert, sampleLikertInstruction, sampleQuestionMouse],
         )
         SampleQuestions.status = NOT_STARTED
         continueRoutine = True
@@ -1899,14 +1945,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         progressBar.setSize((progressWidth, 0.025))
         progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
         # Run 'Begin Routine' code from code_sampleQuestions
-        selectedAnswer = None
+        selectedAnswers = []
         mouseWasPressed = False
-        sampleBoxA.fillColor = 'white'
-        sampleBoxB.fillColor = 'white'
-        sampleBoxC.fillColor = 'white'
-        sampleBoxD.fillColor = 'white'
+        for sampleBox in (sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE):
+            sampleBox.fillColor = 'white'
         nextSampleQuestion.fillColor = 'white'
         nextSampleQuestion.opacity = 0
+        nextLabelVisible = None
+        sampleLikertInstruction.setAutoDraw(answerMode == 'likert')
+        sampleLikert.fillColor = [0.6549, 0.6549, 0.6549]
         # reset nextSampleQuestion to account for continued clicks & clear times on/off
         nextSampleQuestion.reset()
         samplequestionA.reset()
@@ -1919,6 +1966,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         samplequestionchoiceC.setText(C)
         samplequestionchoiceD.reset()
         samplequestionchoiceD.setText(D)
+        samplequestionchoiceE.reset()
+        samplequestionchoiceE.setText(E)
+        sampleLikert.reset()
+        sampleLikertInstruction.reset()
         # setup some python lists for storing info about the sampleQuestionMouse
         sampleQuestionMouse.clicked_name = []
         gotValidClick = False  # until a click is received
@@ -1941,7 +1992,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         t = 0
         _timeToFirstFrame = win.getFutureFlipTime(clock="now")
         frameN = -1
-        
+
         # --- Run Routine "SampleQuestions" ---
         SampleQuestions.forceEnded = routineForceEnded = not continueRoutine
         while continueRoutine:
@@ -1957,61 +2008,54 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from code_sampleQuestions
             buttons = sampleQuestionMouse.getPressed()
             mouseDown = buttons[0]
-            
-            # Respond only once per mouse click
+            optionLabels = ('A', 'B', 'C', 'D', 'E')
+            sampleAnswerBoxes = (sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE)
             if mouseDown and not mouseWasPressed:
-            
-                if sampleQuestionMouse.isPressedIn(sampleBoxA):
-                    selectedAnswer = 'A'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxB):
-                    selectedAnswer = 'B'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxC):
-                    selectedAnswer = 'C'
-            
-                elif sampleQuestionMouse.isPressedIn(sampleBoxD):
-                    selectedAnswer = 'D'
-            
-                # Reset all answer colors
-                sampleBoxA.fillColor = 'white'
-                sampleBoxB.fillColor = 'white'
-                sampleBoxC.fillColor = 'white'
-                sampleBoxD.fillColor = 'white'
-            
-                # Highlight the selected answer
-                if selectedAnswer == 'A':
-                    sampleBoxA.fillColor = 'lightblue'
-                elif selectedAnswer == 'B':
-                    sampleBoxB.fillColor = 'lightblue'
-                elif selectedAnswer == 'C':
-                    sampleBoxC.fillColor = 'lightblue'
-                elif selectedAnswer == 'D':
-                    sampleBoxD.fillColor = 'lightblue'
-                    
-                # Proceed only if an answer has been selected
-                if sampleQuestionMouse.isPressedIn(nextSampleQuestion):
-                    if selectedAnswer is not None:
-                        continueRoutine = False
-            
-            
-            sampleBoxA.fillColor = 'lightblue' if selectedAnswer == 'A' or sampleBoxA.contains(sampleQuestionMouse) else 'white'
-            sampleBoxB.fillColor = 'lightblue' if selectedAnswer == 'B' or sampleBoxB.contains(sampleQuestionMouse) else 'white'
-            sampleBoxC.fillColor = 'lightblue' if selectedAnswer == 'C' or sampleBoxC.contains(sampleQuestionMouse) else 'white'
-            sampleBoxD.fillColor = 'lightblue' if selectedAnswer == 'D' or sampleBoxD.contains(sampleQuestionMouse) else 'white'
+                clickedOption = None
+                if answerMode != 'likert':
+                    for optionLabel, sampleBox in zip(optionLabels, sampleAnswerBoxes):
+                        if sampleQuestionMouse.isPressedIn(sampleBox):
+                            clickedOption = optionLabel
+                            break
+                if clickedOption is not None:
+                    if answerMode == 'multiple':
+                        if clickedOption in selectedAnswers:
+                            selectedAnswers.remove(clickedOption)
+                        else:
+                            selectedAnswers.append(clickedOption)
+                    else:
+                        selectedAnswers = [clickedOption]
+                responseReady = (sampleLikert.getRT() is not None) if answerMode == 'likert' else bool(selectedAnswers)
+                if sampleQuestionMouse.isPressedIn(nextSampleQuestion) and responseReady:
+                    continueRoutine = False
+            for optionLabel, sampleBox in zip(optionLabels, sampleAnswerBoxes):
+                if answerMode != 'likert':
+                    sampleBox.fillColor = 'lightblue' if optionLabel in selectedAnswers or sampleBox.contains(sampleQuestionMouse) else 'white'
+                else:
+                    sampleBox.fillColor = 'white'
+            if answerMode == 'likert':
+                ratingGiven = sampleLikert.getRT() is not None
+                sampleLikert.fillColor = [0.3569, 0.6941, 0.8039] if ratingGiven else [0.6549, 0.6549, 0.6549]
+                sampleLikertInstruction.setAutoDraw(not ratingGiven)
+                responseReady = ratingGiven
+            else:
+                responseReady = bool(selectedAnswers)
+            nextSampleQuestion.opacity = 1.0 if responseReady else 0.0
+            if nextLabelVisible != responseReady:
+                nextSampleQuestion.setText('Next >>' if responseReady else '')
+                nextLabelVisible = responseReady
             mouseWasPressed = mouseDown
-            nextSampleQuestion.opacity = 0 if selectedAnswer is None else 1.0
             # Run 'Each Frame' code from cq_sampleQuestions
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
-            
+
             for key, modifiers in keys:
                 if key.lower() == 'q' and modifiers.get('ctrl', False):
                     core.quit()
             # *nextSampleQuestion* updates
-            
+
             # if nextSampleQuestion is starting this frame...
-            if nextSampleQuestion.status == NOT_STARTED and selectedAnswer is not None:
+            if nextSampleQuestion.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
                 nextSampleQuestion.frameNStart = frameN  # exact frame index
                 nextSampleQuestion.tStart = t  # local t and not account for scr refresh
@@ -2021,7 +2065,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 nextSampleQuestion.status = STARTED
                 win.callOnFlip(nextSampleQuestion.buttonClock.reset)
                 nextSampleQuestion.setAutoDraw(True)
-            
+
             # if nextSampleQuestion is active this frame...
             if nextSampleQuestion.status == STARTED:
                 # update params
@@ -2040,9 +2084,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         pass
             # take note of whether nextSampleQuestion was clicked, so that next frame we know if clicks are new
             nextSampleQuestion.wasClicked = nextSampleQuestion.isClicked and nextSampleQuestion.status == STARTED
-            
+
             # *samplequestionA* updates
-            
+
             # if samplequestionA is starting this frame...
             if samplequestionA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -2055,16 +2099,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 samplequestionA.status = STARTED
                 samplequestionA.setAutoDraw(True)
-            
+
             # if samplequestionA is active this frame...
             if samplequestionA.status == STARTED:
                 # update params
                 pass
-            
+
             # *sampleBoxA* updates
-            
+
             # if sampleBoxA is starting this frame...
-            if sampleBoxA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxA.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxA.frameNStart = frameN  # exact frame index
                 sampleBoxA.tStart = t  # local t and not account for scr refresh
@@ -2073,16 +2117,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 sampleBoxA.status = STARTED
                 sampleBoxA.setAutoDraw(True)
-            
+
             # if sampleBoxA is active this frame...
             if sampleBoxA.status == STARTED:
                 # update params
                 pass
-            
+
             # *samplequestionchoiceA* updates
-            
+
             # if samplequestionchoiceA is starting this frame...
-            if samplequestionchoiceA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceA.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceA.frameNStart = frameN  # exact frame index
                 samplequestionchoiceA.tStart = t  # local t and not account for scr refresh
@@ -2091,16 +2135,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 samplequestionchoiceA.status = STARTED
                 samplequestionchoiceA.setAutoDraw(True)
-            
+
             # if samplequestionchoiceA is active this frame...
             if samplequestionchoiceA.status == STARTED:
                 # update params
                 pass
-            
+
             # *sampleBoxB* updates
-            
+
             # if sampleBoxB is starting this frame...
-            if sampleBoxB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxB.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxB.frameNStart = frameN  # exact frame index
                 sampleBoxB.tStart = t  # local t and not account for scr refresh
@@ -2109,16 +2153,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 sampleBoxB.status = STARTED
                 sampleBoxB.setAutoDraw(True)
-            
+
             # if sampleBoxB is active this frame...
             if sampleBoxB.status == STARTED:
                 # update params
                 pass
-            
+
             # *samplequestionchoiceB* updates
-            
+
             # if samplequestionchoiceB is starting this frame...
-            if samplequestionchoiceB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceB.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceB.frameNStart = frameN  # exact frame index
                 samplequestionchoiceB.tStart = t  # local t and not account for scr refresh
@@ -2127,16 +2171,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 samplequestionchoiceB.status = STARTED
                 samplequestionchoiceB.setAutoDraw(True)
-            
+
             # if samplequestionchoiceB is active this frame...
             if samplequestionchoiceB.status == STARTED:
                 # update params
                 pass
-            
+
             # *sampleBoxC* updates
-            
+
             # if sampleBoxC is starting this frame...
-            if sampleBoxC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxC.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxC.frameNStart = frameN  # exact frame index
                 sampleBoxC.tStart = t  # local t and not account for scr refresh
@@ -2145,16 +2189,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 sampleBoxC.status = STARTED
                 sampleBoxC.setAutoDraw(True)
-            
+
             # if sampleBoxC is active this frame...
             if sampleBoxC.status == STARTED:
                 # update params
                 pass
-            
+
             # *samplequestionchoiceC* updates
-            
+
             # if samplequestionchoiceC is starting this frame...
-            if samplequestionchoiceC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceC.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceC.frameNStart = frameN  # exact frame index
                 samplequestionchoiceC.tStart = t  # local t and not account for scr refresh
@@ -2163,16 +2207,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 samplequestionchoiceC.status = STARTED
                 samplequestionchoiceC.setAutoDraw(True)
-            
+
             # if samplequestionchoiceC is active this frame...
             if samplequestionchoiceC.status == STARTED:
                 # update params
                 pass
-            
+
             # *sampleBoxD* updates
-            
+
             # if sampleBoxD is starting this frame...
-            if sampleBoxD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if sampleBoxD.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 sampleBoxD.frameNStart = frameN  # exact frame index
                 sampleBoxD.tStart = t  # local t and not account for scr refresh
@@ -2181,16 +2225,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 sampleBoxD.status = STARTED
                 sampleBoxD.setAutoDraw(True)
-            
+
             # if sampleBoxD is active this frame...
             if sampleBoxD.status == STARTED:
                 # update params
                 pass
-            
+
             # *samplequestionchoiceD* updates
-            
+
             # if samplequestionchoiceD is starting this frame...
-            if samplequestionchoiceD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            if samplequestionchoiceD.status == NOT_STARTED and answerMode != "likert":
                 # keep track of start time/frame for later
                 samplequestionchoiceD.frameNStart = frameN  # exact frame index
                 samplequestionchoiceD.tStart = t  # local t and not account for scr refresh
@@ -2199,13 +2243,87 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 samplequestionchoiceD.status = STARTED
                 samplequestionchoiceD.setAutoDraw(True)
-            
+
             # if samplequestionchoiceD is active this frame...
             if samplequestionchoiceD.status == STARTED:
                 # update params
                 pass
+
+            # *sampleBoxE* updates
+
+            # if sampleBoxE is starting this frame...
+            if sampleBoxE.status == NOT_STARTED and answerMode != "likert":
+                # keep track of start time/frame for later
+                sampleBoxE.frameNStart = frameN  # exact frame index
+                sampleBoxE.tStart = t  # local t and not account for scr refresh
+                sampleBoxE.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleBoxE, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                sampleBoxE.status = STARTED
+                sampleBoxE.setAutoDraw(True)
+
+            # if sampleBoxE is active this frame...
+            if sampleBoxE.status == STARTED:
+                # update params
+                pass
+
+            # *samplequestionchoiceE* updates
+
+            # if samplequestionchoiceE is starting this frame...
+            if samplequestionchoiceE.status == NOT_STARTED and answerMode != "likert":
+                # keep track of start time/frame for later
+                samplequestionchoiceE.frameNStart = frameN  # exact frame index
+                samplequestionchoiceE.tStart = t  # local t and not account for scr refresh
+                samplequestionchoiceE.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(samplequestionchoiceE, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                samplequestionchoiceE.status = STARTED
+                samplequestionchoiceE.setAutoDraw(True)
+
+            # if samplequestionchoiceE is active this frame...
+            if samplequestionchoiceE.status == STARTED:
+                # update params
+                pass
+
+            # *sampleLikert* updates
+
+            # if sampleLikert is starting this frame...
+            if sampleLikert.status == NOT_STARTED and answerMode == "likert":
+                # keep track of start time/frame for later
+                sampleLikert.frameNStart = frameN  # exact frame index
+                sampleLikert.tStart = t  # local t and not account for scr refresh
+                sampleLikert.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleLikert, 'tStartRefresh')  # time at next scr refresh
+                # update status
+                sampleLikert.status = STARTED
+                sampleLikert.setAutoDraw(True)
+
+            # if sampleLikert is active this frame...
+            if sampleLikert.status == STARTED:
+                # update params
+                pass
+
+            # *sampleLikertInstruction* updates
+
+            # if sampleLikertInstruction is starting this frame...
+            if sampleLikertInstruction.status == NOT_STARTED and answerMode == "likert":
+                # keep track of start time/frame for later
+                sampleLikertInstruction.frameNStart = frameN  # exact frame index
+                sampleLikertInstruction.tStart = t  # local t and not account for scr refresh
+                sampleLikertInstruction.tStartRefresh = tThisFlipGlobal  # on global time
+                win.timeOnFlip(sampleLikertInstruction, 'tStartRefresh')  # time at next scr refresh
+                # add timestamp to datafile
+                thisExp.timestampOnFlip(win, 'sampleLikertInstruction.started')
+                # update status
+                sampleLikertInstruction.status = STARTED
+                sampleLikertInstruction.setAutoDraw(True)
+
+            # if sampleLikertInstruction is active this frame...
+            if sampleLikertInstruction.status == STARTED:
+                # update params
+                pass
             # *sampleQuestionMouse* updates
-            
+
             # if sampleQuestionMouse is starting this frame...
             if sampleQuestionMouse.status == NOT_STARTED and t >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -2223,14 +2341,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # pause experiment here if requested
             if thisExp.status == PAUSED:
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[routineTimer, globalClock],
                     currentRoutine=SampleQuestions,
                 )
                 # skip the frame we paused on
                 continue
-            
+
             # check if all components have finished
             if not continueRoutine:  # a component has requested a forced-end of Routine
                 SampleQuestions.forceEnded = routineForceEnded = True
@@ -2240,11 +2358,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                     continueRoutine = True
                     break  # at least one component has not yet finished
-            
+
             # refresh the screen
             if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                 win.flip()
-        
+
         # --- Ending Routine "SampleQuestions" ---
         for thisComponent in SampleQuestions.components:
             if hasattr(thisComponent, "setAutoDraw"):
@@ -2253,13 +2371,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         SampleQuestions.tStop = globalClock.getTime(format='float')
         SampleQuestions.tStopRefresh = tThisFlipGlobal
         thisExp.addData('SampleQuestions.stopped', SampleQuestions.tStop)
+        sampleQuestionsTrials.addData('sampleLikert.response', sampleLikert.getRating())
         # store data for sampleQuestionsTrials (TrialHandler)
         x, y = sampleQuestionMouse.getPos()
         buttons = sampleQuestionMouse.getPressed()
         if sum(buttons):
             # check if the mouse was inside our 'clickable' objects
             gotValidClick = False
-            clickableList = environmenttools.getFromNames([sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD], namespace=locals())
+            clickableList = environmenttools.getFromNames([sampleBoxA, sampleBoxB, sampleBoxC, sampleBoxD, sampleBoxE], namespace=locals())
             for obj in clickableList:
                 # is this object clicked on?
                 if obj.contains(sampleQuestionMouse):
@@ -2275,19 +2394,18 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if len(sampleQuestionMouse.clicked_name):
             sampleQuestionsTrials.addData('sampleQuestionMouse.clicked_name', sampleQuestionMouse.clicked_name[0])
         # Run 'End Routine' code from recordSampleQuestion
-        if selectedAnswer is None:
-            participant_answer = "No answer"
+        if answerMode == 'likert':
+            participant_answer = sampleLikert.getRating()
+            correct_answer = ''
+            is_correct = ''
         else:
-            participant_answer = selectedAnswer
-        
-        thisExp.addData("participant_answer", participant_answer)
-        thisExp.addData("correct_answer", correct)
-        thisExp.addData(
-            "is_correct",
-            int(participant_answer == correct)
-            if participant_answer != "No answer"
-            else 0
-        )
+            participant_answer = ','.join(sorted(selectedAnswers)) if selectedAnswers else 'No answer'
+            correct_answer = str(correct)
+            is_correct = int(set(selectedAnswers) == set(correct_answer.split(','))) if selectedAnswers else 0
+        thisExp.addData('sample_answer_mode', answerMode)
+        thisExp.addData('participant_answer', participant_answer)
+        thisExp.addData('correct_answer', correct_answer)
+        thisExp.addData('is_correct', is_correct)
         # the Routine "SampleQuestions" was not non-slip safe, so reset the non-slip timer
         routineTimer.reset()
         # mark thisSampleQuestionsTrial as finished
@@ -2297,17 +2415,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if sampleQuestionsTrials.status == PAUSED:
             thisExp.status = PAUSED
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[globalClock],
             )
             # once done pausing, restore running status
             sampleQuestionsTrials.status = STARTED
         thisExp.nextEntry()
-        
+
     # completed 1.0 repeats of 'sampleQuestionsTrials'
     sampleQuestionsTrials.status = FINISHED
-    
+
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
@@ -2320,7 +2438,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     sampleQuestionsTrials.saveAsExcel(filename + '.xlsx', sheetName='sampleQuestionsTrials',
         stimOut=params,
         dataOut=['n','all_mean','all_std', 'all_raw'])
-    
+
     # --- Prepare to start Routine "intstructionforRealVideo" ---
     # create an object to store info about Routine intstructionforRealVideo
     intstructionforRealVideo = data.Routine(
@@ -2357,7 +2475,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t = 0
     _timeToFirstFrame = win.getFutureFlipTime(clock="now")
     frameN = -1
-    
+
     # --- Run Routine "intstructionforRealVideo" ---
     intstructionforRealVideo.forceEnded = routineForceEnded = not continueRoutine
     while continueRoutine:
@@ -2367,9 +2485,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
+
         # *rv_text* updates
-        
+
         # if rv_text is starting this frame...
         if rv_text.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -2380,13 +2498,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # update status
             rv_text.status = STARTED
             rv_text.setAutoDraw(True)
-        
+
         # if rv_text is active this frame...
         if rv_text.status == STARTED:
             # update params
             pass
         # *next_rv* updates
-        
+
         # if next_rv is starting this frame...
         if next_rv.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
             # keep track of start time/frame for later
@@ -2398,7 +2516,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             next_rv.status = STARTED
             win.callOnFlip(next_rv.buttonClock.reset)
             next_rv.setAutoDraw(True)
-        
+
         # if next_rv is active this frame...
         if next_rv.status == STARTED:
             # update params
@@ -2423,7 +2541,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from cq_rv
         # Ctrl + Q to quit
         keys = event.getKeys(modifiers=True)
-        
+
         for key, modifiers in keys:
             if key.lower() == 'q' and modifiers.get('ctrl', False):
                 core.quit()
@@ -2433,14 +2551,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # pause experiment here if requested
         if thisExp.status == PAUSED:
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[routineTimer, globalClock],
                 currentRoutine=intstructionforRealVideo,
             )
             # skip the frame we paused on
             continue
-        
+
         # check if all components have finished
         if not continueRoutine:  # a component has requested a forced-end of Routine
             intstructionforRealVideo.forceEnded = routineForceEnded = True
@@ -2450,11 +2568,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                 continueRoutine = True
                 break  # at least one component has not yet finished
-        
+
         # refresh the screen
         if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
             win.flip()
-    
+
     # --- Ending Routine "intstructionforRealVideo" ---
     for thisComponent in intstructionforRealVideo.components:
         if hasattr(thisComponent, "setAutoDraw"):
@@ -2466,16 +2584,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     thisExp.nextEntry()
     # the Routine "intstructionforRealVideo" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
-    
+
     # set up handler to look after randomisation of conditions etc
     participantVideoLoop = data.TrialHandler2(
         name='participantVideoLoop',
-        nReps=1.0, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=[None], 
-        seed=None, 
+        nReps=1.0,
+        method='sequential',
+        extraInfo=expInfo,
+        originPath=-1,
+        trialList=[None],
+        seed=None,
     )
     thisExp.addLoop(participantVideoLoop)  # add the loop to the experiment
     thisParticipantVideoLoop = participantVideoLoop.trialList[0]  # so we can initialise stimuli with some values
@@ -2486,7 +2604,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
-    
+
     for thisParticipantVideoLoop in participantVideoLoop:
         participantVideoLoop.status = STARTED
         if hasattr(thisParticipantVideoLoop, 'status'):
@@ -2500,7 +2618,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisParticipantVideoLoop != None:
             for paramName in thisParticipantVideoLoop:
                 globals()[paramName] = thisParticipantVideoLoop[paramName]
-        
+
         # --- Prepare to start Routine "videoAssignment" ---
         # create an object to store info about Routine videoAssignment
         videoAssignment = data.Routine(
@@ -2534,7 +2652,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         t = 0
         _timeToFirstFrame = win.getFutureFlipTime(clock="now")
         frameN = -1
-        
+
         # --- Run Routine "videoAssignment" ---
         videoAssignment.forceEnded = routineForceEnded = not continueRoutine
         while continueRoutine:
@@ -2550,7 +2668,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from ctrlQ
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
-            
+
             for key, modifiers in keys:
                 if key.lower() == 'q' and modifiers.get('ctrl', False):
                     core.quit()
@@ -2560,14 +2678,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # pause experiment here if requested
             if thisExp.status == PAUSED:
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[routineTimer, globalClock],
                     currentRoutine=videoAssignment,
                 )
                 # skip the frame we paused on
                 continue
-            
+
             # check if all components have finished
             if not continueRoutine:  # a component has requested a forced-end of Routine
                 videoAssignment.forceEnded = routineForceEnded = True
@@ -2577,11 +2695,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                     continueRoutine = True
                     break  # at least one component has not yet finished
-            
+
             # refresh the screen
             if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                 win.flip()
-        
+
         # --- Ending Routine "videoAssignment" ---
         for thisComponent in videoAssignment.components:
             if hasattr(thisComponent, "setAutoDraw"):
@@ -2592,7 +2710,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         thisExp.addData('videoAssignment.stopped', videoAssignment.tStop)
         # the Routine "videoAssignment" was not non-slip safe, so reset the non-slip timer
         routineTimer.reset()
-        
+
         # --- Prepare to start Routine "video" ---
         # create an object to store info about Routine video
         video = data.Routine(
@@ -2628,7 +2746,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         t = 0
         _timeToFirstFrame = win.getFutureFlipTime(clock="now")
         frameN = -1
-        
+
         # --- Run Routine "video" ---
         video.forceEnded = routineForceEnded = not continueRoutine
         while continueRoutine:
@@ -2644,13 +2762,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from code_3
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
-            
+
             for key, modifiers in keys:
                 if key.lower() == 'q' and modifiers.get('ctrl', False):
                     core.quit()
-            
+
             # *movie* updates
-            
+
             # if movie is starting this frame...
             if movie.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
                 # keep track of start time/frame for later
@@ -2662,7 +2780,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 movie.status = STARTED
                 movie.setAutoDraw(True)
                 movie.play()
-            
+
             # if movie is stopping this frame...
             if movie.status == STARTED:
                 if bool(False) or movie.isFinished:
@@ -2677,7 +2795,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if movie.isFinished:  # force-end the Routine
                 continueRoutine = False
             # *nextVideo* updates
-            
+
             # if nextVideo is starting this frame...
             if nextVideo.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
                 # keep track of start time/frame for later
@@ -2689,7 +2807,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 nextVideo.status = STARTED
                 win.callOnFlip(nextVideo.buttonClock.reset)
                 nextVideo.setAutoDraw(True)
-            
+
             # if nextVideo is active this frame...
             if nextVideo.status == STARTED:
                 # update params
@@ -2711,9 +2829,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         pass
             # take note of whether nextVideo was clicked, so that next frame we know if clicks are new
             nextVideo.wasClicked = nextVideo.isClicked and nextVideo.status == STARTED
-            
+
             # *rq_text_2* updates
-            
+
             # if rq_text_2 is starting this frame...
             if rq_text_2.status == NOT_STARTED and movie.isFinished:
                 # keep track of start time/frame for later
@@ -2724,7 +2842,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 rq_text_2.status = STARTED
                 rq_text_2.setAutoDraw(True)
-            
+
             # if rq_text_2 is active this frame...
             if rq_text_2.status == STARTED:
                 # update params
@@ -2735,14 +2853,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # pause experiment here if requested
             if thisExp.status == PAUSED:
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[routineTimer, globalClock],
                     currentRoutine=video,
                 )
                 # skip the frame we paused on
                 continue
-            
+
             # check if all components have finished
             if not continueRoutine:  # a component has requested a forced-end of Routine
                 video.forceEnded = routineForceEnded = True
@@ -2752,11 +2870,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                     continueRoutine = True
                     break  # at least one component has not yet finished
-            
+
             # refresh the screen
             if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                 win.flip()
-        
+
         # --- Ending Routine "video" ---
         for thisComponent in video.components:
             if hasattr(thisComponent, "setAutoDraw"):
@@ -2771,16 +2889,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         movie.stop()  # ensure movie has stopped at end of Routine
         # the Routine "video" was not non-slip safe, so reset the non-slip timer
         routineTimer.reset()
-        
+
         # set up handler to look after randomisation of conditions etc
         trials = data.TrialHandler2(
             name='trials',
-            nReps=quizA_reps, 
-            method='sequential', 
-            extraInfo=expInfo, 
-            originPath=-1, 
-            trialList=data.importConditions('questionA.xlsx'), 
-            seed=None, 
+            nReps=quizA_reps,
+            method='sequential',
+            extraInfo=expInfo,
+            originPath=-1,
+            trialList=data.importConditions('questionA.xlsx'),
+            seed=None,
         )
         thisExp.addLoop(trials)  # add the loop to the experiment
         thisTrial = trials.trialList[0]  # so we can initialise stimuli with some values
@@ -2791,7 +2909,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
-        
+
         for thisTrial in trials:
             trials.status = STARTED
             if hasattr(thisTrial, 'status'):
@@ -2805,7 +2923,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if thisTrial != None:
                 for paramName in thisTrial:
                     globals()[paramName] = thisTrial[paramName]
-            
+
             # --- Prepare to start Routine "QuizA" ---
             # create an object to store info about Routine QuizA
             QuizA = data.Routine(
@@ -2826,7 +2944,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 "[Animated]MultiExecutableSoftwareSystem.mp4"
             ]:
                 continueRoutine = False
-            
+
             selectedAnswers = []
             mouseWasPressed = False
             answerBoxes_A = [boxA, boxB, boxC, boxD, boxE_A]
@@ -2872,7 +2990,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             t = 0
             _timeToFirstFrame = win.getFutureFlipTime(clock="now")
             frameN = -1
-            
+
             # --- Run Routine "QuizA" ---
             QuizA.forceEnded = routineForceEnded = not continueRoutine
             while continueRoutine:
@@ -2888,7 +3006,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from code_11
                 buttons = mouse_2.getPressed()
                 mouseDown = buttons[0]
-                
+
                 if mouseDown and not mouseWasPressed:
                     for answerNumber, answerBox in enumerate(answerBoxes_A, start=1):
                         if mouse_2.isPressedIn(answerBox):
@@ -2900,10 +3018,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             else:
                                 selectedAnswers = [answerNumber]
                             break
-                
+
                     if mouse_2.isPressedIn(nextQuizA) and selectedAnswers:
                         continueRoutine = False
-                
+
                 for answerNumber, answerBox in enumerate(answerBoxes_A, start=1):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_2) else 'white'
                 mouseWasPressed = mouseDown
@@ -2911,12 +3029,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from cq
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
-                
+
                 for key, modifiers in keys:
                     if key.lower() == 'q' and modifiers.get('ctrl', False):
                         core.quit()
                 # *nextQuizA* updates
-                
+
                 # if nextQuizA is starting this frame...
                 if nextQuizA.status == NOT_STARTED and len(selectedAnswers) > 0:
                     # keep track of start time/frame for later
@@ -2928,7 +3046,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     nextQuizA.status = STARTED
                     win.callOnFlip(nextQuizA.buttonClock.reset)
                     nextQuizA.setAutoDraw(True)
-                
+
                 # if nextQuizA is active this frame...
                 if nextQuizA.status == STARTED:
                     # update params
@@ -2947,9 +3065,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             pass
                 # take note of whether nextQuizA was clicked, so that next frame we know if clicks are new
                 nextQuizA.wasClicked = nextQuizA.isClicked and nextQuizA.status == STARTED
-                
+
                 # *questionAText* updates
-                
+
                 # if questionAText is starting this frame...
                 if questionAText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -2962,14 +3080,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     questionAText.status = STARTED
                     questionAText.setAutoDraw(True)
-                
+
                 # if questionAText is active this frame...
                 if questionAText.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxA* updates
-                
+
                 # if boxA is starting this frame...
                 if boxA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -2980,14 +3098,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxA.status = STARTED
                     boxA.setAutoDraw(True)
-                
+
                 # if boxA is active this frame...
                 if boxA.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceA* updates
-                
+
                 # if choiceA is starting this frame...
                 if choiceA.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -2998,14 +3116,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceA.status = STARTED
                     choiceA.setAutoDraw(True)
-                
+
                 # if choiceA is active this frame...
                 if choiceA.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxB* updates
-                
+
                 # if boxB is starting this frame...
                 if boxB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3016,14 +3134,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxB.status = STARTED
                     boxB.setAutoDraw(True)
-                
+
                 # if boxB is active this frame...
                 if boxB.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceB* updates
-                
+
                 # if choiceB is starting this frame...
                 if choiceB.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3034,14 +3152,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceB.status = STARTED
                     choiceB.setAutoDraw(True)
-                
+
                 # if choiceB is active this frame...
                 if choiceB.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxC* updates
-                
+
                 # if boxC is starting this frame...
                 if boxC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3052,14 +3170,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxC.status = STARTED
                     boxC.setAutoDraw(True)
-                
+
                 # if boxC is active this frame...
                 if boxC.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceC* updates
-                
+
                 # if choiceC is starting this frame...
                 if choiceC.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3070,14 +3188,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceC.status = STARTED
                     choiceC.setAutoDraw(True)
-                
+
                 # if choiceC is active this frame...
                 if choiceC.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxD* updates
-                
+
                 # if boxD is starting this frame...
                 if boxD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3088,14 +3206,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxD.status = STARTED
                     boxD.setAutoDraw(True)
-                
+
                 # if boxD is active this frame...
                 if boxD.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceD* updates
-                
+
                 # if choiceD is starting this frame...
                 if choiceD.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3106,14 +3224,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceD.status = STARTED
                     choiceD.setAutoDraw(True)
-                
+
                 # if choiceD is active this frame...
                 if choiceD.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxE_A* updates
-                
+
                 # if boxE_A is starting this frame...
                 if boxE_A.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3124,14 +3242,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxE_A.status = STARTED
                     boxE_A.setAutoDraw(True)
-                
+
                 # if boxE_A is active this frame...
                 if boxE_A.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceE_A* updates
-                
+
                 # if choiceE_A is starting this frame...
                 if choiceE_A.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3142,13 +3260,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceE_A.status = STARTED
                     choiceE_A.setAutoDraw(True)
-                
+
                 # if choiceE_A is active this frame...
                 if choiceE_A.status == STARTED:
                     # update params
                     pass
                 # *mouse_2* updates
-                
+
                 # if mouse_2 is starting this frame...
                 if mouse_2.status == NOT_STARTED and t >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3166,14 +3284,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # pause experiment here if requested
                 if thisExp.status == PAUSED:
                     pauseExperiment(
-                        thisExp=thisExp, 
-                        win=win, 
-                        timers=[routineTimer, globalClock], 
+                        thisExp=thisExp,
+                        win=win,
+                        timers=[routineTimer, globalClock],
                         currentRoutine=QuizA,
                     )
                     # skip the frame we paused on
                     continue
-                
+
                 # check if all components have finished
                 if not continueRoutine:  # a component has requested a forced-end of Routine
                     QuizA.forceEnded = routineForceEnded = True
@@ -3183,11 +3301,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                         continueRoutine = True
                         break  # at least one component has not yet finished
-                
+
                 # refresh the screen
                 if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                     win.flip()
-            
+
             # --- Ending Routine "QuizA" ---
             for thisComponent in QuizA.components:
                 if hasattr(thisComponent, "setAutoDraw"):
@@ -3243,17 +3361,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if trials.status == PAUSED:
                 thisExp.status = PAUSED
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[globalClock],
                 )
                 # once done pausing, restore running status
                 trials.status = STARTED
             thisExp.nextEntry()
-            
+
         # completed quizA_reps repeats of 'trials'
         trials.status = FINISHED
-        
+
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
@@ -3266,16 +3384,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         trials.saveAsExcel(filename + '.xlsx', sheetName='trials',
             stimOut=params,
             dataOut=['n','all_mean','all_std', 'all_raw'])
-        
+
         # set up handler to look after randomisation of conditions etc
         trials_2 = data.TrialHandler2(
             name='trials_2',
-            nReps=quizB_reps, 
-            method='sequential', 
-            extraInfo=expInfo, 
-            originPath=-1, 
-            trialList=data.importConditions('questionB.xlsx'), 
-            seed=None, 
+            nReps=quizB_reps,
+            method='sequential',
+            extraInfo=expInfo,
+            originPath=-1,
+            trialList=data.importConditions('questionB.xlsx'),
+            seed=None,
         )
         thisExp.addLoop(trials_2)  # add the loop to the experiment
         thisTrial_2 = trials_2.trialList[0]  # so we can initialise stimuli with some values
@@ -3286,7 +3404,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
-        
+
         for thisTrial_2 in trials_2:
             trials_2.status = STARTED
             if hasattr(thisTrial_2, 'status'):
@@ -3300,7 +3418,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if thisTrial_2 != None:
                 for paramName in thisTrial_2:
                     globals()[paramName] = thisTrial_2[paramName]
-            
+
             # --- Prepare to start Routine "QuizB" ---
             # create an object to store info about Routine QuizB
             QuizB = data.Routine(
@@ -3321,7 +3439,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 "[Animated]VirtualReality2.mp4"
             ]:
                 continueRoutine = False
-            
+
             selectedAnswers = []
             mouseWasPressed = False
             answerBoxes_B = [boxA_2, boxB_2, boxC_2, boxD_2, boxE_B]
@@ -3367,7 +3485,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             t = 0
             _timeToFirstFrame = win.getFutureFlipTime(clock="now")
             frameN = -1
-            
+
             # --- Run Routine "QuizB" ---
             QuizB.forceEnded = routineForceEnded = not continueRoutine
             while continueRoutine:
@@ -3383,7 +3501,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from code_12
                 buttons = mouse_3.getPressed()
                 mouseDown = buttons[0]
-                
+
                 if mouseDown and not mouseWasPressed:
                     for answerNumber, answerBox in enumerate(answerBoxes_B, start=1):
                         if mouse_3.isPressedIn(answerBox):
@@ -3395,10 +3513,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             else:
                                 selectedAnswers = [answerNumber]
                             break
-                
+
                     if mouse_3.isPressedIn(nextQuizB) and selectedAnswers:
                         continueRoutine = False
-                
+
                 for answerNumber, answerBox in enumerate(answerBoxes_B, start=1):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_3) else 'white'
                 mouseWasPressed = mouseDown
@@ -3406,12 +3524,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from cq_2
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
-                
+
                 for key, modifiers in keys:
                     if key.lower() == 'q' and modifiers.get('ctrl', False):
                         core.quit()
                 # *nextQuizB* updates
-                
+
                 # if nextQuizB is starting this frame...
                 if nextQuizB.status == NOT_STARTED and len(selectedAnswers) > 0:
                     # keep track of start time/frame for later
@@ -3423,7 +3541,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     nextQuizB.status = STARTED
                     win.callOnFlip(nextQuizB.buttonClock.reset)
                     nextQuizB.setAutoDraw(True)
-                
+
                 # if nextQuizB is active this frame...
                 if nextQuizB.status == STARTED:
                     # update params
@@ -3442,9 +3560,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             pass
                 # take note of whether nextQuizB was clicked, so that next frame we know if clicks are new
                 nextQuizB.wasClicked = nextQuizB.isClicked and nextQuizB.status == STARTED
-                
+
                 # *questionBText* updates
-                
+
                 # if questionBText is starting this frame...
                 if questionBText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3455,14 +3573,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     questionBText.status = STARTED
                     questionBText.setAutoDraw(True)
-                
+
                 # if questionBText is active this frame...
                 if questionBText.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxA_2* updates
-                
+
                 # if boxA_2 is starting this frame...
                 if boxA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3473,14 +3591,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxA_2.status = STARTED
                     boxA_2.setAutoDraw(True)
-                
+
                 # if boxA_2 is active this frame...
                 if boxA_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceA_2* updates
-                
+
                 # if choiceA_2 is starting this frame...
                 if choiceA_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3491,14 +3609,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceA_2.status = STARTED
                     choiceA_2.setAutoDraw(True)
-                
+
                 # if choiceA_2 is active this frame...
                 if choiceA_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxB_2* updates
-                
+
                 # if boxB_2 is starting this frame...
                 if boxB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3509,14 +3627,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxB_2.status = STARTED
                     boxB_2.setAutoDraw(True)
-                
+
                 # if boxB_2 is active this frame...
                 if boxB_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceB_2* updates
-                
+
                 # if choiceB_2 is starting this frame...
                 if choiceB_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3527,14 +3645,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceB_2.status = STARTED
                     choiceB_2.setAutoDraw(True)
-                
+
                 # if choiceB_2 is active this frame...
                 if choiceB_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxC_2* updates
-                
+
                 # if boxC_2 is starting this frame...
                 if boxC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3545,14 +3663,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxC_2.status = STARTED
                     boxC_2.setAutoDraw(True)
-                
+
                 # if boxC_2 is active this frame...
                 if boxC_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceC_2* updates
-                
+
                 # if choiceC_2 is starting this frame...
                 if choiceC_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3563,14 +3681,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceC_2.status = STARTED
                     choiceC_2.setAutoDraw(True)
-                
+
                 # if choiceC_2 is active this frame...
                 if choiceC_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxD_2* updates
-                
+
                 # if boxD_2 is starting this frame...
                 if boxD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3581,14 +3699,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxD_2.status = STARTED
                     boxD_2.setAutoDraw(True)
-                
+
                 # if boxD_2 is active this frame...
                 if boxD_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceD_2* updates
-                
+
                 # if choiceD_2 is starting this frame...
                 if choiceD_2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3599,14 +3717,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceD_2.status = STARTED
                     choiceD_2.setAutoDraw(True)
-                
+
                 # if choiceD_2 is active this frame...
                 if choiceD_2.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxE_B* updates
-                
+
                 # if boxE_B is starting this frame...
                 if boxE_B.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3617,14 +3735,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxE_B.status = STARTED
                     boxE_B.setAutoDraw(True)
-                
+
                 # if boxE_B is active this frame...
                 if boxE_B.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceE_B* updates
-                
+
                 # if choiceE_B is starting this frame...
                 if choiceE_B.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3635,13 +3753,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceE_B.status = STARTED
                     choiceE_B.setAutoDraw(True)
-                
+
                 # if choiceE_B is active this frame...
                 if choiceE_B.status == STARTED:
                     # update params
                     pass
                 # *mouse_3* updates
-                
+
                 # if mouse_3 is starting this frame...
                 if mouse_3.status == NOT_STARTED and t >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3659,14 +3777,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # pause experiment here if requested
                 if thisExp.status == PAUSED:
                     pauseExperiment(
-                        thisExp=thisExp, 
-                        win=win, 
-                        timers=[routineTimer, globalClock], 
+                        thisExp=thisExp,
+                        win=win,
+                        timers=[routineTimer, globalClock],
                         currentRoutine=QuizB,
                     )
                     # skip the frame we paused on
                     continue
-                
+
                 # check if all components have finished
                 if not continueRoutine:  # a component has requested a forced-end of Routine
                     QuizB.forceEnded = routineForceEnded = True
@@ -3676,11 +3794,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                         continueRoutine = True
                         break  # at least one component has not yet finished
-                
+
                 # refresh the screen
                 if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                     win.flip()
-            
+
             # --- Ending Routine "QuizB" ---
             for thisComponent in QuizB.components:
                 if hasattr(thisComponent, "setAutoDraw"):
@@ -3736,17 +3854,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if trials_2.status == PAUSED:
                 thisExp.status = PAUSED
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[globalClock],
                 )
                 # once done pausing, restore running status
                 trials_2.status = STARTED
             thisExp.nextEntry()
-            
+
         # completed quizB_reps repeats of 'trials_2'
         trials_2.status = FINISHED
-        
+
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
@@ -3759,16 +3877,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         trials_2.saveAsExcel(filename + '.xlsx', sheetName='trials_2',
             stimOut=params,
             dataOut=['n','all_mean','all_std', 'all_raw'])
-        
+
         # set up handler to look after randomisation of conditions etc
         trials_3 = data.TrialHandler2(
             name='trials_3',
-            nReps=quizC_reps, 
-            method='sequential', 
-            extraInfo=expInfo, 
-            originPath=-1, 
-            trialList=data.importConditions('questionC.xlsx'), 
-            seed=None, 
+            nReps=quizC_reps,
+            method='sequential',
+            extraInfo=expInfo,
+            originPath=-1,
+            trialList=data.importConditions('questionC.xlsx'),
+            seed=None,
         )
         thisExp.addLoop(trials_3)  # add the loop to the experiment
         thisTrial_3 = trials_3.trialList[0]  # so we can initialise stimuli with some values
@@ -3779,7 +3897,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
-        
+
         for thisTrial_3 in trials_3:
             trials_3.status = STARTED
             if hasattr(thisTrial_3, 'status'):
@@ -3793,7 +3911,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if thisTrial_3 != None:
                 for paramName in thisTrial_3:
                     globals()[paramName] = thisTrial_3[paramName]
-            
+
             # --- Prepare to start Routine "QuizC" ---
             # create an object to store info about Routine QuizC
             QuizC = data.Routine(
@@ -3814,7 +3932,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 "[Animated]BCI.mp4"
             ]:
                 continueRoutine = False
-            
+
             selectedAnswers = []
             mouseWasPressed = False
             answerBoxes_C = [boxA_3, boxB_3, boxC_3, boxD_3, boxE_C]
@@ -3860,7 +3978,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             t = 0
             _timeToFirstFrame = win.getFutureFlipTime(clock="now")
             frameN = -1
-            
+
             # --- Run Routine "QuizC" ---
             QuizC.forceEnded = routineForceEnded = not continueRoutine
             while continueRoutine:
@@ -3876,7 +3994,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from code_13
                 buttons = mouse_4.getPressed()
                 mouseDown = buttons[0]
-                
+
                 if mouseDown and not mouseWasPressed:
                     for answerNumber, answerBox in enumerate(answerBoxes_C, start=1):
                         if mouse_4.isPressedIn(answerBox):
@@ -3888,10 +4006,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             else:
                                 selectedAnswers = [answerNumber]
                             break
-                
+
                     if mouse_4.isPressedIn(nextQuizC) and selectedAnswers:
                         continueRoutine = False
-                
+
                 for answerNumber, answerBox in enumerate(answerBoxes_C, start=1):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_4) else 'white'
                 mouseWasPressed = mouseDown
@@ -3899,12 +4017,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # Run 'Each Frame' code from cq_3
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
-                
+
                 for key, modifiers in keys:
                     if key.lower() == 'q' and modifiers.get('ctrl', False):
                         core.quit()
                 # *nextQuizC* updates
-                
+
                 # if nextQuizC is starting this frame...
                 if nextQuizC.status == NOT_STARTED and len(selectedAnswers) > 0:
                     # keep track of start time/frame for later
@@ -3916,7 +4034,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     nextQuizC.status = STARTED
                     win.callOnFlip(nextQuizC.buttonClock.reset)
                     nextQuizC.setAutoDraw(True)
-                
+
                 # if nextQuizC is active this frame...
                 if nextQuizC.status == STARTED:
                     # update params
@@ -3935,9 +4053,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             pass
                 # take note of whether nextQuizC was clicked, so that next frame we know if clicks are new
                 nextQuizC.wasClicked = nextQuizC.isClicked and nextQuizC.status == STARTED
-                
+
                 # *questionCText* updates
-                
+
                 # if questionCText is starting this frame...
                 if questionCText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3948,14 +4066,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     questionCText.status = STARTED
                     questionCText.setAutoDraw(True)
-                
+
                 # if questionCText is active this frame...
                 if questionCText.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxA_3* updates
-                
+
                 # if boxA_3 is starting this frame...
                 if boxA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3966,14 +4084,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxA_3.status = STARTED
                     boxA_3.setAutoDraw(True)
-                
+
                 # if boxA_3 is active this frame...
                 if boxA_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceA_3* updates
-                
+
                 # if choiceA_3 is starting this frame...
                 if choiceA_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -3984,14 +4102,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceA_3.status = STARTED
                     choiceA_3.setAutoDraw(True)
-                
+
                 # if choiceA_3 is active this frame...
                 if choiceA_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxB_3* updates
-                
+
                 # if boxB_3 is starting this frame...
                 if boxB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4002,14 +4120,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxB_3.status = STARTED
                     boxB_3.setAutoDraw(True)
-                
+
                 # if boxB_3 is active this frame...
                 if boxB_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceB_3* updates
-                
+
                 # if choiceB_3 is starting this frame...
                 if choiceB_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4020,14 +4138,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceB_3.status = STARTED
                     choiceB_3.setAutoDraw(True)
-                
+
                 # if choiceB_3 is active this frame...
                 if choiceB_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxC_3* updates
-                
+
                 # if boxC_3 is starting this frame...
                 if boxC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4038,14 +4156,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxC_3.status = STARTED
                     boxC_3.setAutoDraw(True)
-                
+
                 # if boxC_3 is active this frame...
                 if boxC_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceC_3* updates
-                
+
                 # if choiceC_3 is starting this frame...
                 if choiceC_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4056,14 +4174,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceC_3.status = STARTED
                     choiceC_3.setAutoDraw(True)
-                
+
                 # if choiceC_3 is active this frame...
                 if choiceC_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxD_3* updates
-                
+
                 # if boxD_3 is starting this frame...
                 if boxD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4074,14 +4192,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxD_3.status = STARTED
                     boxD_3.setAutoDraw(True)
-                
+
                 # if boxD_3 is active this frame...
                 if boxD_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceD_3* updates
-                
+
                 # if choiceD_3 is starting this frame...
                 if choiceD_3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4092,14 +4210,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceD_3.status = STARTED
                     choiceD_3.setAutoDraw(True)
-                
+
                 # if choiceD_3 is active this frame...
                 if choiceD_3.status == STARTED:
                     # update params
                     pass
-                
+
                 # *boxE_C* updates
-                
+
                 # if boxE_C is starting this frame...
                 if boxE_C.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4110,14 +4228,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     boxE_C.status = STARTED
                     boxE_C.setAutoDraw(True)
-                
+
                 # if boxE_C is active this frame...
                 if boxE_C.status == STARTED:
                     # update params
                     pass
-                
+
                 # *choiceE_C* updates
-                
+
                 # if choiceE_C is starting this frame...
                 if choiceE_C.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4128,13 +4246,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     # update status
                     choiceE_C.status = STARTED
                     choiceE_C.setAutoDraw(True)
-                
+
                 # if choiceE_C is active this frame...
                 if choiceE_C.status == STARTED:
                     # update params
                     pass
                 # *mouse_4* updates
-                
+
                 # if mouse_4 is starting this frame...
                 if mouse_4.status == NOT_STARTED and t >= 0.0-frameTolerance:
                     # keep track of start time/frame for later
@@ -4152,14 +4270,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # pause experiment here if requested
                 if thisExp.status == PAUSED:
                     pauseExperiment(
-                        thisExp=thisExp, 
-                        win=win, 
-                        timers=[routineTimer, globalClock], 
+                        thisExp=thisExp,
+                        win=win,
+                        timers=[routineTimer, globalClock],
                         currentRoutine=QuizC,
                     )
                     # skip the frame we paused on
                     continue
-                
+
                 # check if all components have finished
                 if not continueRoutine:  # a component has requested a forced-end of Routine
                     QuizC.forceEnded = routineForceEnded = True
@@ -4169,11 +4287,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                         continueRoutine = True
                         break  # at least one component has not yet finished
-                
+
                 # refresh the screen
                 if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                     win.flip()
-            
+
             # --- Ending Routine "QuizC" ---
             for thisComponent in QuizC.components:
                 if hasattr(thisComponent, "setAutoDraw"):
@@ -4229,17 +4347,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if trials_3.status == PAUSED:
                 thisExp.status = PAUSED
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[globalClock],
                 )
                 # once done pausing, restore running status
                 trials_3.status = STARTED
             thisExp.nextEntry()
-            
+
         # completed quizC_reps repeats of 'trials_3'
         trials_3.status = FINISHED
-        
+
         if thisSession is not None:
             # if running in a Session with a Liaison client, send data up to now
             thisSession.sendExperimentData()
@@ -4259,17 +4377,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if participantVideoLoop.status == PAUSED:
             thisExp.status = PAUSED
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[globalClock],
             )
             # once done pausing, restore running status
             participantVideoLoop.status = STARTED
         thisExp.nextEntry()
-        
+
     # completed 1.0 repeats of 'participantVideoLoop'
     participantVideoLoop.status = FINISHED
-    
+
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
@@ -4282,7 +4400,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     participantVideoLoop.saveAsExcel(filename + '.xlsx', sheetName='participantVideoLoop',
         stimOut=params,
         dataOut=['n','all_mean','all_std', 'all_raw'])
-    
+
     # --- Prepare to start Routine "instructionLikert" ---
     # create an object to store info about Routine instructionLikert
     instructionLikert = data.Routine(
@@ -4319,7 +4437,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t = 0
     _timeToFirstFrame = win.getFutureFlipTime(clock="now")
     frameN = -1
-    
+
     # --- Run Routine "instructionLikert" ---
     instructionLikert.forceEnded = routineForceEnded = not continueRoutine
     while continueRoutine:
@@ -4329,9 +4447,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
+
         # *lr_text* updates
-        
+
         # if lr_text is starting this frame...
         if lr_text.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -4342,13 +4460,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # update status
             lr_text.status = STARTED
             lr_text.setAutoDraw(True)
-        
+
         # if lr_text is active this frame...
         if lr_text.status == STARTED:
             # update params
             pass
         # *next_lr* updates
-        
+
         # if next_lr is starting this frame...
         if next_lr.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
             # keep track of start time/frame for later
@@ -4360,7 +4478,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             next_lr.status = STARTED
             win.callOnFlip(next_lr.buttonClock.reset)
             next_lr.setAutoDraw(True)
-        
+
         # if next_lr is active this frame...
         if next_lr.status == STARTED:
             # update params
@@ -4385,7 +4503,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from cq_lr
         # Ctrl + Q to quit
         keys = event.getKeys(modifiers=True)
-        
+
         for key, modifiers in keys:
             if key.lower() == 'q' and modifiers.get('ctrl', False):
                 core.quit()
@@ -4395,14 +4513,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # pause experiment here if requested
         if thisExp.status == PAUSED:
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[routineTimer, globalClock],
                 currentRoutine=instructionLikert,
             )
             # skip the frame we paused on
             continue
-        
+
         # check if all components have finished
         if not continueRoutine:  # a component has requested a forced-end of Routine
             instructionLikert.forceEnded = routineForceEnded = True
@@ -4412,11 +4530,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                 continueRoutine = True
                 break  # at least one component has not yet finished
-        
+
         # refresh the screen
         if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
             win.flip()
-    
+
     # --- Ending Routine "instructionLikert" ---
     for thisComponent in instructionLikert.components:
         if hasattr(thisComponent, "setAutoDraw"):
@@ -4428,16 +4546,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     thisExp.nextEntry()
     # the Routine "instructionLikert" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
-    
+
     # set up handler to look after randomisation of conditions etc
     likertLoop = data.TrialHandler2(
         name='likertLoop',
-        nReps=1.0, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=data.importConditions('likert_items.xlsx'), 
-        seed=None, 
+        nReps=1.0,
+        method='sequential',
+        extraInfo=expInfo,
+        originPath=-1,
+        trialList=data.importConditions('likert_items.xlsx'),
+        seed=None,
     )
     thisExp.addLoop(likertLoop)  # add the loop to the experiment
     thisLikertLoop = likertLoop.trialList[0]  # so we can initialise stimuli with some values
@@ -4448,7 +4566,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
-    
+
     for thisLikertLoop in likertLoop:
         likertLoop.status = STARTED
         if hasattr(thisLikertLoop, 'status'):
@@ -4462,7 +4580,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisLikertLoop != None:
             for paramName in thisLikertLoop:
                 globals()[paramName] = thisLikertLoop[paramName]
-        
+
         # --- Prepare to start Routine "likert" ---
         # create an object to store info about Routine likert
         likert = data.Routine(
@@ -4505,7 +4623,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         t = 0
         _timeToFirstFrame = win.getFutureFlipTime(clock="now")
         frameN = -1
-        
+
         # --- Run Routine "likert" ---
         likert.forceEnded = routineForceEnded = not continueRoutine
         while continueRoutine:
@@ -4518,9 +4636,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             tThisFlipGlobal = win.getFutureFlipTime(clock=None)
             frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
             # update/draw components on each frame
-            
+
             # *likertText* updates
-            
+
             # if likertText is starting this frame...
             if likertText.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4531,14 +4649,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 likertText.status = STARTED
                 likertText.setAutoDraw(True)
-            
+
             # if likertText is active this frame...
             if likertText.status == STARTED:
                 # update params
                 pass
-            
+
             # *likert_slider* updates
-            
+
             # if likert_slider is starting this frame...
             if likert_slider.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4549,13 +4667,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 likert_slider.status = STARTED
                 likert_slider.setAutoDraw(True)
-            
+
             # if likert_slider is active this frame...
             if likert_slider.status == STARTED:
                 # update params
                 pass
             # *nextButton* updates
-            
+
             # if nextButton is starting this frame...
             if nextButton.status == NOT_STARTED and likert_slider.getRT() is not None:
                 # keep track of start time/frame for later
@@ -4567,7 +4685,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 nextButton.status = STARTED
                 win.callOnFlip(nextButton.buttonClock.reset)
                 nextButton.setAutoDraw(True)
-            
+
             # if nextButton is active this frame...
             if nextButton.status == STARTED:
                 # update params
@@ -4595,9 +4713,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             instruction_slider.setAutoDraw(likert_slider.getRT() is None)
             if nextButton.isClicked and likert_slider.getRT() is None:
                 continueRoutine = True
-            
+
             # *instruction_slider* updates
-            
+
             # if instruction_slider is starting this frame...
             if instruction_slider.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4610,7 +4728,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 instruction_slider.status = STARTED
                 instruction_slider.setAutoDraw(True)
-            
+
             # if instruction_slider is active this frame...
             if instruction_slider.status == STARTED:
                 # update params
@@ -4621,14 +4739,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # pause experiment here if requested
             if thisExp.status == PAUSED:
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[routineTimer, globalClock],
                     currentRoutine=likert,
                 )
                 # skip the frame we paused on
                 continue
-            
+
             # check if all components have finished
             if not continueRoutine:  # a component has requested a forced-end of Routine
                 likert.forceEnded = routineForceEnded = True
@@ -4638,11 +4756,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                     continueRoutine = True
                     break  # at least one component has not yet finished
-            
+
             # refresh the screen
             if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                 win.flip()
-        
+
         # --- Ending Routine "likert" ---
         for thisComponent in likert.components:
             if hasattr(thisComponent, "setAutoDraw"):
@@ -4661,17 +4779,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if likertLoop.status == PAUSED:
             thisExp.status = PAUSED
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[globalClock],
             )
             # once done pausing, restore running status
             likertLoop.status = STARTED
         thisExp.nextEntry()
-        
+
     # completed 1.0 repeats of 'likertLoop'
     likertLoop.status = FINISHED
-    
+
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
@@ -4684,16 +4802,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     likertLoop.saveAsExcel(filename + '.xlsx', sheetName='likertLoop',
         stimOut=params,
         dataOut=['n','all_mean','all_std', 'all_raw'])
-    
+
     # set up handler to look after randomisation of conditions etc
     trials_4 = data.TrialHandler2(
         name='trials_4',
-        nReps=1.0, 
-        method='sequential', 
-        extraInfo=expInfo, 
-        originPath=-1, 
-        trialList=data.importConditions('DQ.xlsx'), 
-        seed=None, 
+        nReps=1.0,
+        method='sequential',
+        extraInfo=expInfo,
+        originPath=-1,
+        trialList=data.importConditions('DQ.xlsx'),
+        seed=None,
     )
     thisExp.addLoop(trials_4)  # add the loop to the experiment
     thisTrial_4 = trials_4.trialList[0]  # so we can initialise stimuli with some values
@@ -4704,7 +4822,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
-    
+
     for thisTrial_4 in trials_4:
         trials_4.status = STARTED
         if hasattr(thisTrial_4, 'status'):
@@ -4718,7 +4836,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if thisTrial_4 != None:
             for paramName in thisTrial_4:
                 globals()[paramName] = thisTrial_4[paramName]
-        
+
         # --- Prepare to start Routine "demographicQuiz" ---
         # create an object to store info about Routine demographicQuiz
         demographicQuiz = data.Routine(
@@ -4736,12 +4854,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Begin Routine' code from code_14
         selectedAnswer = None
         mouseWasPressed = False
-        
+
         box1.fillColor = 'white'
         box2.fillColor = 'white'
         box3.fillColor = 'white'
         box4.fillColor = 'white'
-        
+
         nextDemo.fillColor = 'white'
         nextDemo.opacity = 0
         # reset nextDemo to account for continued clicks & clear times on/off
@@ -4778,7 +4896,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         t = 0
         _timeToFirstFrame = win.getFutureFlipTime(clock="now")
         frameN = -1
-        
+
         # --- Run Routine "demographicQuiz" ---
         demographicQuiz.forceEnded = routineForceEnded = not continueRoutine
         while continueRoutine:
@@ -4794,28 +4912,28 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from code_14
             buttons = mouse_5.getPressed()
             mouseDown = buttons[0]
-            
+
             # Respond only once per mouse click
             if mouseDown and not mouseWasPressed:
-            
+
                 if mouse_5.isPressedIn(box1):
                     selectedAnswer = 'A'
-            
+
                 elif mouse_5.isPressedIn(box2):
                     selectedAnswer = 'B'
-            
+
                 elif mouse_5.isPressedIn(box3):
                     selectedAnswer = 'C'
-            
+
                 elif mouse_5.isPressedIn(box4):
                     selectedAnswer = 'D'
-            
+
                 # Reset all answer colors
                 box1.fillColor = 'white'
                 box2.fillColor = 'white'
                 box3.fillColor = 'white'
                 box4.fillColor = 'white'
-            
+
                 # Highlight the selected answer
                 if selectedAnswer == 'A':
                     box1.fillColor = 'lightblue'
@@ -4825,13 +4943,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     box3.fillColor = 'lightblue'
                 elif selectedAnswer == 'D':
                     box4.fillColor = 'lightblue'
-                    
+
                 # Proceed only if an answer has been selected
                 if mouse_5.isPressedIn(nextDemo):
                     if selectedAnswer is not None:
                         continueRoutine = False
-            
-            
+
+
             box1.fillColor = 'lightblue' if selectedAnswer == 'A' or box1.contains(mouse_5) else 'white'
             box2.fillColor = 'lightblue' if selectedAnswer == 'B' or box2.contains(mouse_5) else 'white'
             box3.fillColor = 'lightblue' if selectedAnswer == 'C' or box3.contains(mouse_5) else 'white'
@@ -4841,12 +4959,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # Run 'Each Frame' code from cq5
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
-            
+
             for key, modifiers in keys:
                 if key.lower() == 'q' and modifiers.get('ctrl', False):
                     core.quit()
             # *nextDemo* updates
-            
+
             # if nextDemo is starting this frame...
             if nextDemo.status == NOT_STARTED and selectedAnswer is not None:
                 # keep track of start time/frame for later
@@ -4858,7 +4976,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 nextDemo.status = STARTED
                 win.callOnFlip(nextDemo.buttonClock.reset)
                 nextDemo.setAutoDraw(True)
-            
+
             # if nextDemo is active this frame...
             if nextDemo.status == STARTED:
                 # update params
@@ -4877,9 +4995,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         pass
             # take note of whether nextDemo was clicked, so that next frame we know if clicks are new
             nextDemo.wasClicked = nextDemo.isClicked and nextDemo.status == STARTED
-            
+
             # *questionDemo* updates
-            
+
             # if questionDemo is starting this frame...
             if questionDemo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4892,14 +5010,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 questionDemo.status = STARTED
                 questionDemo.setAutoDraw(True)
-            
+
             # if questionDemo is active this frame...
             if questionDemo.status == STARTED:
                 # update params
                 pass
-            
+
             # *box1* updates
-            
+
             # if box1 is starting this frame...
             if box1.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4910,14 +5028,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 box1.status = STARTED
                 box1.setAutoDraw(True)
-            
+
             # if box1 is active this frame...
             if box1.status == STARTED:
                 # update params
                 pass
-            
+
             # *choiceA_demo* updates
-            
+
             # if choiceA_demo is starting this frame...
             if choiceA_demo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4928,14 +5046,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 choiceA_demo.status = STARTED
                 choiceA_demo.setAutoDraw(True)
-            
+
             # if choiceA_demo is active this frame...
             if choiceA_demo.status == STARTED:
                 # update params
                 pass
-            
+
             # *box2* updates
-            
+
             # if box2 is starting this frame...
             if box2.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4946,14 +5064,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 box2.status = STARTED
                 box2.setAutoDraw(True)
-            
+
             # if box2 is active this frame...
             if box2.status == STARTED:
                 # update params
                 pass
-            
+
             # *choiceB_demo* updates
-            
+
             # if choiceB_demo is starting this frame...
             if choiceB_demo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4964,14 +5082,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 choiceB_demo.status = STARTED
                 choiceB_demo.setAutoDraw(True)
-            
+
             # if choiceB_demo is active this frame...
             if choiceB_demo.status == STARTED:
                 # update params
                 pass
-            
+
             # *box3* updates
-            
+
             # if box3 is starting this frame...
             if box3.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -4982,14 +5100,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 box3.status = STARTED
                 box3.setAutoDraw(True)
-            
+
             # if box3 is active this frame...
             if box3.status == STARTED:
                 # update params
                 pass
-            
+
             # *choiceC_demo* updates
-            
+
             # if choiceC_demo is starting this frame...
             if choiceC_demo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -5000,14 +5118,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 choiceC_demo.status = STARTED
                 choiceC_demo.setAutoDraw(True)
-            
+
             # if choiceC_demo is active this frame...
             if choiceC_demo.status == STARTED:
                 # update params
                 pass
-            
+
             # *box4* updates
-            
+
             # if box4 is starting this frame...
             if box4.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -5018,14 +5136,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 box4.status = STARTED
                 box4.setAutoDraw(True)
-            
+
             # if box4 is active this frame...
             if box4.status == STARTED:
                 # update params
                 pass
-            
+
             # *choiceD_demo* updates
-            
+
             # if choiceD_demo is starting this frame...
             if choiceD_demo.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -5036,13 +5154,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 # update status
                 choiceD_demo.status = STARTED
                 choiceD_demo.setAutoDraw(True)
-            
+
             # if choiceD_demo is active this frame...
             if choiceD_demo.status == STARTED:
                 # update params
                 pass
             # *mouse_5* updates
-            
+
             # if mouse_5 is starting this frame...
             if mouse_5.status == NOT_STARTED and t >= 0.0-frameTolerance:
                 # keep track of start time/frame for later
@@ -5060,14 +5178,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # pause experiment here if requested
             if thisExp.status == PAUSED:
                 pauseExperiment(
-                    thisExp=thisExp, 
-                    win=win, 
-                    timers=[routineTimer, globalClock], 
+                    thisExp=thisExp,
+                    win=win,
+                    timers=[routineTimer, globalClock],
                     currentRoutine=demographicQuiz,
                 )
                 # skip the frame we paused on
                 continue
-            
+
             # check if all components have finished
             if not continueRoutine:  # a component has requested a forced-end of Routine
                 demographicQuiz.forceEnded = routineForceEnded = True
@@ -5077,11 +5195,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                     continueRoutine = True
                     break  # at least one component has not yet finished
-            
+
             # refresh the screen
             if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
                 win.flip()
-        
+
         # --- Ending Routine "demographicQuiz" ---
         for thisComponent in demographicQuiz.components:
             if hasattr(thisComponent, "setAutoDraw"):
@@ -5095,9 +5213,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             participant_answer = "No answer"
         else:
             participant_answer = selectedAnswer
-        
+
         thisExp.addData("participant_answer", participant_answer)
-        
+
         # store data for trials_4 (TrialHandler)
         x, y = mouse_5.getPos()
         buttons = mouse_5.getPressed()
@@ -5128,17 +5246,17 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         if trials_4.status == PAUSED:
             thisExp.status = PAUSED
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[globalClock],
             )
             # once done pausing, restore running status
             trials_4.status = STARTED
         thisExp.nextEntry()
-        
+
     # completed 1.0 repeats of 'trials_4'
     trials_4.status = FINISHED
-    
+
     if thisSession is not None:
         # if running in a Session with a Liaison client, send data up to now
         thisSession.sendExperimentData()
@@ -5151,7 +5269,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     trials_4.saveAsExcel(filename + '.xlsx', sheetName='trials_4',
         stimOut=params,
         dataOut=['n','all_mean','all_std', 'all_raw'])
-    
+
     # --- Prepare to start Routine "end" ---
     # create an object to store info about Routine end
     end = data.Routine(
@@ -5186,7 +5304,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t = 0
     _timeToFirstFrame = win.getFutureFlipTime(clock="now")
     frameN = -1
-    
+
     # --- Run Routine "end" ---
     end.forceEnded = routineForceEnded = not continueRoutine
     while continueRoutine:
@@ -5196,9 +5314,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
+
         # *ending_text* updates
-        
+
         # if ending_text is starting this frame...
         if ending_text.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
             # keep track of start time/frame for later
@@ -5209,7 +5327,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # update status
             ending_text.status = STARTED
             ending_text.setAutoDraw(True)
-        
+
         # if ending_text is active this frame...
         if ending_text.status == STARTED:
             # update params
@@ -5217,7 +5335,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from code_8
         # Ctrl + Q to quit
         keys = event.getKeys(modifiers=True)
-        
+
         for key, modifiers in keys:
             if key.lower() == 'q' and modifiers.get('ctrl', False):
                 core.quit()
@@ -5227,14 +5345,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # pause experiment here if requested
         if thisExp.status == PAUSED:
             pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer, globalClock], 
+                thisExp=thisExp,
+                win=win,
+                timers=[routineTimer, globalClock],
                 currentRoutine=end,
             )
             # skip the frame we paused on
             continue
-        
+
         # check if all components have finished
         if not continueRoutine:  # a component has requested a forced-end of Routine
             end.forceEnded = routineForceEnded = True
@@ -5244,11 +5362,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
                 continueRoutine = True
                 break  # at least one component has not yet finished
-        
+
         # refresh the screen
         if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
             win.flip()
-    
+
     # --- Ending Routine "end" ---
     for thisComponent in end.components:
         if hasattr(thisComponent, "setAutoDraw"):
@@ -5260,7 +5378,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     thisExp.nextEntry()
     # the Routine "end" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
-    
+
     # mark experiment as finished
     endExperiment(thisExp, win=win)
 
@@ -5268,11 +5386,11 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
 def saveData(thisExp):
     """
     Save data from this experiment
-    
+
     Parameters
     ==========
     thisExp : psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     """
     filename = thisExp.dataFileName
@@ -5284,13 +5402,13 @@ def saveData(thisExp):
 def endExperiment(thisExp, win=None):
     """
     End this experiment, performing final shut down operations.
-    
+
     This function does NOT close the window or end the Python process - use `quit` for this.
-    
+
     Parameters
     ==========
     thisExp : psychopy.data.ExperimentHandler
-        Handler object for this experiment, contains the data to save and information about 
+        Handler object for this experiment, contains the data to save and information about
         where to save it to.
     win : psychopy.visual.Window
         Window for this experiment.
@@ -5298,7 +5416,7 @@ def endExperiment(thisExp, win=None):
     if win is not None:
         # remove autodraw from all current components
         win.clearAutoDraw()
-        # Flip one final time so any remaining win.callOnFlip() 
+        # Flip one final time so any remaining win.callOnFlip()
         # and win.timeOnFlip() tasks get executed
         win.flip()
     # return console logger level to WARNING
@@ -5313,7 +5431,7 @@ def endExperiment(thisExp, win=None):
 def quit(thisExp, win=None, thisSession=None):
     """
     Fully quit, closing the window and ending the Python process.
-    
+
     Parameters
     ==========
     win : psychopy.visual.Window
@@ -5324,7 +5442,7 @@ def quit(thisExp, win=None, thisSession=None):
     thisExp.abort()  # or data files will save again on exit
     # make sure everything is closed down
     if win is not None:
-        # Flip one final time so any remaining win.callOnFlip() 
+        # Flip one final time so any remaining win.callOnFlip()
         # and win.timeOnFlip() tasks get executed before quitting
         win.flip()
         win.close()
@@ -5343,8 +5461,8 @@ if __name__ == '__main__':
     win = setupWindow(expInfo=expInfo)
     setupDevices(expInfo=expInfo, thisExp=thisExp, win=win)
     run(
-        expInfo=expInfo, 
-        thisExp=thisExp, 
+        expInfo=expInfo,
+        thisExp=thisExp,
         win=win,
         globalClock='float'
     )
