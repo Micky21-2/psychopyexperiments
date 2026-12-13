@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 10, 2026, at 15:47
+    on December 13, 2026, at 15:56
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -1389,8 +1389,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextDemo.buttonClock = core.Clock()
     questionDemo = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(1.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.06,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
