@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 10, 2026, at 15:45
+    on December 14, 2026, at 16:20
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019)
@@ -377,15 +377,6 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             depth=-100000, opacity=1.0, name='questionTransitionOverlay',
         )
         overlay.setAutoDraw(True)
-        return overlay
-
-    def updateQuestionTransition(overlay, time):
-        if overlay is None:
-            return None
-        overlay.opacity = max(0.0, 1.0 - time / questionTransitionDuration)
-        if time >= questionTransitionDuration:
-            overlay.setAutoDraw(False)
-            return None
         return overlay
 
     # --- Initialize components for Routine "instructions" ---
@@ -1416,8 +1407,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     nextDemo.buttonClock = core.Clock()
     questionDemo = visual.TextBox2(
          win, text='', placeholder='Type here...', font='Arial',
-         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.05,
-         size=(1.5, 0.5), borderWidth=2.0,
+         ori=0.0, pos=(0, 0.35), draggable=False,      letterHeight=0.06,
+         size=(1.8, 0.4), borderWidth=2.0,
          color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
          opacity=None,
          bold=False, italic=False,
@@ -2041,6 +2032,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
             # update/draw components on each frame
             # Run 'Each Frame' code from code_sampleQuestions
+            questionFadeOpacity = 1.0 if sampleQuestionsTrials.thisN == 0 else min(1.0, max(0.0, t / 1.0))
             buttons = sampleQuestionMouse.getPressed()
             mouseDown = buttons[0]
             optionLabels = ('A', 'B', 'C', 'D', 'E')
@@ -2079,6 +2071,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             if nextLabelVisible != responseReady:
                 nextSampleQuestion.setText('Next >>' if responseReady else '')
                 nextLabelVisible = responseReady
+            for questionStimulus in (samplequestionA, sampleLikertQuestion, sampleBoxA, samplequestionchoiceA, sampleBoxB, samplequestionchoiceB, sampleBoxC, samplequestionchoiceC, sampleBoxD, samplequestionchoiceD, sampleBoxE, samplequestionchoiceE, sampleLikert, sampleLikertInstruction):
+                questionStimulus.opacity = questionFadeOpacity
+            nextSampleQuestion.opacity *= questionFadeOpacity
             mouseWasPressed = mouseDown
             # Run 'Each Frame' code from cq_sampleQuestions
             # Ctrl + Q to quit
@@ -3057,6 +3052,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
                 # update/draw components on each frame
                 # Run 'Each Frame' code from code_11
+                questionFadeOpacity = 1.0 if trials.thisN == 0 else min(1.0, max(0.0, t / 1.0))
                 buttons = mouse_2.getPressed()
                 mouseDown = buttons[0]
 
@@ -3079,6 +3075,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_2) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizA.opacity = 0 if not selectedAnswers else 1.0
+                for questionStimulus in (questionAText, boxA, choiceA, boxB, choiceB, boxC, choiceC, boxD, choiceD, boxE_A, choiceE_A):
+                    questionStimulus.opacity = questionFadeOpacity
+                nextQuizA.opacity *= questionFadeOpacity
                 # Run 'Each Frame' code from cq
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
@@ -3552,6 +3551,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
                 # update/draw components on each frame
                 # Run 'Each Frame' code from code_12
+                questionFadeOpacity = 1.0 if trials_2.thisN == 0 else min(1.0, max(0.0, t / 1.0))
                 buttons = mouse_3.getPressed()
                 mouseDown = buttons[0]
 
@@ -3574,6 +3574,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_3) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizB.opacity = 0 if not selectedAnswers else 1.0
+                for questionStimulus in (questionBText, boxA_2, choiceA_2, boxB_2, choiceB_2, boxC_2, choiceC_2, boxD_2, choiceD_2, boxE_B, choiceE_B):
+                    questionStimulus.opacity = questionFadeOpacity
+                nextQuizB.opacity *= questionFadeOpacity
                 # Run 'Each Frame' code from cq_2
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
@@ -4045,6 +4048,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
                 # update/draw components on each frame
                 # Run 'Each Frame' code from code_13
+                questionFadeOpacity = 1.0 if trials_3.thisN == 0 else min(1.0, max(0.0, t / 1.0))
                 buttons = mouse_4.getPressed()
                 mouseDown = buttons[0]
 
@@ -4067,6 +4071,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_4) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizC.opacity = 0 if not selectedAnswers else 1.0
+                for questionStimulus in (questionCText, boxA_3, choiceA_3, boxB_3, choiceB_3, boxC_3, choiceC_3, boxD_3, choiceD_3, boxE_C, choiceE_C):
+                    questionStimulus.opacity = questionFadeOpacity
+                nextQuizC.opacity *= questionFadeOpacity
                 # Run 'Each Frame' code from cq_3
                 # Ctrl + Q to quit
                 keys = event.getKeys(modifiers=True)
@@ -4761,9 +4768,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             # take note of whether nextButton was clicked, so that next frame we know if clicks are new
             nextButton.wasClicked = nextButton.isClicked and nextButton.status == STARTED
             # Run 'Each Frame' code from code_7
+            questionFadeOpacity = 1.0 if likertLoop.thisN == 0 else min(1.0, max(0.0, t / 1.0))
             nextButton.opacity = 0 if likert_slider.getRT() is None else 1.0
             likert_slider.fillColor = [0.3569, 0.6941, 0.8039] if likert_slider.getRT() is not None else [0.6549, 0.6549, 0.6549]
             instruction_slider.setAutoDraw(likert_slider.getRT() is None)
+            likertText.opacity = questionFadeOpacity
+            likert_slider.opacity = questionFadeOpacity
+            instruction_slider.opacity = questionFadeOpacity
+            nextButton.opacity *= questionFadeOpacity
             if nextButton.isClicked and likert_slider.getRT() is None:
                 continueRoutine = True
 
@@ -4963,6 +4975,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
             # update/draw components on each frame
             # Run 'Each Frame' code from code_14
+            questionFadeOpacity = 1.0 if trials_4.thisN == 0 else min(1.0, max(0.0, t / 1.0))
             buttons = mouse_5.getPressed()
             mouseDown = buttons[0]
 
@@ -5009,6 +5022,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             box4.fillColor = 'lightblue' if selectedAnswer == 'D' or box4.contains(mouse_5) else 'white'
             mouseWasPressed = mouseDown
             nextDemo.opacity = 0 if selectedAnswer is None else 1.0
+            for questionStimulus in (questionDemo, box1, choiceA_demo, box2, choiceB_demo, box3, choiceC_demo, box4, choiceD_demo):
+                questionStimulus.opacity = questionFadeOpacity
+            nextDemo.opacity *= questionFadeOpacity
             # Run 'Each Frame' code from cq5
             # Ctrl + Q to quit
             keys = event.getKeys(modifiers=True)
