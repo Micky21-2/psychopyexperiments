@@ -1,0 +1,5 @@
+﻿questionID,question,A,B,C,D,E,correct,answerMode,thisN,thisTrialN,thisRepN,sampleQuestionsTrials.thisRepN,sampleQuestionsTrials.thisTrialN,sampleQuestionsTrials.thisN,sampleQuestionsTrials.thisIndex,thisRow.t,notes,assigned_video,instructions.started,instructions.stopped,instruct_resp.keys,sampleVideo.started,samplevideo.started,sampleVideo.stopped,SampleQuestions.started,participant,session,date,expName,expVersion,psychopyVersion,frameRate,expStart,
+,,,,,,,,,,,,,,,,,,[Animated]BCI.mp4,0.013886699976865202,61.951996099960525,None,,,,,226546,001,2026-12-10_14h50.43.148,testing1,,2025.1.1,89.65538264108852,2026-12-10 14h50.52.126232 +0700,
+,,,,,,,,,,,,,,,,,,,,,,61.95316959999036,61.996839399973396,62.98660869995365,,226546,001,2026-12-10_14h50.43.148,testing1,,2025.1.1,89.65538264108852,2026-12-10 14h50.52.126232 +0700,
+Q1,"Which number is bigger than 6?
+(Select all the correct answers) ",20,9,4,5,10,"B,E",multiple,0,0,0,0,0,0,0,,,,,,,,,,63.14560279995203,,,,,,,,,

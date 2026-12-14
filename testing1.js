@@ -23,6 +23,57 @@ let PILOTING = util.getUrlParameters().has('__pilotToken');
 var selectedAnswers = []; var answerBoxes_A; var boxE_A; var choiceE_A;
 var selectedAnswers = []; var answerBoxes_B; var boxE_B; var choiceE_B;
 var selectedAnswers = []; var answerBoxes_C; var boxE_C; var choiceE_C;
+var questionTransitionSnapshot = null;
+var questionTransitionOverlay = null;
+const questionTransitionDuration = 0.4;
+
+async function captureQuestionTransition() {
+  const renderer = psychoJS.window._renderer;
+  if (!renderer || !renderer.plugins || !renderer.plugins.extract) {
+    throw new Error('PsychoJS renderer does not support question transition snapshots.');
+  }
+  const canvas = renderer.plugins.extract.canvas(psychoJS.window._rootContainer);
+  const image = new Image();
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = reject;
+    image.src = canvas.toDataURL('image/png');
+  });
+  questionTransitionSnapshot = image;
+}
+
+function startQuestionTransition() {
+  if (questionTransitionSnapshot === null) {
+    return null;
+  }
+  const overlay = new visual.ImageStim({
+    win: psychoJS.window,
+    name: 'questionTransitionOverlay',
+    image: questionTransitionSnapshot,
+    units: 'pix',
+    pos: [0, 0],
+    size: psychoJS.window._size,
+    depth: -100000,
+    opacity: 1.0,
+    autoLog: false
+  });
+  overlay.setAutoDraw(true);
+  questionTransitionSnapshot = null;
+  return overlay;
+}
+
+function updateQuestionTransition(overlay, time) {
+  if (overlay === null) {
+    return null;
+  }
+  overlay.opacity = Math.max(0, 1 - time / questionTransitionDuration);
+  if (time >= questionTransitionDuration) {
+    overlay.setAutoDraw(false);
+    overlay.release();
+    return null;
+  }
+  return overlay;
+}
 // init psychoJS:
 const psychoJS = new PsychoJS({
   debug: true
@@ -2599,6 +2650,7 @@ function SampleQuestionsRoutineBegin(snapshot) {
     psychoJS._progressBar.setPos([-0.9 + progressWidth / 2, 0.94]);
     // Run 'Begin Routine' code from code_sampleQuestions
     selectedAnswer = null;
+    questionTransitionOverlay = startQuestionTransition();
     mouseWasPressed = false;
     sampleBoxA.fillColor = "white";
     sampleBoxB.fillColor = "white";
@@ -2649,11 +2701,12 @@ function SampleQuestionsRoutineEachFrame() {
     // get current time
     t = SampleQuestionsClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     // Run 'Each Frame' code from code_sampleQuestions
     buttons = sampleQuestionMouse.getPressed();
     mouseDown = buttons[0];
-    if ((mouseDown && (! mouseWasPressed))) {
+    if ((mouseDown && (! mouseWasPressed) && questionTransitionOverlay === null)) {
         if (sampleQuestionMouse.isPressedIn(sampleBoxA)) {
             selectedAnswer = "A";
         } else {
@@ -2690,14 +2743,15 @@ function SampleQuestionsRoutineEachFrame() {
         }
         if (sampleQuestionMouse.isPressedIn(nextSampleQuestion)) {
             if ((selectedAnswer !== null)) {
+                if (sampleQuestionsTrials.thisN + 1 < sampleQuestionsTrials.nTotal) await captureQuestionTransition();
                 continueRoutine = false;
             }
         }
     }
-    sampleBoxA.fillColor = ((selectedAnswer === 'A') || sampleBoxA.contains(sampleQuestionMouse)) ? 'lightblue' : 'white';
-    sampleBoxB.fillColor = ((selectedAnswer === 'B') || sampleBoxB.contains(sampleQuestionMouse)) ? 'lightblue' : 'white';
-    sampleBoxC.fillColor = ((selectedAnswer === 'C') || sampleBoxC.contains(sampleQuestionMouse)) ? 'lightblue' : 'white';
-    sampleBoxD.fillColor = ((selectedAnswer === 'D') || sampleBoxD.contains(sampleQuestionMouse)) ? 'lightblue' : 'white';
+    sampleBoxA.fillColor = (selectedAnswer === 'A') ? 'lightblue' : (sampleBoxA.contains(sampleQuestionMouse) ? 'lightgray' : 'white');
+    sampleBoxB.fillColor = (selectedAnswer === 'B') ? 'lightblue' : (sampleBoxB.contains(sampleQuestionMouse) ? 'lightgray' : 'white');
+    sampleBoxC.fillColor = (selectedAnswer === 'C') ? 'lightblue' : (sampleBoxC.contains(sampleQuestionMouse) ? 'lightgray' : 'white');
+    sampleBoxD.fillColor = (selectedAnswer === 'D') ? 'lightblue' : (sampleBoxD.contains(sampleQuestionMouse) ? 'lightgray' : 'white');
     mouseWasPressed = mouseDown;
     nextSampleQuestion.opacity = ((selectedAnswer === null) ? 0 : 1.0);
     
@@ -3389,6 +3443,7 @@ function QuizARoutineBegin(snapshot) {
     psychoJS._progressBar.setSize([progressWidth, 0.025]);
     psychoJS._progressBar.setPos([-0.9 + progressWidth / 2, 0.94]);
     // Run 'Begin Routine' code from code_11
+    questionTransitionOverlay = startQuestionTransition();
     if (selected_video !== "[Original]MultiExecutableSoftwareSystem.mp4" && selected_video !== "[Animated]MultiExecutableSoftwareSystem.mp4") {
         continueRoutine = false;
     }
@@ -3444,11 +3499,12 @@ function QuizARoutineEachFrame() {
     // get current time
     t = QuizAClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     // Run 'Each Frame' code from code_11
     var buttons_A = mouse_2.getPressed();
     var mouseDown_A = buttons_A[0];
-    if (mouseDown_A && !mouseWasPressed) {
+    if (mouseDown_A && !mouseWasPressed && questionTransitionOverlay === null) {
         for (var optionIndex_A = 0; optionIndex_A < answerBoxes_A.length; optionIndex_A++) {
             var answerNumber_A = optionIndex_A + 1;
             if (mouse_2.isPressedIn(answerBoxes_A[optionIndex_A])) {
@@ -3466,12 +3522,13 @@ function QuizARoutineEachFrame() {
             }
         }
         if (mouse_2.isPressedIn(nextQuizA) && selectedAnswers.length > 0) {
+            await captureQuestionTransition();
             continueRoutine = false;
         }
     }
     for (var fillIndex_A = 0; fillIndex_A < answerBoxes_A.length; fillIndex_A++) {
         var fillNumber_A = fillIndex_A + 1;
-        answerBoxes_A[fillIndex_A].fillColor = (selectedAnswers.indexOf(fillNumber_A) >= 0 || answerBoxes_A[fillIndex_A].contains(mouse_2)) ? 'lightblue' : 'white';
+        answerBoxes_A[fillIndex_A].fillColor = (selectedAnswers.indexOf(fillNumber_A) >= 0) ? 'lightblue' : (answerBoxes_A[fillIndex_A].contains(mouse_2) ? 'lightgray' : 'white');
     }
     mouseWasPressed = mouseDown_A;
     nextQuizA.opacity = (selectedAnswers.length === 0) ? 0 : 1.0;
@@ -3763,6 +3820,7 @@ function QuizBRoutineBegin(snapshot) {
     psychoJS._progressBar.setSize([progressWidth, 0.025]);
     psychoJS._progressBar.setPos([-0.9 + progressWidth / 2, 0.94]);
     // Run 'Begin Routine' code from code_12
+    questionTransitionOverlay = startQuestionTransition();
     if (selected_video !== "[Original]VirtualReality2.mp4" && selected_video !== "[Animated]VirtualReality2.mp4") {
         continueRoutine = false;
     }
@@ -3818,11 +3876,12 @@ function QuizBRoutineEachFrame() {
     // get current time
     t = QuizBClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     // Run 'Each Frame' code from code_12
     var buttons_B = mouse_3.getPressed();
     var mouseDown_B = buttons_B[0];
-    if (mouseDown_B && !mouseWasPressed) {
+    if (mouseDown_B && !mouseWasPressed && questionTransitionOverlay === null) {
         for (var optionIndex_B = 0; optionIndex_B < answerBoxes_B.length; optionIndex_B++) {
             var answerNumber_B = optionIndex_B + 1;
             if (mouse_3.isPressedIn(answerBoxes_B[optionIndex_B])) {
@@ -3840,12 +3899,13 @@ function QuizBRoutineEachFrame() {
             }
         }
         if (mouse_3.isPressedIn(nextQuizB) && selectedAnswers.length > 0) {
+            await captureQuestionTransition();
             continueRoutine = false;
         }
     }
     for (var fillIndex_B = 0; fillIndex_B < answerBoxes_B.length; fillIndex_B++) {
         var fillNumber_B = fillIndex_B + 1;
-        answerBoxes_B[fillIndex_B].fillColor = (selectedAnswers.indexOf(fillNumber_B) >= 0 || answerBoxes_B[fillIndex_B].contains(mouse_3)) ? 'lightblue' : 'white';
+        answerBoxes_B[fillIndex_B].fillColor = (selectedAnswers.indexOf(fillNumber_B) >= 0) ? 'lightblue' : (answerBoxes_B[fillIndex_B].contains(mouse_3) ? 'lightgray' : 'white');
     }
     mouseWasPressed = mouseDown_B;
     nextQuizB.opacity = (selectedAnswers.length === 0) ? 0 : 1.0;
@@ -4136,6 +4196,7 @@ function QuizCRoutineBegin(snapshot) {
     psychoJS._progressBar.setSize([progressWidth, 0.025]);
     psychoJS._progressBar.setPos([-0.9 + progressWidth / 2, 0.94]);
     // Run 'Begin Routine' code from code_13
+    questionTransitionOverlay = startQuestionTransition();
     if (selected_video !== "[Original]BCI.mp4" && selected_video !== "[Animated]BCI.mp4") {
         continueRoutine = false;
     }
@@ -4191,6 +4252,7 @@ function QuizCRoutineEachFrame() {
     // get current time
     t = QuizCClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     // Run 'Each Frame' code from code_13
     var buttons_C = mouse_4.getPressed();
@@ -4218,7 +4280,7 @@ function QuizCRoutineEachFrame() {
     }
     for (var fillIndex_C = 0; fillIndex_C < answerBoxes_C.length; fillIndex_C++) {
         var fillNumber_C = fillIndex_C + 1;
-        answerBoxes_C[fillIndex_C].fillColor = (selectedAnswers.indexOf(fillNumber_C) >= 0 || answerBoxes_C[fillIndex_C].contains(mouse_4)) ? 'lightblue' : 'white';
+        answerBoxes_C[fillIndex_C].fillColor = (selectedAnswers.indexOf(fillNumber_C) >= 0) ? 'lightblue' : (answerBoxes_C[fillIndex_C].contains(mouse_4) ? 'lightgray' : 'white');
     }
     mouseWasPressed = mouseDown_C;
     nextQuizC.opacity = (selectedAnswers.length === 0) ? 0 : 1.0;
@@ -4666,6 +4728,7 @@ function likertRoutineBegin(snapshot) {
     // reset nextButton to account for continued clicks & clear times on/off
     nextButton.reset()
     // Run 'Begin Routine' code from code_7
+    questionTransitionOverlay = startQuestionTransition();
     likert_slider.fillColor = new util.Color([0.6549, 0.6549, 0.6549]);
     instruction_slider.setAutoDraw(true);
     psychoJS.experiment.addData('likert.started', globalClock.getTime());
@@ -4691,6 +4754,7 @@ function likertRoutineEachFrame() {
     // get current time
     t = likertClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     
     // *likertText* updates
@@ -4739,7 +4803,7 @@ function likertRoutineEachFrame() {
     
     if (nextButton.status === PsychoJS.Status.STARTED) {
       // check whether nextButton has been pressed
-      if (nextButton.isClicked) {
+      if (nextButton.isClicked && questionTransitionOverlay === null) {
         if (!nextButton.wasClicked) {
           // store time of first click
           nextButton.timesOn.push(nextButton.clock.getTime());
@@ -4751,6 +4815,7 @@ function likertRoutineEachFrame() {
         }
         if (!nextButton.wasClicked) {
           // end routine when nextButton is clicked
+          await captureQuestionTransition();
           continueRoutine = false;
           
         }
@@ -4860,6 +4925,7 @@ function demographicQuizRoutineBegin(snapshot) {
     psychoJS._progressBar.setPos([-0.9 + progressWidth / 2, 0.94]);
     // Run 'Begin Routine' code from code_14
     selectedAnswer = null;
+    questionTransitionOverlay = startQuestionTransition();
     mouseWasPressed = false;
     box1.fillColor = "white";
     box2.fillColor = "white";
@@ -4908,11 +4974,12 @@ function demographicQuizRoutineEachFrame() {
     // get current time
     t = demographicQuizClock.getTime();
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    questionTransitionOverlay = updateQuestionTransition(questionTransitionOverlay, t);
     // update/draw components on each frame
     // Run 'Each Frame' code from code_14
     buttons = mouse_5.getPressed();
     mouseDown = buttons[0];
-    if ((mouseDown && (! mouseWasPressed))) {
+    if ((mouseDown && (! mouseWasPressed) && questionTransitionOverlay === null)) {
         if (mouse_5.isPressedIn(box1)) {
             selectedAnswer = "A";
         } else {
@@ -4949,6 +5016,7 @@ function demographicQuizRoutineEachFrame() {
         }
         if (mouse_5.isPressedIn(nextDemo)) {
             if ((selectedAnswer !== null)) {
+                if (trials_4.thisN + 1 < trials_4.nTotal) await captureQuestionTransition();
                 continueRoutine = false;
             }
         }

@@ -360,6 +360,33 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         frameDur = 1.0 / 60.0  # could not measure, so guess
 
     # Start Code - component code to be run after the window creation
+    questionTransitionState = {'image': None}
+    questionTransitionDuration = 0.4
+
+    def captureQuestionTransition():
+        win.getMovieFrame(buffer='front')
+        questionTransitionState['image'] = win.movieFrames.pop()
+
+    def startQuestionTransition():
+        image = questionTransitionState['image']
+        questionTransitionState['image'] = None
+        if image is None:
+            return None
+        overlay = visual.ImageStim(
+            win=win, image=image, units='pix', pos=(0, 0), size=win.size,
+            depth=-100000, opacity=1.0, name='questionTransitionOverlay',
+        )
+        overlay.setAutoDraw(True)
+        return overlay
+
+    def updateQuestionTransition(overlay, time):
+        if overlay is None:
+            return None
+        overlay.opacity = max(0.0, 1.0 - time / questionTransitionDuration)
+        if time >= questionTransitionDuration:
+            overlay.setAutoDraw(False)
+            return None
+        return overlay
 
     # --- Initialize components for Routine "instructions" ---
     instruction_header = visual.TextBox2(
@@ -2038,7 +2065,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     continueRoutine = False
             for optionLabel, sampleBox in zip(optionLabels, sampleAnswerBoxes):
                 if answerMode != 'likert':
-                    sampleBox.fillColor = 'lightblue' if optionLabel in selectedAnswers or sampleBox.contains(sampleQuestionMouse) else 'white'
+                    sampleBox.fillColor = 'lightblue' if optionLabel in selectedAnswers else ('lightgray' if sampleBox.contains(sampleQuestionMouse) else 'white')
                 else:
                     sampleBox.fillColor = 'white'
             if answerMode == 'likert':
@@ -3049,7 +3076,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
 
                 for answerNumber, answerBox in enumerate(answerBoxes_A, start=1):
-                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_2) else 'white'
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_2) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizA.opacity = 0 if not selectedAnswers else 1.0
                 # Run 'Each Frame' code from cq
@@ -3544,7 +3571,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
 
                 for answerNumber, answerBox in enumerate(answerBoxes_B, start=1):
-                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_3) else 'white'
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_3) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizB.opacity = 0 if not selectedAnswers else 1.0
                 # Run 'Each Frame' code from cq_2
@@ -4037,7 +4064,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                         continueRoutine = False
 
                 for answerNumber, answerBox in enumerate(answerBoxes_C, start=1):
-                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers or answerBox.contains(mouse_4) else 'white'
+                    answerBox.fillColor = 'lightblue' if answerNumber in selectedAnswers else ('lightgray' if answerBox.contains(mouse_4) else 'white')
                 mouseWasPressed = mouseDown
                 nextQuizC.opacity = 0 if not selectedAnswers else 1.0
                 # Run 'Each Frame' code from cq_3
