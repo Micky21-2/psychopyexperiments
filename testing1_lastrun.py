@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2025.1.1),
-    on December 14, 2026, at 16:24
+    on December 16, 2026, at 15:33
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -439,6 +439,41 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         depth=-1
     )
     nextbuttonSample.buttonClock = core.Clock()
+    
+    # --- Initialize components for Routine "SampleVideoInstruction" ---
+    sv_text = visual.TextBox2(
+         win, text='You will now watch a sample  video.\n\nPlease click on "Next>>" button to start.', placeholder='Type here...', font='Arial',
+         ori=0.0, pos=(0, -0.1), draggable=False,      letterHeight=0.08,
+         size=(1.8, 0.5), borderWidth=2.0,
+         color="'#000000'", colorSpace='rgb',
+         opacity=None,
+         bold=False, italic=False,
+         lineSpacing=1.0, speechPoint=None,
+         padding=0.0, alignment='center',
+         anchor='center', overflow='visible',
+         fillColor=None, borderColor=None,
+         flipHoriz=False, flipVert=False, languageStyle='LTR',
+         editable=False,
+         name='sv_text',
+         depth=0, autoLog=True,
+    )
+    next_sv = visual.ButtonStim(win, 
+        text='Next >>', font='Arial',
+        pos=(0.8, -0.75),
+        letterHeight=0.05,
+        size=(0.18, 0.15), 
+        ori=0.0
+        ,borderWidth=0.0,
+        fillColor=[1.0000, 1.0000, 1.0000], borderColor=None,
+        color=[-1.0000, -1.0000, -1.0000], colorSpace='rgb',
+        opacity=None,
+        bold=True, italic=False,
+        padding=None,
+        anchor='center',
+        name='next_sv',
+        depth=-1
+    )
+    next_sv.buttonClock = core.Clock()
     
     # --- Initialize components for Routine "SampleQuestions" ---
     nextSampleQuestion = visual.ButtonStim(win, 
@@ -1901,6 +1936,152 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     samplevideo.stop()  # ensure movie has stopped at end of Routine
     thisExp.nextEntry()
     # the Routine "sampleVideo" was not non-slip safe, so reset the non-slip timer
+    routineTimer.reset()
+    
+    # --- Prepare to start Routine "SampleVideoInstruction" ---
+    # create an object to store info about Routine SampleVideoInstruction
+    SampleVideoInstruction = data.Routine(
+        name='SampleVideoInstruction',
+        components=[sv_text, next_sv],
+    )
+    SampleVideoInstruction.status = NOT_STARTED
+    continueRoutine = True
+    # update component parameters for each repeat
+    sv_text.reset()
+    # reset next_sv to account for continued clicks & clear times on/off
+    next_sv.reset()
+    # Run 'Begin Routine' code from progress_sv
+    progressStep = min(progressStep + 1, progressTotal)
+    progressWidth = 1.8 * progressStep / progressTotal
+    progressBar.setSize((progressWidth, 0.025))
+    progressBar.setPos((-0.9 + progressWidth / 2, 0.94))
+    # store start times for SampleVideoInstruction
+    SampleVideoInstruction.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+    SampleVideoInstruction.tStart = globalClock.getTime(format='float')
+    SampleVideoInstruction.status = STARTED
+    thisExp.addData('SampleVideoInstruction.started', SampleVideoInstruction.tStart)
+    SampleVideoInstruction.maxDuration = None
+    # keep track of which components have finished
+    SampleVideoInstructionComponents = SampleVideoInstruction.components
+    for thisComponent in SampleVideoInstruction.components:
+        thisComponent.tStart = None
+        thisComponent.tStop = None
+        thisComponent.tStartRefresh = None
+        thisComponent.tStopRefresh = None
+        if hasattr(thisComponent, 'status'):
+            thisComponent.status = NOT_STARTED
+    # reset timers
+    t = 0
+    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+    frameN = -1
+    
+    # --- Run Routine "SampleVideoInstruction" ---
+    SampleVideoInstruction.forceEnded = routineForceEnded = not continueRoutine
+    while continueRoutine:
+        # get current time
+        t = routineTimer.getTime()
+        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+        # update/draw components on each frame
+        
+        # *sv_text* updates
+        
+        # if sv_text is starting this frame...
+        if sv_text.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
+            # keep track of start time/frame for later
+            sv_text.frameNStart = frameN  # exact frame index
+            sv_text.tStart = t  # local t and not account for scr refresh
+            sv_text.tStartRefresh = tThisFlipGlobal  # on global time
+            win.timeOnFlip(sv_text, 'tStartRefresh')  # time at next scr refresh
+            # update status
+            sv_text.status = STARTED
+            sv_text.setAutoDraw(True)
+        
+        # if sv_text is active this frame...
+        if sv_text.status == STARTED:
+            # update params
+            pass
+        # *next_sv* updates
+        
+        # if next_sv is starting this frame...
+        if next_sv.status == NOT_STARTED and tThisFlip >= 0-frameTolerance:
+            # keep track of start time/frame for later
+            next_sv.frameNStart = frameN  # exact frame index
+            next_sv.tStart = t  # local t and not account for scr refresh
+            next_sv.tStartRefresh = tThisFlipGlobal  # on global time
+            win.timeOnFlip(next_sv, 'tStartRefresh')  # time at next scr refresh
+            # update status
+            next_sv.status = STARTED
+            win.callOnFlip(next_sv.buttonClock.reset)
+            next_sv.setAutoDraw(True)
+        
+        # if next_sv is active this frame...
+        if next_sv.status == STARTED:
+            # update params
+            pass
+            # check whether next_sv has been pressed
+            if next_sv.isClicked:
+                if not next_sv.wasClicked:
+                    # if this is a new click, store time of first click and clicked until
+                    next_sv.timesOn.append(next_sv.buttonClock.getTime())
+                    next_sv.timesOff.append(next_sv.buttonClock.getTime())
+                elif len(next_sv.timesOff):
+                    # if click is continuing from last frame, update time of clicked until
+                    next_sv.timesOff[-1] = next_sv.buttonClock.getTime()
+                if not next_sv.wasClicked:
+                    # end routine when next_sv is clicked
+                    continueRoutine = False
+                if not next_sv.wasClicked:
+                    # run callback code when next_sv is clicked
+                    pass
+        # take note of whether next_sv was clicked, so that next frame we know if clicks are new
+        next_sv.wasClicked = next_sv.isClicked and next_sv.status == STARTED
+        # Run 'Each Frame' code from cq_sv
+        # Ctrl + Q to quit
+        keys = event.getKeys(modifiers=True)
+        
+        for key, modifiers in keys:
+            if key.lower() == 'q' and modifiers.get('ctrl', False):
+                core.quit()
+        if thisExp.status == FINISHED or endExpNow:
+            endExperiment(thisExp, win=win)
+            return
+        # pause experiment here if requested
+        if thisExp.status == PAUSED:
+            pauseExperiment(
+                thisExp=thisExp, 
+                win=win, 
+                timers=[routineTimer, globalClock], 
+                currentRoutine=SampleVideoInstruction,
+            )
+            # skip the frame we paused on
+            continue
+        
+        # check if all components have finished
+        if not continueRoutine:  # a component has requested a forced-end of Routine
+            SampleVideoInstruction.forceEnded = routineForceEnded = True
+            break
+        continueRoutine = False  # will revert to True if at least one component still running
+        for thisComponent in SampleVideoInstruction.components:
+            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                continueRoutine = True
+                break  # at least one component has not yet finished
+        
+        # refresh the screen
+        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+            win.flip()
+    
+    # --- Ending Routine "SampleVideoInstruction" ---
+    for thisComponent in SampleVideoInstruction.components:
+        if hasattr(thisComponent, "setAutoDraw"):
+            thisComponent.setAutoDraw(False)
+    # store stop times for SampleVideoInstruction
+    SampleVideoInstruction.tStop = globalClock.getTime(format='float')
+    SampleVideoInstruction.tStopRefresh = tThisFlipGlobal
+    thisExp.addData('SampleVideoInstruction.stopped', SampleVideoInstruction.tStop)
+    thisExp.nextEntry()
+    # the Routine "SampleVideoInstruction" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset()
     
     # set up handler to look after randomisation of conditions etc
